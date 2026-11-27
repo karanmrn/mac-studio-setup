@@ -9,3 +9,11 @@ Start with the [portable Mac setup](../README.md) for Homebrew, the terminal, an
 - Keep project clones under `$FM_HOME/projects/` and the project registry under `$FM_HOME/data/`. Configure them locally with authenticated Git access.
 
 See the [Herdr dotfiles guide](https://github.com/karanmrn/karan-herdr-shortcut-setup/blob/main/docs/macbook-pro-firstmate.md) for the Pro’s launcher and project-selection commands.
+
+
+## MacBook Pro validation checklist
+
+- Run `bin/fm-bootstrap.sh` from the FirstMate checkout to check the core dependencies. Run `gh auth status` from the same terminal that will launch FirstMate, then register the projects you want to use locally.
+- Run `herdr integration status` and confirm the workers you use are signed in. Verify with a small dispatch before relying on unattended work.
+- Treat the historical Studio Brewfile as a broader inventory. Azure CLI, MemPalace, Skillspector, Prime Agent, and the reviewr plugin are optional for the Pro workflow.
+- Use one installation channel per CLI. If Codex is installed standalone, update it with `codex update`. Update the other tools through the manager that installed them. Refresh the bundled Herdr skill when Herdr changes.
