@@ -20,7 +20,14 @@ brew update >/dev/null 2>&1 || true
 brew upgrade 2>&1 | grep -iE 'upgrad|already|error' | head -20 || true
 
 step npm-globals
-npm update -g 2>&1 | grep -viE '^npm warn' | tail -5 || true
+# Exclude the local prime-agent build and npm itself, as in the live updater.
+npm_globals=$(npm ls -g --depth=0 --json 2>/dev/null | python3 -c 'import json,sys; print(" ".join(k for k in json.load(sys.stdin).get("dependencies",{}) if k not in ("prime-agent","npm")))')
+# Install each package separately so one failure does not block the others.
+for pkg in $npm_globals; do
+  if ! npm install -g "$pkg@latest" >/dev/null 2>&1; then
+    echo "npm update failed: $pkg"
+  fi
+done
 
 step self-updaters
 command -v grok >/dev/null 2>&1 && grok update 2>&1 | tail -1 || echo "skip grok"
@@ -37,7 +44,35 @@ fi
 command -v vp >/dev/null 2>&1 && vp upgrade 2>&1 | tail -1 || echo "skip vp"
 command -v treehouse >/dev/null 2>&1 && treehouse update 2>&1 | tail -1 || echo "skip treehouse"
 
+for updater in omp devin opencode droid hermes t3; do
+  if command -v "$updater" >/dev/null 2>&1; then
+    action=update
+    [ "$updater" = opencode ] && action=upgrade
+    "$updater" "$action" 2>&1 || echo "$updater $action failed"
+  else
+    echo "skip $updater"
+  fi
+done
+if command -v uv >/dev/null 2>&1; then
+  uv tool upgrade --all 2>&1 || echo "uv tool upgrade failed"
+else
+  echo "skip uv"
+fi
+
 step skills
+if command -v herdr >/dev/null 2>&1; then
+  skill_dir="$HOME/.agents/skills/herdr"
+  mkdir -p "$skill_dir"
+  skill_tmp="$(mktemp "$skill_dir/.SKILL.md.XXXXXX")"
+  if herdr --skill > "$skill_tmp" && [ -s "$skill_tmp" ]; then
+    mv "$skill_tmp" "$skill_dir/SKILL.md"
+  else
+    rm -f "$skill_tmp"
+    echo "herdr skill refresh failed"
+  fi
+else
+  echo "skip herdr skill refresh"
+fi
 npx -y skills@latest update -g -y 2>&1 | grep -E 'Updated|up to date|failed|error' | tail -8 || true
 
 step gstack

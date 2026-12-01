@@ -111,7 +111,7 @@ Installed with `npm install -g <pkg>`. `install.sh` installs the **fleet core** 
 | skills | 1.7.0 | `npm install -g skills` |
 | tasks-axi | 0.2.6 | `npm install -g tasks-axi` |
 
-`scripts/update-all.sh` runs `npm update -g` for all globals.
+`scripts/update-all.sh --studio` updates global npm packages individually, except `npm` and `prime-agent`.
 
 ### Other globals on the MacBook (manual if needed)
 
