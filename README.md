@@ -66,6 +66,10 @@ Linked parent directories cause a refusal. The installer never writes through an
 Use a newer reviewed setup commit to change those pins.
 An existing Firstmate clone at another revision requires its own update procedure.
 
+`scripts/update-all.sh` runs the broad daily fleet update. Use `--dry-run` to preview its categories.
+Use `scripts/update-all.sh --pinned` for the reviewed package pins instead.
+See [Updating](docs/UPDATING.md) for the log and operational precautions.
+
 ## Portable core and optional services
 
 The core installs Codex, Herdr, Treehouse, WezTerm, fonts, and the Firstmate command dependencies.
@@ -96,7 +100,7 @@ Its old dry-run and verification behavior do not carry the portable profile's gu
 | [Provenance](docs/PORTABLE-PROVENANCE.md) | Source revisions, allowlisted fields, portable substitutions |
 | [Validation](docs/PORTABLE-VALIDATION.md) | Reproduction, isolated tests, proof limits |
 | [Skills](docs/PORTABLE-SKILLS.md) | Source metadata and custom skill preservation |
-| [Updating](docs/UPDATING.md) | Portable updates and historical Studio updates |
+| [Updating](docs/UPDATING.md) | Daily fleet and reviewed-pin updates |
 
 The older inventory, subscriptions, secrets, panels, and `sol6.md` files are historical Studio references.
 They do not define the portable install requirements.
