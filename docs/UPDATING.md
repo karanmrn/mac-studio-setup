@@ -18,6 +18,16 @@ Use the clone's owned `bin/fm-update.sh` procedure when its current contract per
 Existing custom skills remain intact. The portable installer does not run the full catalog updater.
 See [skill preservation](PORTABLE-SKILLS.md) for source metadata.
 
-`scripts/update-all.sh` repeats the portable upgrade procedure.
-`scripts/update-all.sh --studio` selects the historical broad updater.
-That updater is separate from the portable guarantees. Never run it while shared work is active.
+## Daily fleet update
+
+Run `scripts/update-all.sh --dry-run` to see the planned update categories without changing files or running updates.
+Run `scripts/update-all.sh` to update the daily fleet. `--studio` selects the same update.
+The script updates Homebrew, global npm packages, installed tool updaters, skills, gstack, Claude plugins, and Firstmate.
+It excludes `npm` and `prime-agent` from the individual npm package updates.
+It skips the no-mistakes update when its status reports a running pipeline.
+The updater can continue after errors. Check `~/karan-agent-workspace/data/deck/update-all.log` for each step.
+`FM_HOME` and `FM_DECK_DIR` can change the Firstmate directory and log location.
+The broad updater does not have the portable installer's guarantees. Stop shared work before running it.
+
+Run `scripts/update-all.sh --pinned --dry-run` to preview the reviewed pins.
+Run `scripts/update-all.sh --pinned` to repeat the portable upgrade.
