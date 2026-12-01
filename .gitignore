@@ -1,3 +1,4 @@
 install.log
 *.log
 .validation/
+.DS_Store
