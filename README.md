@@ -7,7 +7,7 @@ Firstmate remains the supervisor. Each worker uses an isolated worktree and its 
 ## Fresh Claude session on a new Mac
 
 Ask Claude Code to read this section and guide the MacBook Pro setup. The human must complete each login.
-Only one machine may run the fleet at a time. Stop the Studio fleet before starting it on the MacBook.
+For concurrent work on both machines, follow [Two Macs](docs/TWO-MACS.md).
 
 1. Install Homebrew from [brew.sh](https://brew.sh). Install GitHub CLI with `brew install gh`.
 2. Run `gh auth login` and `gh auth setup-git`. Use an account with access to Firstmate.
@@ -15,10 +15,8 @@ Only one machine may run the fleet at a time. Stop the Studio fleet before start
 4. Run `bash install.sh --dry-run`. Review the plan. Run `bash install.sh`.
 5. Run `codex login` and `claude auth login`. Complete both logins yourself.
 6. Run `bash verify.sh`. Resolve any reported differences before continuing.
-7. Copy the Studio Firstmate `data/` and `config/` directories privately by AirDrop or USB. Never upload them to GitHub.
-8. Review conflicts before copying private files. Preserve the MacBook's new credentials and the reviewed dispatch configuration.
-9. Run `bash verify.sh` again. Review any differences caused by the private transfer.
-10. Start the fleet on the MacBook only after the Studio fleet has stopped.
+7. Provision the MacBook as a separate remote secondmate home using [Two Macs](docs/TWO-MACS.md).
+8. Copy and read the private handover folder as described in that guide.
 
 The installer preserves existing files by default. Review differences before using `--replace-config`.
 That option backs up replaced files. It does not write through linked parent directories.
@@ -41,9 +39,9 @@ The checked-in configs provide the visual reference until a safely redacted scre
 
 Start with the [agent handover](docs/AGENT-HANDOVER.md) for the accepted install command, instruction reading order, and complete workflow contracts.
 
-## Install from this private repository
+## Install from this repository
 
-The repository remains private. Authenticate once with an account that can read this repository and `karanmrn/firstmate`.
+Authenticate once with an account that can read this repository and `karanmrn/firstmate`.
 Install Homebrew through [the official Homebrew instructions](https://brew.sh) first.
 
 1. Install GitHub CLI.
@@ -126,6 +124,7 @@ Its old dry-run and verification behavior do not carry the portable profile's gu
 
 | Guide | Contents |
 | --- | --- |
+| [Two Macs](docs/TWO-MACS.md) | MacBook setup, remote secondmate, and task ownership |
 | [Agent handover](docs/AGENT-HANDOVER.md) | Accepted bootstrap, instruction owners, fresh-agent prompt, proof limits |
 | [Workflow](docs/HOW-WE-WORK.md) | Codex startup, workers, inboxes, validation, delivery, supervision |
 | [Herdr](docs/HERDR.md) | Terminal presentation, keys, lifecycle isolation, reconnect |
