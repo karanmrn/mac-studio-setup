@@ -139,3 +139,16 @@ Its old dry-run and verification behavior do not carry the portable profile's gu
 
 The older inventory, subscriptions, secrets, panels, and `sol6.md` files are historical Studio references.
 They do not define the portable install requirements.
+
+## Optional PubMax runner
+
+`scripts/install-runners.sh` starts one ephemeral Linux runner in the dedicated `pubmax-ci` Colima profile.
+It requires the existing `pubmax-actions-runner:ubuntu24-x64` image and GitHub repository administration access.
+The profile uses a 30 GiB Docker disk, an 8 GiB root disk, and no host mounts.
+The runner uses the `pubmax-linux` label. Docker removes its container and workspace after each job.
+
+The supervisor checks the Mac data volume before starting a container. It refuses to start below 40 GB free.
+A runner that is already online can still accept a job if free space falls below 40 GB afterwards.
+Monitor host free space during jobs. The guard does not limit growth during a job.
+The service does not start Colima after a reboot. Start the profile before relying on the runner.
+The repository variable `PUBMAX_SELF_HOSTED` controls merge-group routing and is not changed by the installer.

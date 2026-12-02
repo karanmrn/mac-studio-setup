@@ -1,46 +1,35 @@
 #!/usr/bin/env bash
-# Install three self-hosted GitHub Actions runners for Singularityszn/pubmax.
-# Requires: gh auth login with repo admin, no sudo. Registration token fetched at install time.
+# Install one ephemeral Linux runner using the existing pubmax-ci image.
 set -euo pipefail
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+script_dir=$(cd "$(dirname "$0")" && pwd -P)
+runtime="$HOME/karan-agent-workspace/data/mac-runner-reinstall"
+agent="$HOME/Library/LaunchAgents/com.pubmax.ci-runners-v2.plist"
+label=com.pubmax.ci-runners-v2
 
-ORG_REPO="${ORG_REPO:-Singularityszn/pubmax}"
-RUNNER_USER="${RUNNER_USER:-$(whoami)}"
-RUNNER_HOME="${RUNNER_HOME:-$HOME}"
-LABELS="${LABELS:-self-hosted,pubmax-mac}"
-RUNNER_VERSION="${RUNNER_VERSION:-2.328.0}"
-
-install_one() {
-  local name="$1"
-  local dir="$RUNNER_HOME/actions-runner-pubmax${2}"
-  local svc_suffix="$3"
-  echo "=== $name -> $dir ==="
-  mkdir -p "$dir"
-  cd "$dir"
-  if [ ! -f ./config.sh ]; then
-    curl -fsSL -o actions-runner.tar.gz \
-      "https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-osx-arm64-${RUNNER_VERSION}.tar.gz"
-    tar xzf actions-runner.tar.gz
-    rm -f actions-runner.tar.gz
-  fi
-  token="$(gh api -X POST "repos/${ORG_REPO}/actions/runners/registration-token" --jq .token)"
-  ./config.sh --url "https://github.com/${ORG_REPO}" --token "$token" --name "$name" --labels "$LABELS" --unattended --replace
-  # Do NOT set PW_PORT in .env — pubmax-playwright-port derives from RUNNER_NAME (or set PW_PORT per runner if you must pin).
-  ./svc.sh install
-  ./svc.sh start
-  echo "launchd label: actions.runner.Singularityszn-pubmax.${name}"
-}
-
-install_one "karan-mac-pubmax" "" ""
-install_one "karan-mac-pubmax-2" "-2" "-2"
-install_one "karan-mac-pubmax-3" "-3" "-3"
-
-cat <<'EOF'
-
-Remove runners from GitHub when decommissioning a machine:
-  gh api -X DELETE repos/Singularityszn/pubmax/actions/runners/<runner-id>
-List runners:
-  gh api repos/Singularityszn/pubmax/actions/runners --jq '.runners[] | {id,name,status}'
-
-Playwright ports: workflows use .github/actions/pubmax-playwright-port — stable hash from RUNNER_NAME into 3100–3990 (step 10). Pin PW_PORT in runner .env only if two names collide.
-
-EOF
+available=$(df -Pk /System/Volumes/Data | awk 'NR == 2 {print $4}')
+if ! [[ "$available" =~ ^[0-9]+$ ]] || (( available < 39062500 )); then
+  echo 'Runner installation refused: less than 40 GB free or disk check failed' >&2
+  exit 1
+fi
+if launchctl print "gui/$(id -u)/$label" >/dev/null 2>&1 || [ -e "$agent" ]; then
+  echo "Runner service already exists: $label" >&2
+  exit 1
+fi
+colima start pubmax-ci --runtime docker --vm-type vz --vz-rosetta \
+  --cpus 4 --memory 8 --disk 30 --root-disk 8 --mount none --activate=false \
+  --ssh-agent=false --ssh-config=false --port-forwarder none --dns 1.1.1.1 --dns 8.8.8.8
+docker --host "unix://$HOME/.colima/pubmax-ci/docker.sock" image inspect pubmax-actions-runner:ubuntu24-x64 >/dev/null
+install -d -m 700 "$runtime"
+install -m 700 "$script_dir/runner-supervisor.sh" "$runtime/runner-supervisor.sh"
+/usr/libexec/PlistBuddy -c 'Clear dict' "$runtime/runner.plist"
+/usr/libexec/PlistBuddy -c "Add :Label string $label" "$runtime/runner.plist"
+/usr/libexec/PlistBuddy -c 'Add :ProgramArguments array' "$runtime/runner.plist"
+/usr/libexec/PlistBuddy -c "Add :ProgramArguments:0 string $runtime/runner-supervisor.sh" "$runtime/runner.plist"
+/usr/libexec/PlistBuddy -c 'Add :RunAtLoad bool true' "$runtime/runner.plist"
+/usr/libexec/PlistBuddy -c 'Add :KeepAlive bool true' "$runtime/runner.plist"
+/usr/libexec/PlistBuddy -c "Add :StandardOutPath string $runtime/runner.log" "$runtime/runner.plist"
+/usr/libexec/PlistBuddy -c "Add :StandardErrorPath string $runtime/runner.log" "$runtime/runner.plist"
+install -m 600 "$runtime/runner.plist" "$agent"
+launchctl bootstrap "gui/$(id -u)" "$agent"
+echo "Started $label. Check the runner in GitHub before enabling routing."
