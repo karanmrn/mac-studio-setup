@@ -1,3 +1,45 @@
 {
-  "default": {"harness": "codex", "model": "gpt-6.1-sol", "effort": "high"}
+  "rules": [
+    {
+      "when": "The task is extremely difficult: architectural, multi-system, performance-critical, or high-risk implementation where a wrong design is costly. Firstmate judges difficulty at intake and selects this rule only for that class.",
+      "use": {
+        "harness": "codex",
+        "model": "gpt-6.2-sol",
+        "effort": "high"
+      },
+      "why": "Captain 16 Nov 2026: \"use codex by difficulty, we will be using opus 5.5 as the orchestrator and codex for the rest of the tasks\". Opus 5.5 orchestrates; every worker runs Codex: Sol 6.1 for the hardest, Terra 6.1 high for ordinary work and investigations, Luna 6 max for small mechanical work. Previous Opus routing in config/crew-dispatch.json.bak-20261116-preCodex."
+    },
+    {
+      "when": "The task is a ship lane of ordinary difficulty: a bounded feature, a bug fix with a known cause, a UI defect with a spec, or a harvest change inside an existing pipeline.",
+      "use": {
+        "harness": "codex",
+        "model": "gpt-6.1-terra",
+        "effort": "high"
+      },
+      "why": "Captain 16 Nov 2026: \"use codex by difficulty, we will be using opus 5.5 as the orchestrator and codex for the rest of the tasks\". Opus 5.5 orchestrates; every worker runs Codex: Sol 6.1 for the hardest, Terra 6.1 high for ordinary work and investigations, Luna 6 max for small mechanical work. Previous Opus routing in config/crew-dispatch.json.bak-20261116-preCodex."
+    },
+    {
+      "when": "The deliverable is a plan, design, scouting report, investigation, review, or audit rather than merged code.",
+      "use": {
+        "harness": "codex",
+        "model": "gpt-6.1-terra",
+        "effort": "high"
+      },
+      "why": "Captain 16 Nov 2026: \"use codex by difficulty, we will be using opus 5.5 as the orchestrator and codex for the rest of the tasks\". Opus 5.5 orchestrates; every worker runs Codex: Sol 6.1 for the hardest, Terra 6.1 high for ordinary work and investigations, Luna 6 max for small mechanical work. Previous Opus routing in config/crew-dispatch.json.bak-20261116-preCodex."
+    },
+    {
+      "when": "The task is a trivial mechanical edit such as a rote rename, formatting sweep, targeted typo fix, or simple file gathering.",
+      "use": {
+        "harness": "codex",
+        "model": "gpt-6-luna",
+        "effort": "xhigh"
+      },
+      "why": "Captain 16 Nov 2026: \"use codex by difficulty, we will be using opus 5.5 as the orchestrator and codex for the rest of the tasks\". Opus 5.5 orchestrates; every worker runs Codex: Sol 6.1 for the hardest, Terra 6.1 high for ordinary work and investigations, Luna 6 max for small mechanical work. Previous Opus routing in config/crew-dispatch.json.bak-20261116-preCodex."
+    }
+  ],
+  "default": {
+    "harness": "codex",
+    "model": "gpt-6.1-terra",
+    "effort": "high"
+  }
 }

@@ -1,0 +1,13 @@
+[
+  {
+    "plugin_id": "persiyanov.reviewr",
+    "version": "0.52.1",
+    "enabled": true,
+    "source": {
+      "kind": "github",
+      "owner": "persiyanov",
+      "repo": "herdr-reviewr",
+      "resolved_commit": "aede1794248fbfc3fc8f45ff77977a718aadbef0"
+    }
+  }
+]

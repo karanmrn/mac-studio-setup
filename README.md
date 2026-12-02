@@ -1,8 +1,43 @@
-# Mac Studio and MacBook Air setup
+# Mac Studio and MacBook Pro setup
 
 This repository installs the portable Codex and Herdr workflow on Apple Silicon macOS.
-The default uses GPT-6.1 Sol with high reasoning where the account supports it.
+The portable Codex config uses GPT-6.2 Sol with high reasoning where the account supports it.
 Firstmate remains the supervisor. Each worker uses an isolated worktree and its own delivery contract.
+
+## Fresh Claude session on a new Mac
+
+Ask Claude Code to read this section and guide the MacBook Pro setup. The human must complete each login.
+Only one machine may run the fleet at a time. Stop the Studio fleet before starting it on the MacBook.
+
+1. Install Homebrew from [brew.sh](https://brew.sh). Install GitHub CLI with `brew install gh`.
+2. Run `gh auth login` and `gh auth setup-git`. Use an account with access to Firstmate.
+3. Clone this repository and check out the reviewed commit. Open Claude Code in that checkout after installation.
+4. Run `bash install.sh --dry-run`. Review the plan. Run `bash install.sh`.
+5. Run `codex login` and `claude auth login`. Complete both logins yourself.
+6. Run `bash verify.sh`. Resolve any reported differences before continuing.
+7. Copy the Studio Firstmate `data/` and `config/` directories privately by AirDrop or USB. Never upload them to GitHub.
+8. Review conflicts before copying private files. Preserve the MacBook's new credentials and the reviewed dispatch configuration.
+9. Run `bash verify.sh` again. Review any differences caused by the private transfer.
+10. Start the fleet on the MacBook only after the Studio fleet has stopped.
+
+The installer preserves existing files by default. Review differences before using `--replace-config`.
+That option backs up replaced files. It does not write through linked parent directories.
+
+The installed WezTerm and Herdr configs reproduce the Studio colours, fonts, spacing, and shortcuts.
+Install the pinned Reviewr plugin separately with `herdr plugin install --ref aede1794248fbfc3fc8f45ff77977a718aadbef0 persiyanov/herdr-reviewr`.
+Review the plugin before installing it. The plugin inventory does not include runtime state.
+The Starship config is installed, but shell startup files are not changed. Add `eval "$(starship init zsh)"` to your zsh configuration after review.
+Source `~/.config/mac-studio-setup/fleet-env.zsh` in your shell after review.
+
+The Claude settings file is an example at `~/.claude/settings.json.example`.
+Merge its reviewed settings into `~/.claude/settings.json` without overwriting existing credentials or hooks.
+The Codex config omits Studio project paths, trust records, server credentials, and machine-specific plugins.
+The status line omits the Studio's raw input capture to avoid saving private session data.
+Review [the installed skills inventory](docs/INSTALLED-SKILLS.md). Transfer custom skills privately when needed.
+The source inventory does not prove that every skill can be restored automatically.
+
+No screenshot is included. The available Studio screen contained private conversations and project details.
+The checked-in configs provide the visual reference until a safely redacted screenshot is available.
 
 Start with the [agent handover](docs/AGENT-HANDOVER.md) for the accepted install command, instruction reading order, and complete workflow contracts.
 

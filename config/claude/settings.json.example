@@ -6,8 +6,14 @@
     "defaultMode": "auto"
   },
   "statusLine": {
-    "command": "bash",
-    "args": ["$HOME/.claude/statusline.sh"]
+    "type": "command",
+    "command": "bash \"$HOME/.claude/statusline.sh\"",
+    "padding": 0
   },
-  "_comment": "Full settings on the MacBook are large (hooks, skillOverrides, allow rules). Copy hooks from firstmate backup or dotfiles after install. Never commit API keys or tokens."
+  "tui": "fullscreen",
+  "theme": "auto",
+  "skillListingBudgetFraction": 0.02,
+  "enabledPlugins": {
+    "codex@openai-codex": true
+  }
 }

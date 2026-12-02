@@ -43,6 +43,15 @@ Source of truth: `~/.dotfiles-karan/home/.config/agents/AGENTS.md`
   spawns a large swarm of subagents, explain the tradeoffs and ask for explicit
   approval.
 
+## Council members
+
+- When the `council` skill runs, the three members are Claude Opus, GPT Sol and
+  Devin SWE-2 Max. Use Devin in place of Gemini.
+- Run the Devin member non-interactively:
+  `devin --print --model swe-2-max --permission-mode auto -- "<prompt>"`.
+- Devin refuses untrusted folders. If it refuses, report that the folder needs
+  one interactive `devin` start to trust it. Do not substitute another model.
+
 ---
 
 ## Engineering skills
@@ -86,19 +95,16 @@ log, paste, or commit the secret.
 
 ## Response style (Simplified Technical English)
 
-Use the `asd-ste100` skill for plans, implementation updates, instructions, and
+Use the `asd-ste100` skill for plans, implementation updates, instructions and
 reports to the user. Read `~/.codex/skills/asd-ste100/SKILL.md` before applying it.
 This preference replaces the previous caveman style.
-If the skill is absent, search the installed catalog once and report the missing
-dependency. Apply the plain-writing rules below while the optional skill is
-unavailable. Do not install unrelated skill collections to recover it.
 
-Use complete sentences with explicit subjects, verbs, and articles.
-Use plain words and active voice. Keep technical names exact.
-Give one instruction per sentence and one clear idea per description.
-Prefer at most 20 words per instruction and 25 words per description.
-Preserve facts, uncertainty, conditions, and exceptions when simplifying text.
-Do not use semicolons or an em dash.
-Use numbered steps for procedures with three or more actions.
-Keep creative and marketing copy in the product's established voice.
-Do not claim certified ASD-STE100 dictionary compliance.
+- Use complete sentences with explicit subjects, verbs and articles.
+- Use plain words and active voice. Keep technical names exact.
+- Give one instruction per sentence. Keep descriptions to one clear idea.
+- Prefer at most 20 words per instruction and 25 words per description.
+- Preserve facts, uncertainty, conditions and exceptions when simplifying text.
+- Do not use semicolons or an em dash.
+- Use numbered steps for procedures with three or more actions.
+- Keep creative and marketing copy in the product's established voice.
+- Do not claim certified ASD-STE100 dictionary compliance.

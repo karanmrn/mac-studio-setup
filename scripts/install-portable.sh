@@ -128,7 +128,7 @@ checkout_firstmate() {
     [ "$(git -C "$FM_HOME" rev-parse HEAD)" = "$FIRSTMATE_COMMIT" ] || exit 1
   fi
 }
-say 'Portable Codex/Herdr setup: gpt-6.1-sol, high reasoning.'
+say 'Portable Codex/Herdr setup: gpt-6.2-sol, high reasoning.'
 say 'Capacity: one supervisor, one worker, one build at a time.'
 if [ "$CONFIG_ONLY" != 1 ]; then
   [ "$(uname -s)-$(uname -m)" = Darwin-arm64 ] || {
@@ -140,11 +140,11 @@ if [ "$CONFIG_ONLY" != 1 ]; then
     gh auth status >/dev/null 2>&1 || { say 'Run gh auth login and gh auth setup-git first.' >&2; exit 1; }
   fi
   # Homebrew verifies its signed metadata and package checksums. No broad upgrade.
-  for package in node@22 jq ripgrep python@3.13; do
+  for package in node@22 jq ripgrep python@3.13 starship; do
     if [ "$DRY_RUN" != 1 ] && brew list --versions "$package" >/dev/null 2>&1; then continue; fi
     run env HOMEBREW_NO_AUTO_UPDATE=1 brew install "$package"
   done
-  for cask in wezterm font-jetbrains-mono-nerd-font font-hack-nerd-font; do
+  for cask in wezterm claude-code font-jetbrains-mono-nerd-font font-hack-nerd-font; do
     if [ "$DRY_RUN" != 1 ] && brew list --cask --versions "$cask" >/dev/null 2>&1; then continue; fi
     run env HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask "$cask"
   done
@@ -185,7 +185,13 @@ fi
 put "$ROOT/config/codex/config.toml" "$HOME/.codex/config.toml"
 put "$ROOT/config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 put "$ROOT/config/terminal/wezterm.lua" "$HOME/.config/wezterm/wezterm.lua"
+put "$ROOT/config/terminal/starship.toml" "$HOME/.config/starship.toml"
 put "$ROOT/config/terminal/fleet-env.zsh" "$HOME/.config/mac-studio-setup/fleet-env.zsh"
+put "$ROOT/config/agents/global-AGENTS.md" "$HOME/.config/agents/AGENTS.md"
+put "$ROOT/config/agents/global-AGENTS.md" "$HOME/.claude/CLAUDE.md"
+put "$ROOT/config/claude/statusline.sh" "$HOME/.claude/statusline.sh"
+put "$ROOT/config/claude/settings.json.example" "$HOME/.claude/settings.json.example"
+put "$ROOT/config/herdr/plugins.example.json" "$HOME/.config/mac-studio-setup/herdr-plugins.example.json"
 # These are Firstmate-supported configuration files, not private task state.
 if [ "$CONFIG_ONLY" = 1 ] || [ "$DRY_RUN" = 1 ] || [ -d "$FM_HOME/.git" ]; then
   put "$ROOT/config/codex/crew-dispatch.json" "$FM_HOME/config/crew-dispatch.json"
