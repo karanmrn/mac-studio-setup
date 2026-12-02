@@ -1,3 +1,29 @@
-# Fresh sessions use the account's supported model catalog and context limits.
-model = "gpt-6.1-sol"
+# Portable allowlist from the Studio. Machine-specific projects and credentials are excluded.
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
+model_context_window = 500000
+model_auto_compact_token_limit = 450000
+approval_policy = "never"
+approvals_reviewer = "user"
+sandbox_mode = "danger-full-access"
+
+[features]
+hooks = true
+memories = true
+chronicle = true
+
+[memories]
+generate_memories = true
+use_memories = true
+
+[tui]
+status_line = ["model-with-reasoning", "five-hour-limit", "weekly-limit", "context-used", "context-window-size", "thread-title"]
+
+[shell_environment_policy]
+inherit = "core"
+
+[shell_environment_policy.set]
+ENABLE_TOOL_SEARCH = "true"
+
+[agents]
+max_depth = 1

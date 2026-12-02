@@ -4,10 +4,6 @@
 
 input=$(cat)
 
-# One-time capture of the raw payload so the available fields can be inspected.
-DUMP="$HOME/.claude/statusline-input.json"
-[ -f "$DUMP" ] || printf '%s' "$input" > "$DUMP" 2>/dev/null
-
 j() { printf '%s' "$input" | jq -r "$1 // empty" 2>/dev/null; }
 
 # ---- model, directory, branch ----

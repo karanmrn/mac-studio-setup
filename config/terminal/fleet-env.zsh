@@ -10,5 +10,5 @@ fm() {
     return 1
   fi
   cd "$FM_HOME" || return
-  codex --model gpt-6.1-sol -c 'model_reasoning_effort="high"' "$@"
+  codex --model gpt-6.2-sol -c 'model_reasoning_effort="high"' "$@"
 }

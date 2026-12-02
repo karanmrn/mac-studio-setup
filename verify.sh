@@ -12,10 +12,16 @@ check() {
   if "$@"; then printf 'PASS: %s\n' "$*";
   else printf 'FAIL: %s\n' "$*"; fail=$((fail + 1)); fi
 }
-check test -f "$HOME/.codex/config.toml"
-check test -f "$HOME/.config/herdr/config.toml"
-check test -f "$HOME/.config/wezterm/wezterm.lua"
-check test -f "$HOME/.config/mac-studio-setup/fleet-env.zsh"
+check cmp -s "$ROOT/config/codex/config.toml" "$HOME/.codex/config.toml"
+check cmp -s "$ROOT/config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+check cmp -s "$ROOT/config/terminal/wezterm.lua" "$HOME/.config/wezterm/wezterm.lua"
+check cmp -s "$ROOT/config/terminal/starship.toml" "$HOME/.config/starship.toml"
+check cmp -s "$ROOT/config/terminal/fleet-env.zsh" "$HOME/.config/mac-studio-setup/fleet-env.zsh"
+check cmp -s "$ROOT/config/agents/global-AGENTS.md" "$HOME/.config/agents/AGENTS.md"
+check cmp -s "$ROOT/config/agents/global-AGENTS.md" "$HOME/.claude/CLAUDE.md"
+check cmp -s "$ROOT/config/claude/statusline.sh" "$HOME/.claude/statusline.sh"
+check cmp -s "$ROOT/config/claude/settings.json.example" "$HOME/.claude/settings.json.example"
+check cmp -s "$ROOT/config/herdr/plugins.example.json" "$HOME/.config/mac-studio-setup/herdr-plugins.example.json"
 check cmp -s "$ROOT/config/codex/crew-dispatch.json" "$FM_HOME/config/crew-dispatch.json"
 check grep -qx herdr "$FM_HOME/config/backend"
 check grep -qx codex "$FM_HOME/config/crew-harness"

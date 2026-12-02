@@ -58,8 +58,7 @@ elif name=='git':
 
 class PortableInstall(unittest.TestCase):
     def setUp(self):
-        (ROOT/'.validation').mkdir(exist_ok=True)
-        self.temp = tempfile.TemporaryDirectory(prefix='public-installer-', dir=ROOT/'.validation')
+        self.temp = tempfile.TemporaryDirectory(prefix='public-installer-', dir=os.path.realpath(tempfile.gettempdir()))
         self.lab = Path(self.temp.name)
         self.home = self.lab/'home with spaces'
         self.home.mkdir()
@@ -128,7 +127,7 @@ class PortableInstall(unittest.TestCase):
     def test_dry_run_never_writes_home_or_calls_package_network_tools(self):
         output = self.run_script(args=['--dry-run'])
         self.assert_home_unchanged()
-        self.assertIn('gpt-6.1-sol', output)
+        self.assertIn('gpt-6.2-sol', output)
         self.assertNotIn('no-mistakes 1.84.0 from', output)
         self.assertNotIn('npm', self.calls())
         self.assertNotIn('curl', self.calls())
@@ -153,6 +152,12 @@ class PortableInstall(unittest.TestCase):
         self.assertNotIn('no-mistakes', self.calls())
         self.assertFalse((self.home/'.codex/hooks.json').exists())
 
+    def test_verifier_detects_drift_in_installed_terminal_config(self):
+        self.run_script(args=['--config-only'])
+        self.run_script(file='verify.sh', args=['--config-only'])
+        (self.home/'.config/wezterm/wezterm.lua').write_text('drift\n')
+        self.run_script(file='verify.sh', args=['--config-only'], expected=1)
+
     def test_conflict_is_preserved_until_explicit_backed_up_replacement(self):
         config = self.home/'.codex/config.toml'
         config.parent.mkdir()
@@ -166,7 +171,7 @@ class PortableInstall(unittest.TestCase):
         backups = self.home/'.local/state/mac-studio-setup/backups'
         saved = list(backups.rglob('config.toml'))
         self.assertTrue(any('existing-model' in p.read_text() for p in saved))
-        self.assertIn('gpt-6.1-sol', config.read_text())
+        self.assertIn('gpt-6.2-sol', config.read_text())
         self.assertEqual(skills.read_text(), 'custom skill source\n')
 
     def test_symlink_replacement_backs_up_node_and_leaves_owner_untouched(self):
