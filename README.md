@@ -4,6 +4,8 @@ This repository installs the portable Codex and Herdr workflow on Apple Silicon 
 The portable Codex config uses GPT-6.2 Sol with high reasoning where the account supports it.
 Firstmate remains the supervisor. Each worker uses an isolated worktree and its own delivery contract.
 
+For Mac Pro setup and manual service steps, see the [Mac Pro checklist](docs/MAC-PRO.md).
+
 ## Fresh Claude session on a new Mac
 
 Ask Claude Code to read this section and guide the MacBook Pro setup. The human must complete each login.

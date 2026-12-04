@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>com.pubmax.ci-runners-v2</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__FM_HOME__/data/mac-runner-reinstall/runner-supervisor.sh</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>__FM_HOME__/data/mac-runner-reinstall/runner.log</string>
+	<key>StandardOutPath</key>
+	<string>__FM_HOME__/data/mac-runner-reinstall/runner.log</string>
+</dict>
+</plist>

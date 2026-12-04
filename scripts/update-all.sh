@@ -81,7 +81,13 @@ for updater in omp devin opencode droid hermes t3; do
   if command -v "$updater" >/dev/null 2>&1; then
     action=update
     [ "$updater" = opencode ] && action=upgrade
-    "$updater" "$action" 2>&1 || echo "$updater $action failed"
+    if [ "$updater" = opencode ]; then
+      CI=1 python3 "$ROOT/scripts/noninteractive-upgrade.py" "$updater" "$action" 2>&1 || echo "$updater $action failed or was cancelled"
+    elif [ "$updater" = devin ]; then
+      "$updater" "$action" </dev/null 2>&1 || echo "devin update failed; check Devin authentication"
+    else
+      "$updater" "$action" 2>&1 || echo "$updater $action failed"
+    fi
   else
     echo "skip $updater"
   fi
