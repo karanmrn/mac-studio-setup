@@ -17,6 +17,7 @@ For concurrent work on both machines, follow [Two Macs](docs/TWO-MACS.md).
 4. Run `bash install.sh --dry-run`. Review the plan. Run `bash install.sh`.
 5. Run `codex login` and `claude auth login`. Complete both logins yourself.
 6. Run `bash verify.sh`. Resolve any reported differences before continuing.
+   Sign in to T3 Code and open Rex once. See [Rex and T3 Code](docs/REX-T3.md).
 7. Provision the MacBook as a separate remote secondmate home using [Two Macs](docs/TWO-MACS.md).
 8. Copy and read the private handover folder as described in that guide.
 
@@ -108,6 +109,8 @@ See [Updating](docs/UPDATING.md) for the log and operational precautions.
 ## Portable core and optional services
 
 The core installs Codex, Herdr, Treehouse, WezTerm, fonts, and the Firstmate command dependencies.
+It also installs Rex, T3 Code (Nightly), and the `t3` CLI. It skips an app that is already in `/Applications`.
+The pinned `t3` archive has a SHA-256 check. After that, `t3 update` keeps the CLI current.
 Node, Python, jq, and ripgrep use Homebrew's checked packages.
 Codex and AXI packages use explicit npm versions and registry integrity verification.
 Herdr and Treehouse use versioned release assets with pinned SHA-256 checksums.
@@ -137,6 +140,7 @@ Its old dry-run and verification behavior do not carry the portable profile's gu
 | [Validation](docs/PORTABLE-VALIDATION.md) | Reproduction, isolated tests, proof limits |
 | [Skills](docs/PORTABLE-SKILLS.md) | Source metadata and custom skill preservation |
 | [Updating](docs/UPDATING.md) | Daily fleet and reviewed-pin updates |
+| [Rex and T3 Code](docs/REX-T3.md) | Rex server, T3 Code install, updates, and use on both Macs |
 
 The older inventory, subscriptions, secrets, panels, and `sol6.md` files are historical Studio references.
 They do not define the portable install requirements.

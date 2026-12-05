@@ -26,3 +26,14 @@ The primary routes work to a whole remote home over SSH. The remote home owns it
 - Keep one shared no-mistakes daemon per machine. Do not restart it while other work uses it.
 - Do not copy the Studio's entire `data/`, `config/`, credentials, or runtime state into the MacBook home.
 - Keep private briefings, credentials, and backlog contents out of this public repository.
+
+## T3 Code and Rex
+
+The captain also raises pull requests from T3 Code threads in Rex terminals on both Macs. A T3 thread is a task, so the one-task-per-machine rule applies to it.
+
+- Record the owning Mac in the Firstmate backlog before you start a T3 thread.
+- Start the thread on the Mac that owns the task. Never run the same task on both Macs.
+- Keep T3 threads out of Firstmate worker worktrees and out of the checkout Firstmate operates from.
+- Each Mac runs its own Rex server and T3 home. Remote access shows the other Mac's sessions but does not move a task.
+
+See [Rex and T3 Code](REX-T3.md) for installation, the Rex server, and remote access.

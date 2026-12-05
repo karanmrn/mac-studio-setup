@@ -53,6 +53,21 @@ Labels: `self-hosted`, `pubmax-mac`.
 | `~/.config/secrets/claudex.env` | Optional Anthropic token for `claudex` shell helper (dotfiles) |
 | MCP OAuth | Claude `claude mcp` / Codex / Cursor server configs — re-login on new machine |
 
+## Rex and T3 Code
+
+Each Mac creates these values when you sign in or pair. Never copy them into Git or between Macs.
+
+| Path or item | Purpose |
+|------|---------|
+| `~/.t3/service.env` | T3 background service settings, such as `T3CODE_LAN` |
+| `~/.t3/userdata/` | T3 projects, threads and sign-in state |
+| T3 Connect sign-in | Remote access through the captain's T3 account |
+| `t3 pair` pairing codes | One-time codes for `t3 environment link` |
+| `~/Library/Application Support/rex/` | Rex host ID, server state and socket |
+| Rex Tailscale login | Tailnet node for `rex server tailscale on` |
+
+See [Rex and T3 Code](REX-T3.md) for the setup steps.
+
 ## `no-mistakes`
 
 Global `~/.no-mistakes/config.yaml` has **no** API keys; agents use harness logins. OpenRouter models need `OPENROUTER_API_KEY` in the environment when using Prime/pi routes.

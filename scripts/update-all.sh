@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Daily fleet update: brew, npm globals, self-updaters, skills, gstack, Claude plugins, firstmate.
+# Rex and T3 Code desktop apps update themselves in-app. brew upgrade skips auto-updating casks.
 # Stop shared work before running the updater (see docs/UPDATING.md).
 set -u
 
@@ -24,6 +25,8 @@ Dry run: no updates or log writes
 brew update and upgrade
 npm globals: install latest individually, except npm and prime-agent
 self-updaters: grok, cursor-agent, no-mistakes, vp, treehouse, omp, devin, opencode, droid, hermes, t3, uv
+t3: no input and no background service restart
+Rex and T3 Code apps: in-app updates, not brew upgrade
 skills: refresh Herdr skill and update global skills
 gstack: compare versions and update when different
 Claude plugins: update installed plugins
@@ -83,6 +86,9 @@ for updater in omp devin opencode droid hermes t3; do
     [ "$updater" = opencode ] && action=upgrade
     if [ "$updater" = opencode ]; then
       CI=1 python3 "$ROOT/scripts/noninteractive-upgrade.py" "$updater" "$action" 2>&1 || echo "$updater $action failed or was cancelled"
+    elif [ "$updater" = t3 ]; then
+      # Without --yes, t3 never restarts its background service under running agent turns.
+      python3 "$ROOT/scripts/noninteractive-upgrade.py" t3 update 2>&1 || echo "t3 update failed or was cancelled"
     elif [ "$updater" = devin ]; then
       "$updater" "$action" </dev/null 2>&1 || echo "devin update failed; check Devin authentication"
     else
@@ -156,12 +162,17 @@ else
 fi
 
 step versions
-for c in brew gh claude codex opencode pi grok cursor-agent herdr no-mistakes treehouse quota-axi; do
+for c in brew gh claude codex opencode pi grok cursor-agent herdr no-mistakes treehouse quota-axi t3; do
   if command -v "$c" >/dev/null 2>&1; then
-    ver="$("$c" --version 2>&1 | head -1 | grep -oE '[0-9]+(\.[0-9]+){0,2}' | head -1)"
+    ver="$("$c" --version 2>&1 | head -1 | grep -oE '[0-9]+(\.[0-9]+){1,2}' | head -1)"
     printf '%s=%s ' "$c" "${ver:-ok}"
   fi
 done
+# rex has no --version flag. Read the version without starting a server.
+if command -v rex >/dev/null 2>&1; then
+  ver="$(rex version --autostart=false 2>&1 | head -1 | grep -oE '[0-9]+(\.[0-9]+){1,2}' | head -1)"
+  printf 'rex=%s ' "${ver:-ok}"
+fi
 echo
 
 echo "===== done $(date -u '+%F %T')Z ====="

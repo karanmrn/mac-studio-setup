@@ -12,6 +12,18 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA = 'ab8d03ad1360baf4edeed3a1c57867d2e8237092'
+T3_VERSION = '0.1.14-nightly.20261205.5748'
+T3_PREFIX = f't3-{T3_VERSION}-darwin-arm64'
+# The standalone t3 writes the same launcher script that `t3 update` later replaces.
+T3_MOCK = '''#!/bin/sh
+case "$1" in
+  install)
+    mkdir -p "$HOME/.local/bin"
+    printf "#!/bin/sh\\nexec '%s' \\"\\$@\\"\\n" "$0" > "$HOME/.local/bin/t3"
+    chmod 755 "$HOME/.local/bin/t3" ;;
+  --version) echo "t3 v''' + T3_VERSION + '''" ;;
+esac
+'''
 MOCK = r'''#!/usr/bin/python3
 import json, os, pathlib, shutil, sys
 name=pathlib.Path(sys.argv[0]).name
@@ -25,7 +37,7 @@ elif name=='brew':
 elif name=='gh': sys.exit(int(os.environ.get('AUTH_FAIL','0')))
 elif name=='curl':
  out=pathlib.Path(args[args.index('-o')+1]);url=args[args.index('-o')-1]
- asset='herdr' if 'herdr-macos' in url else ('treehouse' if 'treehouse-' in url else 'no-mistakes')
+ asset='herdr' if 'herdr-macos' in url else ('treehouse' if 'treehouse-' in url else ('t3' if 't3code' in url else 'no-mistakes'))
  shutil.copyfile(root/('asset-'+asset),out)
  if os.environ.get('CORRUPT'): out.write_bytes(b'corrupted download')
 elif name=='npm':
@@ -94,15 +106,39 @@ class PortableInstall(unittest.TestCase):
             key = name.upper().replace('-', '_')+'_SHA256'
             text = re.sub(key+r'=[0-9a-f]+', key+'='+digest, text)
         versions.write_text(text)
+        self.write_t3_asset()
+        self.apps = self.lab/'Applications'
+        self.apps.mkdir()
         self.env = dict(os.environ, HOME=str(self.home), FM_HOME=str(self.home/'karan-agent-workspace'),
-                        PATH=str(self.bin)+':/usr/bin:/bin', MOCK_ROOT=str(self.lab), MOCK_SOURCE=str(self.repo), TMPDIR=str(self.lab/'tmp'), INSTALL_DRY_RUN='0')
+                        PATH=str(self.bin)+':/usr/bin:/bin', MOCK_ROOT=str(self.lab), MOCK_SOURCE=str(self.repo), TMPDIR=str(self.lab/'tmp'), INSTALL_DRY_RUN='0',
+                        MAC_SETUP_APPDIR=str(self.apps))
         self.env.pop('CODEX_HOME', None)
+        self.env.pop('T3CODE_HOME', None)
         # macOS's /usr/bin/python3 launcher can create its own runtime cache.
         # Warm that exact boundary before measuring installer-created changes.
         subprocess.run([str(self.bin/'uname'), '-s'], env=self.env, check=True,
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         (self.lab/'calls').unlink()
         self.runtime_baseline = self.snapshot()
+
+    def write_t3_asset(self, extra=None):
+        asset = self.lab/'asset-t3'
+        with tarfile.open(asset, 'w:gz') as tar:
+            folder = tarfile.TarInfo(T3_PREFIX)
+            folder.type = tarfile.DIRTYPE
+            folder.mode = 0o755
+            tar.addfile(folder)
+            payload = T3_MOCK.encode()
+            info = tarfile.TarInfo(T3_PREFIX+'/t3')
+            info.size = len(payload)
+            info.mode = 0o755
+            tar.addfile(info, io.BytesIO(payload))
+            if extra:
+                tar.addfile(extra)
+        versions = self.repo/'config/portable-versions.sh'
+        import re
+        digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+        versions.write_text(re.sub(r'T3_SHA256=[0-9a-f]+', 'T3_SHA256='+digest, versions.read_text()))
 
     def tearDown(self):
         self.temp.cleanup()
@@ -131,6 +167,9 @@ class PortableInstall(unittest.TestCase):
         self.assertNotIn('no-mistakes 1.84.0 from', output)
         self.assertNotIn('npm', self.calls())
         self.assertNotIn('curl', self.calls())
+        self.assertIn('DRY_RUN: t3 '+T3_VERSION, output)
+        self.assertIn('brew install --cask rex-app', output)
+        self.assertIn('brew install --cask t3-code@nightly', output)
 
     def test_dry_run_assertion_rejects_installer_created_write(self):
         entrypoint = self.repo/'install.sh'
@@ -151,6 +190,46 @@ class PortableInstall(unittest.TestCase):
         self.assertEqual(self.calls().count('"npm", "install"'), calls)
         self.assertNotIn('no-mistakes', self.calls())
         self.assertFalse((self.home/'.codex/hooks.json').exists())
+
+    def test_t3_cli_installs_once_into_the_runtime_layout(self):
+        self.run_script()
+        launcher = self.home/'.local/bin/t3'
+        runtime = self.home/'.t3/runtime/versions'/T3_VERSION
+        self.assertEqual((runtime/'.install-complete').read_text(), T3_VERSION+'\n')
+        self.assertIn(str(runtime/'t3'), launcher.read_text())
+        self.assertIn('"install", "--cask", "rex-app"', self.calls())
+        self.assertIn('"install", "--cask", "t3-code@nightly"', self.calls())
+        downloads = self.calls().count('t3code')
+        self.run_script(args=['--upgrade'])
+        self.assertEqual(self.calls().count('t3code'), downloads)
+
+    def test_existing_t3_command_is_never_replaced_by_the_pin(self):
+        launcher = self.home/'.local/bin/t3'
+        launcher.parent.mkdir(parents=True)
+        launcher.write_text('#!/bin/sh\necho t3 v9.9.9-nightly\n')
+        output = self.run_script(args=['--upgrade'])
+        self.assertIn('Preserved existing t3 command', output)
+        self.assertIn('9.9.9', launcher.read_text())
+        self.assertNotIn('t3code', self.calls())
+        self.assertFalse((self.home/'.t3').exists())
+
+    def test_existing_rex_beta_and_t3_apps_are_preserved(self):
+        (self.apps/'Rex Beta.app').mkdir()
+        (self.apps/'T3 Code (Nightly).app').mkdir()
+        output = self.run_script()
+        self.assertIn('Preserved existing app', output)
+        self.assertNotIn('"--cask", "rex-app"', self.calls())
+        self.assertNotIn('"--cask", "t3-code@nightly"', self.calls())
+
+    def test_t3_archive_with_link_or_escape_path_is_refused(self):
+        link = tarfile.TarInfo(T3_PREFIX+'/escape')
+        link.type = tarfile.SYMTYPE
+        link.linkname = '/etc'
+        for extra in (link, tarfile.TarInfo('../outside')):
+            self.write_t3_asset(extra)
+            self.run_script(expected=1)
+            self.assertFalse((self.home/'.t3').exists())
+            self.assertFalse((self.home/'.local/bin/t3').exists())
 
     def test_verifier_detects_drift_in_installed_terminal_config(self):
         self.run_script(args=['--config-only'])
