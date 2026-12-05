@@ -42,6 +42,10 @@ case "$(basename "$0")" in
       echo 'Error: Update failed: [unauthenticated] Error'
       exit 1
     fi ;;
+  cursor-agent)
+    [ "$1" = update ] && { echo 'Error: Update failed: [unauthenticated] Error'; exit 1; } ;;
+  treehouse)
+    [ "$1" = update ] && { echo 'checking for updates: GitHub API returned status 403'; exit 1; } ;;
   droid) echo 'droid reached' ;;
   t3)
     if [ "$1" = update ]; then
@@ -80,6 +84,10 @@ exit 0
             self.assertNotIn('devin prompt answered', log)
             self.assertIn('grok: needs sign-in: grok login', log)
             self.assertNotIn('NoSuchKey', log)
+            self.assertIn('cursor-agent: needs sign-in: cursor-agent login', log)
+            self.assertNotIn('[unauthenticated]', log)
+            self.assertIn('treehouse: GitHub API refused the release check (403, likely a rate '
+                          'limit); retry later', log)
             self.assertIn('droid reached', log)
             self.assertNotIn('prompt would wait', log)
             self.assertIn('t3 noninteractive', log)
@@ -153,6 +161,15 @@ class NoninteractiveUpgradeTest(unittest.TestCase):
         result = self.run_wrapper('--name', 'grok', '--login-hint', 'grok login', '--', 'bash', '-c',
                                   'echo "HTTP 401 Unauthorized"; echo "stack trace"; exit 1')
         self.assertEqual(result.stdout, 'grok: needs sign-in: grok login\n')
+
+    def test_github_rate_limit_replaces_stack_trace(self):
+        result = self.run_wrapper('--name', 't3', '--', 'bash', '-c',
+                                  'echo "ERROR CliUpdateError"; echo "  at frame"; '
+                                  'echo "(403 GET https://api.github.com/repos/x/y/releases)"; '
+                                  'exit 1')
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, 't3: GitHub API refused the release check (403, likely '
+                                        'a rate limit); retry later\n')
 
 
 if __name__ == '__main__':

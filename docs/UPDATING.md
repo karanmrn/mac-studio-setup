@@ -32,6 +32,8 @@ When a limit expires, the script stops that updater and its child processes, wri
 `devin update` exits with no output when it has no terminal. The script gives it a pseudo-terminal that receives only end of file.
 The script updates opencode through the installer that owns it: `opencode upgrade --method curl` for `~/.opencode/bin`, or `vp update -g opencode-ai` for a Vite+ copy.
 A grok sign-in error, or a 404 from the grok release server, writes one line: `grok: needs sign-in: grok login`.
+A cursor-agent sign-in error writes `cursor-agent: needs sign-in: cursor-agent login`.
+A GitHub API 403 during a release check, usually a rate limit, writes one line instead of a stack trace.
 The script uses the same `PATH` order as the login shell. Stale Vite+ copies of grok and opencode come last.
 It runs `t3 update` with no input and without `--yes`, so the update never restarts the T3 background service.
 Rex and T3 Code (Nightly) update themselves in-app. See [Rex and T3 Code](REX-T3.md#update).

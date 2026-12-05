@@ -25,7 +25,7 @@ Dry run: no updates or log writes
 brew update and upgrade
 npm globals: install latest individually, except npm and prime-agent
 self-updaters: grok, cursor-agent, no-mistakes, vp, treehouse, omp, devin, opencode, droid, hermes, t3, uv
-self-updaters: no input, a time limit per tool, and one sign-in line for grok
+self-updaters: no input, a time limit per tool, and one sign-in line for grok and cursor-agent
 devin: pseudo-terminal that only receives end of file
 opencode: update through its owning installer, not the opencode upgrade prompt
 t3: no input and no background service restart
@@ -83,7 +83,7 @@ else
   echo "skip grok"
 fi
 if command -v cursor-agent >/dev/null 2>&1; then
-  updater --name cursor-agent --tail 1 -- cursor-agent update
+  updater --name cursor-agent --tail 1 --login-hint "cursor-agent login" -- cursor-agent update
 else
   echo "skip cursor-agent"
 fi

@@ -11,6 +11,7 @@ the whole process group is stopped and the exit status is 124.
 UPDATE_ALL_TIMEOUT sets the default limit (300 seconds).
 With --login-hint, an authentication or missing-release error prints one line:
 "NAME: needs sign-in: COMMAND".
+A failed GitHub release check with status 403 also prints one line.
 """
 import argparse
 import os
@@ -27,6 +28,8 @@ ANSI = re.compile(rb'\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|[@
 LOGIN_ERRORS = re.compile(
     r'unauthenticated|unauthorized|not (?:logged|signed) in|HTTP 40[134]\b|NoSuchKey',
     re.IGNORECASE)
+GITHUB_LIMIT = re.compile(r'(?:403|rate limit).*api\.github\.com|GitHub API returned status 403',
+                          re.IGNORECASE)
 
 
 def default_timeout():
@@ -131,6 +134,10 @@ def main():
     if args.login_hint and any(LOGIN_ERRORS.search(line) for line in lines):
         print(f'{name}: needs sign-in: {args.login_hint}')
         return 0
+    if returncode != 0 and any(GITHUB_LIMIT.search(line) for line in lines):
+        print(f'{name}: GitHub API refused the release check (403, likely a rate limit); '
+              'retry later')
+        return returncode
     shown = lines[-args.tail:] if args.tail else lines
     for line in shown:
         print(line)
