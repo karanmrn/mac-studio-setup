@@ -7,7 +7,18 @@ CONFIG_ONLY=0
 if [ "${1:-}" = --config-only ]; then CONFIG_ONLY=1; shift; fi
 [ "$#" = 0 ] || { echo 'Usage: verify.sh [--config-only|--studio]' >&2; exit 2; }
 FM_HOME=${FM_HOME:-$HOME/karan-agent-workspace}
+APPDIR=${MAC_SETUP_APPDIR:-/Applications}
 fail=0
+# The rex CLI is the Rex Server helper inside the app. Homebrew links it as `rex`.
+rex_version() {
+  local rex app
+  rex=$(command -v rex || true)
+  for app in Rex.app 'Rex Beta.app'; do
+    [ -n "$rex" ] || [ ! -x "$APPDIR/$app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" ] ||
+      rex="$APPDIR/$app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"
+  done
+  [ -n "$rex" ] && "$rex" version --autostart=false >/dev/null
+}
 check() {
   if "$@"; then printf 'PASS: %s\n' "$*";
   else printf 'FAIL: %s\n' "$*"; fail=$((fail + 1)); fi
@@ -26,7 +37,7 @@ check cmp -s "$ROOT/config/codex/crew-dispatch.json" "$FM_HOME/config/crew-dispa
 check grep -qx herdr "$FM_HOME/config/backend"
 check grep -qx codex "$FM_HOME/config/crew-harness"
 if [ "$CONFIG_ONLY" != 1 ]; then
-  for cmd in brew gh git node python3 jq rg codex gh-axi tasks-axi quota-axi chrome-devtools-axi herdr treehouse; do
+  for cmd in brew gh git node python3 jq rg codex gh-axi tasks-axi quota-axi chrome-devtools-axi herdr treehouse t3; do
     check command -v "$cmd"
   done
   check test -d "$FM_HOME/.git"
@@ -34,7 +45,11 @@ if [ "$CONFIG_ONLY" != 1 ]; then
   check codex --version
   check herdr --version
   check treehouse --version
+  check t3 --version
+  check test -d "$APPDIR/T3 Code (Nightly).app"
+  check rex_version
   printf '%s\n' 'LOGIN/RUNTIME: review codex login status, /model, hook trust, and Herdr client/server compatibility interactively.'
+  printf '%s\n' 'REX/T3: check sign-in, the Rex server, and T3 remote access with docs/REX-T3.md.'
 fi
 printf 'Verification failures: %s\n' "$fail"
 [ "$fail" = 0 ]

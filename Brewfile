@@ -25,6 +25,8 @@ cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
 cask "google-chrome"
 cask "opensuperwhisper"
+cask "rex-app"           # Rex terminal, also links the rex server CLI
+cask "t3-code@nightly"   # T3 Code (Nightly). install.sh adds the t3 CLI
 cask "wezterm"
 
 # MacBook-only / optional on a studio-only machine:

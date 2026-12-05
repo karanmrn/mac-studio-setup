@@ -31,6 +31,9 @@ Reference versions on **3 Oct 2026** (`<tool> --version` on the Mac Studio). Ful
 | Node (vp) | v26.8.1 | via vp | `vp upgrade` |
 | pnpm (vp) | 12.6.0 | via vp | bundled |
 | Bun (vp) | 1.4.2 | `~/.local/share/vite-plus/bin/bun` | bundled |
+| T3 Code (Nightly) | 0.1.14-nightly.20261205.5748 (5 Dec 2026) | `/Applications/T3 Code (Nightly).app` | `brew install --cask t3-code@nightly` (self-updating) |
+| t3 CLI | 0.1.14-nightly.20261203.5637 (5 Dec 2026) | `~/.local/bin/t3` | Pinned release archive, then `t3 install` and `t3 update` |
+| Rex | Beta 0.1.0-preview.19 on the Studio (5 Dec 2026) | `/Applications/Rex Beta.app` | `brew install --cask rex-app` installs stable `Rex.app` and `rex` |
 
 **npm global root**: `~/.local/lib/node_modules` (prefix `~/.local`).
 
@@ -68,4 +71,4 @@ Sources listed in `config/skill-sources.txt` (30 packs on reference Mac).
 
 ## Herdr and terminals
 
-See [HERDR.md](HERDR.md) and [panels.md](panels.md).
+See [HERDR.md](HERDR.md) and [panels.md](panels.md). For Rex, the Rex server and T3 Code, see [REX-T3.md](REX-T3.md).

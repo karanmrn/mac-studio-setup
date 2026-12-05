@@ -29,6 +29,8 @@ FM_HOME=${FM_HOME:-$HOME/karan-agent-workspace}
 [[ "$FM_HOME" = /* ]] && [ "$FM_HOME" != / ] || {
   echo 'FM_HOME must be an absolute workspace path.' >&2; exit 1;
 }
+APPDIR=${MAC_SETUP_APPDIR:-/Applications}
+T3_HOME=${T3CODE_HOME:-$HOME/.t3}
 BACKUP_ROOT="$HOME/.local/state/mac-studio-setup/backups"
 BACKUP_DIR="$BACKUP_ROOT/$(date -u +%Y%m%dT%H%M%SZ)-$$"
 TMP=
@@ -80,7 +82,7 @@ fetch_binary() {
     say "DRY_RUN: $name $version from $url (SHA-256 $digest)"
     return
   fi
-  if [ -f "$dest" ] && [ ! -L "$dest" ] && "$dest" --version 2>/dev/null | grep -Eq "(^|[ v])${version//./\\.}($|[ ])"; then
+  if [ -f "$dest" ] && [ ! -L "$dest" ] && grep -Eq "(^|[ v])${version//./\\.}($|[ ])" < <("$dest" --version 2>/dev/null); then
     say "Unchanged: $name $version"; return
   fi
   if [ -e "$dest" ] || [ -L "$dest" ]; then
@@ -101,6 +103,56 @@ fetch_binary() {
   if [ "$archive" = 1 ]; then install -m 755 "$TMP/unpack-$name/$name" "$dest";
   else install -m 755 "$TMP/asset" "$dest"; fi
   "$dest" --version
+}
+# Install an app cask only when no copy of the app exists. Rex and T3 Code update themselves.
+install_app_cask() {
+  local cask=$1 app
+  shift
+  if [ "$DRY_RUN" != 1 ] && brew list --cask --versions "$cask" >/dev/null 2>&1; then
+    say "Unchanged: $cask"; return
+  fi
+  for app in "$@"; do
+    if [ -e "$APPDIR/$app" ]; then say "Preserved existing app: $APPDIR/$app"; return; fi
+  done
+  run env HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask "$cask"
+}
+# Install the pinned standalone t3 CLI once. Later versions come from `t3 update`.
+install_t3_cli() {
+  local launcher="$HOME/.local/bin/t3" target="$T3_HOME/runtime/versions/$T3_VERSION"
+  local prefix="t3-$T3_VERSION-darwin-arm64" actual unpack
+  safe_parent "$launcher"
+  safe_parent "$target/t3"
+  if [ -e "$launcher" ] || [ -L "$launcher" ]; then
+    say "Preserved existing t3 command: $launcher (t3 update keeps it current)"; return
+  fi
+  if [ "$DRY_RUN" = 1 ]; then
+    say "DRY_RUN: t3 $T3_VERSION from $T3_URL (SHA-256 $T3_SHA256), then t3 install"
+    return
+  fi
+  if [ ! -f "$target/.install-complete" ] || [ "$(cat "$target/.install-complete")" != "$T3_VERSION" ]; then
+    [ ! -e "$target" ] && [ ! -L "$target" ] || { say "Refusing incomplete T3 runtime: $target" >&2; exit 1; }
+    [ -n "$TMP" ] || TMP=$(mktemp -d)
+    curl --proto '=https' --tlsv1.2 -fsSL --max-filesize 400000000 "$T3_URL" -o "$TMP/t3.tar.gz"
+    actual=$(shasum -a 256 "$TMP/t3.tar.gz" | awk '{print $1}')
+    [ "$actual" = "$T3_SHA256" ] || { say 'Checksum mismatch: t3' >&2; exit 1; }
+    # Accept only regular files and directories inside the expected release folder.
+    tar -tvzf "$TMP/t3.tar.gz" | awk '{ t = substr($1, 1, 1); if (t != "-" && t != "d") bad = 1 } END { exit bad }' || {
+      say 'Refusing t3 archive with links or special files.' >&2; exit 1;
+    }
+    tar -tzf "$TMP/t3.tar.gz" | awk -v p="$prefix/" 'index($0, p) != 1 && $0 != substr(p, 1, length(p) - 1) { bad = 1 } /(^|\/)\.\.(\/|$)/ { bad = 1 } END { exit bad }' || {
+      say 'Refusing t3 archive with unexpected paths.' >&2; exit 1;
+    }
+    unpack="$TMP/unpack-t3"
+    mkdir -p "$unpack"
+    tar -xzf "$TMP/t3.tar.gz" -C "$unpack" "$prefix"
+    [ -f "$unpack/$prefix/t3" ] && [ ! -L "$unpack/$prefix/t3" ] || { say 'The t3 archive has no t3 binary.' >&2; exit 1; }
+    printf '%s\n' "$T3_VERSION" > "$unpack/$prefix/.install-complete"
+    mkdir -p "$(dirname "$target")"
+    mv "$unpack/$prefix" "$target"
+  fi
+  # The standalone t3 writes its own launcher, which `t3 update` later replaces.
+  "$target/t3" install </dev/null
+  "$launcher" --version
 }
 checkout_firstmate() {
   local remote=https://github.com/karanmrn/firstmate.git head
@@ -148,6 +200,9 @@ if [ "$CONFIG_ONLY" != 1 ]; then
     if [ "$DRY_RUN" != 1 ] && brew list --cask --versions "$cask" >/dev/null 2>&1; then continue; fi
     run env HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask "$cask"
   done
+  # The Studio may still carry the older Rex Beta preview. docs/REX-T3.md covers the move to Rex.
+  install_app_cask rex-app Rex.app 'Rex Beta.app'
+  install_app_cask t3-code@nightly 'T3 Code (Nightly).app'
   if [ "$DRY_RUN" != 1 ]; then
     NODE_PREFIX=$(brew --prefix node@22)
     export PATH="$NODE_PREFIX/bin:$PATH"
@@ -155,7 +210,7 @@ if [ "$CONFIG_ONLY" != 1 ]; then
   for package in "@openai/codex@$CODEX_VERSION" "gh-axi@$GH_AXI_VERSION" "tasks-axi@$TASKS_AXI_VERSION" "quota-axi@$QUOTA_AXI_VERSION" "chrome-devtools-axi@$CHROME_DEVTOOLS_AXI_VERSION"; do
     name=${package%@*}
     version=${package##*@}
-    if [ "$DRY_RUN" != 1 ] && npm list --global --prefix "$HOME/.local" --depth=0 "$name" 2>/dev/null | grep -Fq "$name@$version"; then continue; fi
+    if [ "$DRY_RUN" != 1 ] && grep -Fq "$name@$version" < <(npm list --global --prefix "$HOME/.local" --depth=0 "$name" 2>/dev/null); then continue; fi
     if [ "$DRY_RUN" != 1 ] && [ "$UPGRADE" != 1 ] && npm list --global --prefix "$HOME/.local" --depth=0 "$name" >/dev/null 2>&1; then
       say "Preserved existing npm package: $name (use --upgrade)"; continue
     fi
@@ -177,6 +232,7 @@ if [ "$CONFIG_ONLY" != 1 ]; then
   done
   fetch_binary herdr "$HERDR_VERSION" "$HERDR_URL" "$HERDR_SHA256"
   fetch_binary treehouse "$TREEHOUSE_VERSION" "$TREEHOUSE_URL" "$TREEHOUSE_SHA256" 1
+  install_t3_cli
   if [ "$PIPELINE" = 1 ]; then
     fetch_binary no-mistakes "$NO_MISTAKES_VERSION" "$NO_MISTAKES_URL" "$NO_MISTAKES_SHA256" 1
   fi
@@ -208,3 +264,4 @@ fi
 say 'Next: source ~/.config/mac-studio-setup/fleet-env.zsh, then run codex login.'
 say 'Review Firstmate repository hooks interactively before supervision. No trust store was copied.'
 say 'Read docs/HOW-WE-WORK.md for startup, project registration, delivery, and capacity rules.'
+say 'Read docs/REX-T3.md to sign in to Rex and T3 Code and to set up the Rex server.'

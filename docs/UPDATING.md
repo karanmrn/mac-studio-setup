@@ -25,6 +25,8 @@ Run `scripts/update-all.sh` to update the daily fleet. `--studio` selects the sa
 The script updates Homebrew, global npm packages, installed tool updaters, skills, gstack, Claude plugins, and Firstmate.
 It excludes `npm` and `prime-agent` from the individual npm package updates.
 It skips the no-mistakes update when its status reports a running pipeline.
+It runs `t3 update` with no input and without `--yes`, so the update never restarts the T3 background service.
+Rex and T3 Code (Nightly) update themselves in-app. See [Rex and T3 Code](REX-T3.md#update).
 The updater can continue after errors. Check `~/karan-agent-workspace/data/deck/update-all.log` for each step.
 `FM_HOME` and `FM_DECK_DIR` can change the Firstmate directory and log location.
 The broad updater does not have the portable installer's guarantees. Stop shared work before running it.

@@ -6,6 +6,7 @@ The portable installer provides the core workflow. It cannot copy every Studio a
 2. Sign in to GitHub, Codex, Claude, Devin, and other services you use. Check each account's access.
 3. Transfer required private credentials and custom skills through a private channel. Do not commit them.
 4. Review the [Herdr guide](HERDR.md), plugin inventory, shortcut settings, and the [two-Mac ownership rules](TWO-MACS.md).
+   Configure Rex, the Rex server, and T3 Code with [Rex and T3 Code](REX-T3.md).
 5. Review the LaunchAgent templates in `config/launchagents`. They are not installed automatically.
 6. Enable only the services this Mac owns. Do not run duplicate supervisors, sync schedules, or runners without coordination.
 7. Run `bash verify.sh` and check the services and shortcuts you chose to enable.
