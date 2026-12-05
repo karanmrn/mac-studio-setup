@@ -1,10 +1,45 @@
 #!/usr/bin/env bash
-# Daily fleet update: brew, npm globals, self-updaters, skills, gstack, Claude plugins, firstmate.
+# Daily fleet update: brew, npm globals, self-updaters, skills, kstack sync, gstack, Claude plugins,
+# firstmate.
 # Rex and T3 Code desktop apps update themselves in-app. brew upgrade skips auto-updating casks.
 # Stop shared work before running the updater (see docs/UPDATING.md).
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+FM_HOME="${FM_HOME:-$HOME/karan-agent-workspace}"
+KSTACK_DIR="${KSTACK_DIR:-$FM_HOME/projects/kstack}"
+KSTACK_REPO="${KSTACK_REPO:-https://github.com/karanmrn/kstack.git}"
+UPDATER="$ROOT/scripts/noninteractive-upgrade.py"
+
+# Run the kstack daily sync from the checkout. Pass --dry-run to report only.
+# The sync writes the per-author summary lines. Per-skill override lines are left out.
+kstack_sync() {
+  python3 "$UPDATER" --name "kstack sync" --timeout "${UPDATE_ALL_LONG_TIMEOUT:-900}" \
+    -- python3 "$KSTACK_DIR/scripts/kstack.py" sync "$@" 2>&1 | grep -vE '^  [+-] ' || true
+}
+
+# Clone the kstack checkout, or fast-forward it to its default branch.
+# Never change a checkout with local changes or on another branch.
+kstack_checkout() {
+  if [ ! -e "$KSTACK_DIR" ]; then
+    mkdir -p "$(dirname "$KSTACK_DIR")"
+    git clone -q "$KSTACK_REPO" "$KSTACK_DIR" >/dev/null 2>&1 || { echo "clone of $KSTACK_REPO failed"; return 1; }
+    return 0
+  fi
+  [ -d "$KSTACK_DIR/.git" ] || { echo "$KSTACK_DIR is not a git checkout"; return 1; }
+  [ -z "$(git -C "$KSTACK_DIR" status --porcelain 2>/dev/null)" ] || { echo "checkout has local changes; left untouched"; return 1; }
+  local default branch
+  default="$(git -C "$KSTACK_DIR" symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null)"
+  default="${default#origin/}"
+  branch="$(git -C "$KSTACK_DIR" symbolic-ref --quiet --short HEAD 2>/dev/null)"
+  if [ -n "$default" ] && [ "$branch" != "$default" ]; then
+    echo "checkout is on ${branch:-a detached HEAD}, not $default; left untouched"
+    return 1
+  fi
+  git -C "$KSTACK_DIR" fetch -q origin >/dev/null 2>&1 || { echo "fetch failed"; return 1; }
+  git -C "$KSTACK_DIR" merge -q --ff-only "@{upstream}" >/dev/null 2>&1 || { echo "fast-forward failed"; return 1; }
+}
+
 case "${1:-}" in
   --pinned)
     shift
@@ -31,19 +66,26 @@ opencode: update through its owning installer, not the opencode upgrade prompt
 t3: no input and no background service restart
 Rex and T3 Code apps: in-app updates, not brew upgrade
 skills: refresh Herdr skill and update global skills
+kstack: fast-forward the kstack checkout, then run kstack sync (report below)
 gstack: compare versions and update when different
 Claude plugins: update installed plugins
 Firstmate: run fm-update.sh when present
 Report installed versions
 EOF
+    # Report what the kstack sync would change. Fetch, commit, push and install nothing.
+    echo "--- kstack sync --dry-run ($KSTACK_DIR, not fetched)"
+    if [ -f "$KSTACK_DIR/scripts/kstack.py" ]; then
+      kstack_sync --dry-run </dev/null
+    else
+      echo "kstack sync: no checkout; a real run clones $KSTACK_REPO"
+    fi
     exit 0
     ;;
   '') ;;
   *) echo "Usage: update-all.sh [--studio] [--dry-run] | --pinned [installer options]" >&2; exit 2 ;;
 esac
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-FM_HOME="${FM_HOME:-$HOME/karan-agent-workspace}"
+REPO_ROOT="$ROOT"
 LOG="${FM_DECK_DIR:-$FM_HOME/data/deck}/update-all.log"
 mkdir -p "$(dirname "$LOG")"
 exec >>"$LOG" 2>&1
@@ -52,7 +94,8 @@ exec </dev/null
 
 # Match the login shell order. Vite+ holds stale copies of grok and opencode,
 # so it must come after the installs the shell uses.
-export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$HOME/.grok/bin:$HOME/.no-mistakes/bin:/opt/homebrew/bin:$HOME/.local/share/vite-plus/bin:$PATH"
+# Tests set HOMEBREW_PREFIX to an empty directory so that no host tool runs.
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$HOME/.grok/bin:$HOME/.no-mistakes/bin:${HOMEBREW_PREFIX:-/opt/homebrew}/bin:$HOME/.local/share/vite-plus/bin:$PATH"
 
 echo "===== update-all $(date -u '+%F %T')Z repo=$REPO_ROOT ====="
 
@@ -75,7 +118,7 @@ done
 step self-updaters
 # Each updater runs with no input and a time limit, so a prompt cannot stop the run.
 updater() {
-  python3 "$ROOT/scripts/noninteractive-upgrade.py" "$@" 2>&1 || true
+  python3 "$UPDATER" "$@" 2>&1 || true
 }
 if command -v grok >/dev/null 2>&1; then
   updater --name grok --tail 1 --login-hint "grok login" -- grok update
@@ -152,6 +195,16 @@ else
   echo "skip herdr skill refresh"
 fi
 npx -y skills@latest update -g -y 2>&1 | grep -E 'Updated|up to date|failed|error' | tail -8 || true
+
+step kstack
+# A kstack failure prints one line and the update continues.
+if ! command -v git >/dev/null 2>&1; then
+  echo "kstack sync failed: git not found"
+elif reason="$(GIT_TERMINAL_PROMPT=0 kstack_checkout)"; then
+  kstack_sync
+else
+  echo "kstack sync failed: $reason"
+fi
 
 step gstack
 GSTACK_DIR="$HOME/.agents/skills/gstack"

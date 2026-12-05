@@ -75,6 +75,7 @@ exit 0
             (home / '.opencode/bin').mkdir(parents=True)
             (home / '.opencode/bin/opencode').symlink_to(stub)
             env = dict(os.environ, HOME=str(home), FM_HOME=str(home / 'firstmate'),
+                       KSTACK_REPO=str(home / 'no-kstack'), HOMEBREW_PREFIX=str(home / 'brew'),
                        PATH=f'{bindir}:/usr/bin:/bin:/usr/sbin:/sbin')
             subprocess.run(['bash', str(ROOT / 'scripts/update-all.sh')], env=env, check=True,
                            timeout=20, input='y\n', text=True)
@@ -119,7 +120,8 @@ exit 0
             for command in ('npm', 'omp', 'droid'):
                 (bindir / command).symlink_to(stub)
             env = dict(os.environ, HOME=str(home), FM_HOME=str(home / 'firstmate'),
-                       UPDATE_ALL_TIMEOUT='1',
+                       UPDATE_ALL_TIMEOUT='1', KSTACK_REPO=str(home / 'no-kstack'),
+                       HOMEBREW_PREFIX=str(home / 'brew'),
                        PATH=f'{bindir}:/usr/bin:/bin:/usr/sbin:/sbin')
             started = time.monotonic()
             subprocess.run(['bash', str(ROOT / 'scripts/update-all.sh')], env=env, check=True,
@@ -128,6 +130,123 @@ exit 0
             log = (home / 'firstmate/data/deck/update-all.log').read_text()
             self.assertIn('omp: timed out after 1 seconds; updater stopped', log)
             self.assertIn('droid reached', log)
+
+
+KSTACK_STUB = """import sys
+print('Matt Pocock: 2 updated, 1 new')
+print('version {version} args ' + ' '.join(sys.argv[1:]))
+print('Overrides: added 1, removed 0.')
+print('  + some-skill')
+sys.exit({status})
+"""
+
+
+def git(*args, cwd=None):
+    subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True,
+                   env=dict(os.environ, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t',
+                            GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t'))
+
+
+class KstackSyncTest(unittest.TestCase):
+    """The kstack step fast-forwards a clean checkout and runs its sync."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.home = Path(self.temp.name)
+        self.origin = self.home / 'origin.git'
+        self.seed = self.home / 'seed'
+        git('init', '-q', '--bare', '-b', 'master', str(self.origin))
+        git('clone', '-q', str(self.origin), str(self.seed))
+        git('checkout', '-q', '-b', 'master', cwd=self.seed)
+        self.publish(version=1, status=0)
+        self.bindir = self.home / '.local/bin'
+        self.bindir.mkdir(parents=True)
+        stub = self.bindir / 'stub'
+        stub.write_text('#!/bin/bash\n[ "$(basename "$0")" = npm ] && echo \'{}\'\n'
+                        '[ "$(basename "$0")" = droid ] && echo \'droid reached\'\nexit 0\n')
+        stub.chmod(0o755)
+        for command in ('npm', 'droid'):
+            (self.bindir / command).symlink_to(stub)
+        self.checkout = self.home / 'firstmate/projects/kstack'
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def publish(self, version, status):
+        script = self.seed / 'scripts/kstack.py'
+        script.parent.mkdir(exist_ok=True)
+        script.write_text(KSTACK_STUB.format(version=version, status=status))
+        git('add', '-A', cwd=self.seed)
+        git('commit', '-q', '-m', f'v{version}', cwd=self.seed)
+        git('push', '-q', 'origin', 'master', cwd=self.seed)
+
+    def run_update(self, *args):
+        env = dict(os.environ, HOME=str(self.home), FM_HOME=str(self.home / 'firstmate'),
+                   KSTACK_REPO=str(self.origin), HOMEBREW_PREFIX=str(self.home / 'brew'),
+                   PATH=f'{self.bindir}:/usr/bin:/bin:/usr/sbin:/sbin')
+        result = subprocess.run(['bash', str(ROOT / 'scripts/update-all.sh'), *args], env=env,
+                                check=True, timeout=60, capture_output=True, text=True)
+        log = self.home / 'firstmate/data/deck/update-all.log'
+        return result.stdout, log.read_text() if log.exists() else ''
+
+    def test_missing_checkout_is_cloned_and_synced(self):
+        _, log = self.run_update()
+        self.assertTrue((self.checkout / '.git').is_dir())
+        self.assertIn('--- kstack', log)
+        self.assertIn('Matt Pocock: 2 updated, 1 new', log)
+        self.assertIn('version 1 args sync\n', log)
+        self.assertIn('Overrides: added 1, removed 0.', log)
+        self.assertNotIn('  + some-skill', log)
+        self.assertIn('droid reached', log)
+
+    def test_clean_checkout_fast_forwards_before_sync(self):
+        git('clone', '-q', str(self.origin), str(self.checkout))
+        self.publish(version=2, status=0)
+        _, log = self.run_update()
+        self.assertIn('version 2 args sync\n', log)
+        self.assertNotIn('kstack sync failed', log)
+
+    def test_dirty_checkout_is_left_untouched_and_update_continues(self):
+        git('clone', '-q', str(self.origin), str(self.checkout))
+        (self.checkout / 'scratch.txt').write_text('local work')
+        self.publish(version=2, status=0)
+        _, log = self.run_update()
+        self.assertIn('kstack sync failed: checkout has local changes; left untouched', log)
+        self.assertNotIn('Matt Pocock', log)
+        self.assertIn('version 1', (self.checkout / 'scripts/kstack.py').read_text())
+        self.assertIn('droid reached', log)
+
+    def test_checkout_on_another_branch_is_left_untouched(self):
+        git('clone', '-q', str(self.origin), str(self.checkout))
+        git('checkout', '-q', '-b', 'topic', cwd=self.checkout)
+        _, log = self.run_update()
+        self.assertIn('kstack sync failed: checkout is on topic, not master; left untouched', log)
+        self.assertNotIn('Matt Pocock', log)
+
+    def test_sync_failure_prints_one_line_and_update_continues(self):
+        self.publish(version=1, status=1)
+        _, log = self.run_update()
+        self.assertIn('Matt Pocock: 2 updated, 1 new', log)
+        self.assertIn('kstack sync: update failed (exit 1)', log)
+        self.assertIn('droid reached', log)
+        self.assertIn('===== done', log)
+
+    def test_dry_run_passes_dry_run_through_and_changes_nothing(self):
+        git('clone', '-q', str(self.origin), str(self.checkout))
+        self.publish(version=2, status=0)
+        stdout, log = self.run_update('--dry-run')
+        self.assertEqual(log, '')
+        self.assertIn('kstack: fast-forward the kstack checkout', stdout)
+        self.assertIn('Matt Pocock: 2 updated, 1 new', stdout)
+        # The dry run reads the checkout as it is and does not fetch.
+        self.assertIn('version 1 args sync --dry-run\n', stdout)
+        self.assertNotIn('droid reached', stdout)
+
+    def test_dry_run_without_checkout_clones_nothing(self):
+        stdout, log = self.run_update('--dry-run')
+        self.assertEqual(log, '')
+        self.assertIn('kstack sync: no checkout; a real run clones', stdout)
+        self.assertFalse(self.checkout.exists())
 
 
 class NoninteractiveUpgradeTest(unittest.TestCase):

@@ -2,7 +2,7 @@
 
 Source of truth on disk: `~/.agents/.skill-lock.json` (skills.sh global installs).
 Reinstall everything: `~/mac-studio-setup/scripts/reinstall-skills.sh`.
-Daily refresh: `~/mac-studio-setup/scripts/update-all.sh` (also runs `skills update` and gstack).
+Daily refresh: `~/mac-studio-setup/scripts/update-all.sh` (also runs `skills update`, the kstack daily sync, and gstack). See [Updating](UPDATING.md#kstack-daily-sync).
 
 **Cap (captain, Sep 2026):** at most ~300 global skills; project-only skills live in each repo's tracked `.agents/skills/`.
 

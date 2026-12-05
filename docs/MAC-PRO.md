@@ -16,7 +16,7 @@ The portable installer provides the core workflow. It cannot copy every Studio a
 
 The templates record the Studio's schedules and runner settings. Replace `__HOME__`, `__SETUP_ROOT__`, and `__FM_HOME__` with absolute paths. XML-escape the paths. Review each executable and log directory before placing a plist in `~/Library/LaunchAgents`.
 
-The update agent runs daily at 06:30. The repo sync agent sends a Firstmate inbox request every 172800 seconds. Its request includes merge instructions. Review that authority before enabling it. Create the repo sync log directory first.
+The update agent runs daily at 06:30. It includes the [kstack daily sync](UPDATING.md#kstack-daily-sync). The repo sync agent sends a Firstmate inbox request every 172800 seconds. Its request includes merge instructions. Review that authority before enabling it. Create the repo sync log directory first.
 
 The runner-up and PubMax templates require their own executables, credentials, registrations, and runtime data. The templates do not provision those dependencies. The older PubMax runner and v2 runner use different supervisors. Review which service is needed. The v2 installer also requires its Colima profile and image. See the [runner instructions](../README.md#optional-pubmax-runner).
 
