@@ -27,7 +27,7 @@ It preserves existing files and symlinks unless you request a backed-up replacem
 | WezTerm leader | `ctrl+a` for terminal-local actions |
 
 The WezTerm template does not set `default_prog`.
-Run `herdr` to open the session, then run `fm` inside its pane.
+Run `herdr` to open the session, then run `fm` inside its pane. `fm` starts Claude Code on Opus 5.5.
 The portable core does not install Ghostty. Its optional observed theme is Rose Pine Moon with Hack Nerd Font at 15 pt.
 
 ## Reconnect without copying credentials
@@ -36,14 +36,15 @@ The portable core does not install Ghostty. Its optional observed theme is Rose 
 2. Load `~/.config/mac-studio-setup/fleet-env.zsh`.
 3. Run `herdr` to attach to the machine's local session.
 4. Run `fm` inside a pane with `HERDR_ENV=1`.
-5. Use `codex resume` to select a local saved session when recovery requires it.
+5. Use `claude --resume` or `codex resume` to select a local saved session when recovery requires it.
 6. Let Firstmate reconcile its home lock, task state, and current source before resuming dispatch.
 
 Saved Codex sessions remain local to their machine. This installer does not transfer session IDs or authentication stores.
 If client and server versions differ, inspect compatibility before using new operations.
 A mismatch does not authorize a worker to restart a shared server.
 
-Optional Herdr Codex integration requires operator review through the installed `herdr integration` help.
+The sidebar shows a pane's harness only when the Herdr integration for that harness is installed.
+Review the hooks, then run `herdr integration install claude` and `herdr integration install codex`. `verify.sh` checks both.
 The installer does not enable integrations or install unknown hooks.
 Firstmate's primary hooks and worker notification mechanism have their own tracked owners.
 The optional command deck remains a Studio tool. It is not required on a memory-limited Air.

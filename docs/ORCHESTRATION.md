@@ -15,6 +15,7 @@ It does not create another workflow controller.
 | PR checks and guarded merge | `bin/fm-pr-check.sh`, `bin/fm-pr-merge.sh` |
 | Codex foreground supervision | `docs/supervision-protocols/codex.md`, `bin/fm-watch-checkpoint.sh` |
 | Named Herdr laboratory | `bin/fm-herdr-lab.sh` |
+| Worker routing rules (seeded from this repo) | `config/crew-dispatch.json`, template `config/firstmate-home/crew-dispatch.json` |
 
 The [workflow guide](HOW-WE-WORK.md) explains their sequence and authority boundaries.
 Optional secondmates, remote relay, runners, and paid providers require separate operator setup.

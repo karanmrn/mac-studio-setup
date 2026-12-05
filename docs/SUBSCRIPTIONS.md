@@ -116,7 +116,10 @@ Snapshot **28 Sep 2026** (from `quota-axi` on reference Mac):
 
 ## Routing policy
 
+Current policy since 16 Nov 2026: Claude Opus 5.5 runs Firstmate, and Codex runs every worker by task difficulty.
+[Opus orchestrator](OPUS-ORCHESTRATOR.md) owns the rules, quota checks, and per-task overrides.
+
 1. Run `quota-axi` before large spawn waves.
-2. Reserve **Claude/Fable** for firstmate unless captain law says otherwise.
-3. Prefer **Cursor** when Claude exhausted; **Grok** when captain routes; **free OpenRouter** models for overnight bursts when authorised.
+2. Reserve **Claude** for Firstmate unless the captain routes a task to it.
+3. Use **Grok Build** or another subscription only when the captain routes a task to it.
 4. Ping captain when a **metered** account is empty (context.dev, OpenRouter cap, etc.)—captain holds multiple accounts.

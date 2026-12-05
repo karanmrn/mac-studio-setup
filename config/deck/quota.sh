@@ -37,14 +37,14 @@ for p in d.get("providers",[]):
         first=False
 print("\n".join(rows))
 short=[]
-pick={"claude":["session","week","Fable"],"codex":["week"],"cursor":["included"],"grok":["week","credits"],"opencode-go":["rolling"]}
+pick={"claude":["session","week","Fable"],"codex":["week"],"grok":["week","credits"]}
 for p in d.get("providers",[]):
     name=p.get("provider","?")
     if name not in pick: continue
     wins=p.get("windows") or []
     if not wins:
         st=(p.get("state") or {}).get("status","")
-        short.append(f"{name} " + ("login" if st=="auth_required" else "-")); continue
+        short.append(("grok build" if name=="grok" else name)+" " + ("login" if st=="auth_required" else "-")); continue
     bits=[]
     for want in pick[name]:
         for w in wins:
@@ -55,7 +55,7 @@ for p in d.get("providers",[]):
                 bits.append(f"{v}%{suffix}")
                 break
         if bits and name!="claude": break
-    nm="ocgo" if name=="opencode-go" else name
+    nm="grok build" if name=="grok" else name
     short.append(nm+" "+" ".join(bits))
 try:
     import urllib.request

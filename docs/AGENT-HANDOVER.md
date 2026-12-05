@@ -97,14 +97,14 @@ These are operator startup instructions. They do not authorize a worker to drive
    ```
 
 3. Open WezTerm and run `herdr`.
-4. Run `fm` inside its Herdr pane, where `HERDR_ENV=1`.
+4. Run `FM_PRIMARY=codex fm` inside its Herdr pane, where `HERDR_ENV=1`. Plain `fm` starts Claude Opus 5.5 as in [Opus orchestrator](OPUS-ORCHESTRATOR.md).
 5. Review repository trust and the tracked `.codex/hooks.json` through Codex's supported operator prompts.
 6. Check the local `/model` picker for GPT-6.1 Sol and high reasoning.
 7. Check the session-start digest before registration or dispatch.
 8. Register project clones through Firstmate's [project-management skill][project-management].
 9. Use one supervisor, one worker, and one build on the Air.
 
-The [portable environment](../config/terminal/fleet-env.zsh) selects Codex with the model and high reasoning explicitly.
+With `FM_PRIMARY=codex`, the [portable environment](../config/terminal/fleet-env.zsh) selects Codex with the model and high reasoning explicitly.
 The observed source account advertised 500,000 tokens for GPT-6.1 Sol.
 That discovery is account-scoped. Another account may offer different models or context limits.
 The [Codex config](../config/codex/config.toml) leaves capacity to the runtime catalog.
@@ -137,7 +137,7 @@ The Firstmate spec contains only the implementation instructions that ask requir
 Resolve a concrete delivery mode and `yolo` from the current instruction and registered project posture.
 Record any deviation with its reason. A conditional registry policy still needs a concrete task mode.
 Consult `config/crew-dispatch.json` at each intake and pass the resolved concrete profile to `bin/fm-spawn.sh`.
-The portable [dispatch template](../config/codex/crew-dispatch.json) selects Codex, GPT-6.1 Sol, and high reasoning.
+The portable [dispatch template](../config/firstmate-home/crew-dispatch.json) routes every worker to Codex by task difficulty. [Opus orchestrator](OPUS-ORCHESTRATOR.md#how-routing-picks-a-subscription) lists its rules.
 Follow [charter section 4][dispatch], [section 7][delivery], and [configuration][configuration] for profile selection and typed resolution.
 `yolo` controls Firstmate's merge authority only. It does not give a worker permission to merge.
 

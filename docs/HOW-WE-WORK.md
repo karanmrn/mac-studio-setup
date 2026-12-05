@@ -25,12 +25,12 @@ Workers use the same selected model through Firstmate's supported dispatch confi
    herdr
    ```
 
-4. Run `fm` inside the Herdr pane.
+4. Run `FM_PRIMARY=codex fm` inside the Herdr pane. Plain `fm` starts Claude Opus 5.5. See [Opus orchestrator](OPUS-ORCHESTRATOR.md).
 5. Review the repository trust prompt and each project hook before accepting the supported trust step.
 6. Check `/model` for GPT-6.1 Sol and high reasoning.
 7. Tell Firstmate to keep one worker and one build active on this MacBook Air.
 
-The shell function selects the model explicitly. It does not bypass approvals, sandboxing, or hook trust.
+With `FM_PRIMARY=codex`, the shell function selects the Codex model explicitly. It does not bypass approvals, sandboxing, or hook trust.
 The template does not copy the Studio's approval policy or its trust stores.
 Firstmate's tracked `.codex/hooks.json` supplies the primary's startup, turn-end, and command checks after operator review.
 Never use `--dangerously-bypass-hook-trust` to remove that review.

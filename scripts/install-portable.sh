@@ -282,6 +282,7 @@ checkout_firstmate() {
   fi
 }
 say 'Portable Codex/Herdr setup: gpt-6.2-sol, high reasoning.'
+say 'Orchestrator: Firstmate on Claude Code claude-opus-5-5. Codex workers by task difficulty.'
 say 'Capacity: one supervisor, one worker, one build at a time.'
 if [ "$CONFIG_ONLY" != 1 ]; then
   [ "$(uname -s)-$(uname -m)" = Darwin-arm64 ] || {
@@ -352,20 +353,14 @@ put "$ROOT/config/herdr/plugins.example.json" "$HOME/.config/mac-studio-setup/he
 put "$ROOT/config/rex/init.lua" "$HOME/.config/rex/init.lua"
 put "$ROOT/config/rex/catppuccin-mocha" "$HOME/.config/rex/themes/catppuccin-mocha"
 configure_rex
-# These are Firstmate-supported configuration files, not private task state.
+# Seed the Studio orchestrator config into the Firstmate home. Existing home files always stay.
 if [ "$CONFIG_ONLY" = 1 ] || [ "$DRY_RUN" = 1 ] || [ -d "$FM_HOME/.git" ]; then
-  put "$ROOT/config/codex/crew-dispatch.json" "$FM_HOME/config/crew-dispatch.json"
-  if [ "$DRY_RUN" = 1 ]; then
-    say "DRY_RUN: select herdr in $FM_HOME/config/backend and codex in config/crew-harness"
-  else
-    [ -n "$TMP" ] || TMP=$(mktemp -d)
-    printf 'herdr\n' > "$TMP/backend"
-    printf 'codex\n' > "$TMP/crew-harness"
-    put "$TMP/backend" "$FM_HOME/config/backend"
-    put "$TMP/crew-harness" "$FM_HOME/config/crew-harness"
-  fi
+  seed_args=()
+  [ "$DRY_RUN" != 1 ] || seed_args=(--dry-run)
+  FM_HOME="$FM_HOME" bash "$ROOT/scripts/seed-firstmate-home.sh" ${seed_args[@]+"${seed_args[@]}"}
 fi
-say 'Next: source ~/.config/mac-studio-setup/fleet-env.zsh, then run codex login.'
+say 'Next: source ~/.config/mac-studio-setup/fleet-env.zsh, then run codex login and claude auth login.'
+say 'Read docs/OPUS-ORCHESTRATOR.md to start Firstmate on Claude Opus 5.5 and sign in to each subscription.'
 say 'Review Firstmate repository hooks interactively before supervision. No trust store was copied.'
 say 'Read docs/HOW-WE-WORK.md for startup, project registration, delivery, and capacity rules.'
 say 'Read docs/REX-T3.md to sign in to Rex and T3 Code and to set up the Rex server.'

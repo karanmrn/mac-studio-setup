@@ -45,7 +45,7 @@ Worker panes (separate workspace, e.g. `w5`) hold Cursor/Codex/Claude crewmates;
 ## Claude Code statusline
 
 - Script: `config/claude/statusline.sh` (live copy symlinked from dotfiles into `~/.claude/statusline.sh`).
-- Shows model, cwd, branch, context %, session cost, cached `quota-axi` summary, optional caveman suffix.
+- Shows model, quota per harness from `quota.line`, context use, session cost, and session name. Example: `Opus 5.5 | claude 81%w 100%f | codex 11% | grok build 93% | or ? | ctx 23% (230k/1000k) | $4.12 | workspace`.
 - Quota one-liner file: `~/karan-agent-workspace/data/deck/quota.line` (written by `config/deck/quota.sh`; keep panes ≤53 columns wide).
 
 ## WezTerm agent panes
