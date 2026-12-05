@@ -25,6 +25,9 @@ Dry run: no updates or log writes
 brew update and upgrade
 npm globals: install latest individually, except npm and prime-agent
 self-updaters: grok, cursor-agent, no-mistakes, vp, treehouse, omp, devin, opencode, droid, hermes, t3, uv
+self-updaters: no input, a time limit per tool, and one sign-in line for grok and cursor-agent
+devin: pseudo-terminal that only receives end of file
+opencode: update through its owning installer, not the opencode upgrade prompt
 t3: no input and no background service restart
 Rex and T3 Code apps: in-app updates, not brew upgrade
 skills: refresh Herdr skill and update global skills
@@ -44,8 +47,12 @@ FM_HOME="${FM_HOME:-$HOME/karan-agent-workspace}"
 LOG="${FM_DECK_DIR:-$FM_HOME/data/deck}/update-all.log"
 mkdir -p "$(dirname "$LOG")"
 exec >>"$LOG" 2>&1
+# No step may wait on a prompt, so every command reads from /dev/null.
+exec </dev/null
 
-export PATH="$HOME/.local/share/vite-plus/bin:$HOME/.local/bin:$HOME/.no-mistakes/bin:/opt/homebrew/bin:$HOME/.grok/bin:$PATH"
+# Match the login shell order. Vite+ holds stale copies of grok and opencode,
+# so it must come after the installs the shell uses.
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$HOME/.grok/bin:$HOME/.no-mistakes/bin:/opt/homebrew/bin:$HOME/.local/share/vite-plus/bin:$PATH"
 
 echo "===== update-all $(date -u '+%F %T')Z repo=$REPO_ROOT ====="
 
@@ -66,40 +73,66 @@ for pkg in $npm_globals; do
 done
 
 step self-updaters
-command -v grok >/dev/null 2>&1 && grok update 2>&1 | tail -1 || echo "skip grok"
-command -v cursor-agent >/dev/null 2>&1 && cursor-agent update 2>&1 | tail -1 || echo "skip cursor-agent"
+# Each updater runs with no input and a time limit, so a prompt cannot stop the run.
+updater() {
+  python3 "$ROOT/scripts/noninteractive-upgrade.py" "$@" 2>&1 || true
+}
+if command -v grok >/dev/null 2>&1; then
+  updater --name grok --tail 1 --login-hint "grok login" -- grok update
+else
+  echo "skip grok"
+fi
+if command -v cursor-agent >/dev/null 2>&1; then
+  updater --name cursor-agent --tail 1 --login-hint "cursor-agent login" -- cursor-agent update
+else
+  echo "skip cursor-agent"
+fi
 if command -v no-mistakes >/dev/null 2>&1; then
-  if no-mistakes axi status 2>/dev/null | grep -q running; then
+  if no-mistakes axi status </dev/null 2>/dev/null | grep -q running; then
     echo "skip no-mistakes update (pipeline running)"
   else
-    no-mistakes update 2>&1 | tail -1 || true
+    updater --name no-mistakes --tail 1 -- no-mistakes update
   fi
 else
   echo "skip no-mistakes"
 fi
-command -v vp >/dev/null 2>&1 && vp upgrade 2>&1 | tail -1 || echo "skip vp"
-command -v treehouse >/dev/null 2>&1 && treehouse update 2>&1 | tail -1 || echo "skip treehouse"
-
-for updater in omp devin opencode droid hermes t3; do
-  if command -v "$updater" >/dev/null 2>&1; then
-    action=update
-    [ "$updater" = opencode ] && action=upgrade
-    if [ "$updater" = opencode ]; then
-      CI=1 python3 "$ROOT/scripts/noninteractive-upgrade.py" "$updater" "$action" 2>&1 || echo "$updater $action failed or was cancelled"
-    elif [ "$updater" = t3 ]; then
-      # Without --yes, t3 never restarts its background service under running agent turns.
-      python3 "$ROOT/scripts/noninteractive-upgrade.py" t3 update 2>&1 || echo "t3 update failed or was cancelled"
-    elif [ "$updater" = devin ]; then
-      "$updater" "$action" </dev/null 2>&1 || echo "devin update failed; check Devin authentication"
-    else
-      "$updater" "$action" 2>&1 || echo "$updater $action failed"
-    fi
-  else
-    echo "skip $updater"
+if command -v vp >/dev/null 2>&1; then
+  updater --name vp --tail 1 -- vp upgrade
+else
+  echo "skip vp"
+fi
+if command -v treehouse >/dev/null 2>&1; then
+  updater --name treehouse --tail 1 -- treehouse update
+else
+  echo "skip treehouse"
+fi
+for tool in omp devin opencode droid hermes t3; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "skip $tool"
+    continue
   fi
+  case "$tool" in
+    devin)
+      # devin update exits without output when it has no terminal.
+      updater --name devin --pty -- devin update
+      ;;
+    opencode)
+      # Update opencode through the installer that owns it. A plain
+      # opencode upgrade asks "Install anyways?" for a managed copy.
+      case "$(command -v opencode)" in
+        "$HOME/.opencode/bin/"*) updater --name opencode -- opencode upgrade --method curl ;;
+        */vite-plus/*) updater --name opencode -- vp update -g opencode-ai ;;
+        */homebrew/*) echo "skip opencode (brew upgrade owns it)" ;;
+        *) updater --name opencode -- opencode upgrade ;;
+      esac
+      ;;
+    hermes) updater --name hermes --timeout "${UPDATE_ALL_LONG_TIMEOUT:-900}" -- hermes update ;;
+    # Without --yes, t3 never restarts its background service under running agent turns.
+    *) updater --name "$tool" -- "$tool" update ;;
+  esac
 done
 if command -v uv >/dev/null 2>&1; then
-  uv tool upgrade --all 2>&1 || echo "uv tool upgrade failed"
+  updater --name uv --timeout "${UPDATE_ALL_LONG_TIMEOUT:-900}" -- uv tool upgrade --all
 else
   echo "skip uv"
 fi

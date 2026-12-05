@@ -37,9 +37,11 @@ These facts come from a read-only inspection of the Mac Studio.
 
 - T3 Code (Nightly) 0.1.14-nightly.20261205.5748 is installed outside Homebrew. The `t3` launcher runs 0.1.14-nightly.20261203.5637.
 - The T3 background service is not installed. T3 Connect is on. LAN access is off.
-- Rex Beta 0.1.0-preview.19 (build 1973) is installed from the preview channel. Homebrew's stable Rex is 1.0.0 (build 2275).
+- Rex Beta updated itself on 2026-12-05 from 0.1.0-preview.19 to 1.0.1 (build 2304) on the preview channel. Homebrew's stable Rex is 1.0.0 (build 2275).
+- The running Rex server is still 0.1.0-preview.19. It changes to the new version only when the server restarts. Nobody restarted it, because a restart ends its sessions.
 - The Rex server runs in the app's bundled mode with automatic restart. No Rex LaunchAgent is installed.
-- No Rex config file, agent skill, agent hook or terminfo entry is set up.
+- The installer added `~/.config/rex/init.lua` and the Herdr look. See [Rex like Herdr](#rex-like-herdr).
+- No Rex agent skill, agent hook or terminfo entry is set up.
 
 ## Install
 
@@ -58,6 +60,7 @@ Do these steps by hand on each Mac after installation.
 1. Open T3 Code (Nightly). Sign in, and connect the agent providers you use.
 2. Run `t3 status` to see the service and remote-access settings.
 3. Open Rex once so it starts its server. Run `rex server status`.
+   If Rex was closed during `install.sh`, keep Rex open and run `bash install.sh --config-only` to apply the [Herdr look](#apply-the-herdr-look).
 4. Optional: run `rex server install` so that the server starts at boot. This starts a background service. Decide first whether this Mac needs sessions to survive a logout.
 5. Optional: run `rex skill setup` to teach Claude Code and Codex to use Rex. It adds hooks to `~/.claude/settings.json` and `~/.codex/hooks.json`. Review them as you would review any hook.
 6. Optional: run `rex terminfo setup` to install the `xterm-rex` terminal entry and its ssh guard.
@@ -77,9 +80,123 @@ The Studio still runs Rex Beta from the preview channel. Move it to the stable c
 
 Both apps use the bundle ID `com.superlogical.rex`, so Rex keeps the Beta settings.
 
+## Rex like Herdr
+
+Rex on both Macs looks and works like Herdr. The keys use Herdr's `ctrl+b` prefix, and the look copies Herdr's Catppuccin theme and the WezTerm font.
+Agents are listed down the left side, with one tab for each task, as in Herdr.
+
+![Herdr in WezTerm on the left, Rex with this config on the right](images/herdr-vs-rex.png)
+
+The Herdr pane in this picture is blurred because it held private work.
+
+| File in this repo | Installed to | What it sets |
+| --- | --- | --- |
+| `config/rex/init.lua` | `~/.config/rex/init.lua` | Herdr's keys, and a resize mode |
+| `config/rex/catppuccin-mocha` | `~/.config/rex/themes/catppuccin-mocha` | Catppuccin Mocha, as a Ghostty theme file |
+| `config/rex/look.txt` | Rex preferences, through the Rex app | Theme, font, spacing, sidebar layout and agent list |
+
+### Apply the Herdr look
+
+`install.sh` copies the two files the same way it copies Herdr's config. It keeps an existing file and backs it up only when you pass `--replace-config`.
+If the Rex server runs, the installer runs `rex config reload`. It never starts a Rex server.
+
+The look lives in Rex's own settings, not in `init.lua`. The installer applies it through the open Rex app with `rex do`, one line of `config/rex/look.txt` at a time.
+
+1. The installer saves Rex's preferences to `~/.local/state/mac-studio-setup/backups/<time>/rex-preferences.plist`.
+2. It turns on Rex's Remote Control setting. Rex refuses `rex do` app actions without it.
+3. It imports the theme, then sets each other line of `look.txt`, such as the font, padding and sidebar.
+4. It sets Remote Control back to its earlier value. An exit trap does this too when the installer fails or is stopped.
+5. It writes `~/.local/state/mac-studio-setup/rex-look.sha256` so that a rerun leaves the look alone.
+
+Remote Control lets other clients and `rex do` drive the Rex app. The installer never leaves it on.
+When Rex is closed, the installer skips the look and says so. Open Rex and run `bash install.sh --config-only`.
+A rerun keeps changes you make in Rex Settings. When `config/rex` changes, `bash install.sh --config-only --replace-config` applies the new look.
+`--replace-config` also replaces the other configs the installer owns, such as Herdr's `config.toml`. Read the dry run first.
+
+### Look
+
+| Herdr or WezTerm setting | Value | Rex setting |
+| --- | --- | --- |
+| Herdr `[theme] name = "catppuccin"` | Catppuccin Mocha | Imported theme `catppuccin-mocha` |
+| Herdr `auto_switch = false` | Always dark | Appearance: Dark |
+| WezTerm font | JetBrainsMono Nerd Font, 14 pt | Terminal font and size |
+| WezTerm `line_height = 1.08` | 8 percent taller lines | Line height: 8 |
+| WezTerm `window_padding` | 14 pt left and right, 12 pt top and bottom | Padding X: 14, Padding Y: 12 |
+| Herdr sidebar and chrome in theme colours | Dark, see-through chrome | Style: Glass, Tint: on |
+| Herdr sidebar on the left | Workspaces, tabs and agents down the left | Toolbar layout: Left |
+| Herdr panes have no title bar | No pane headers | Pane headers: Hidden |
+| Herdr agent rows with a state dot | Each agent's state, idle agents too | Tab activity: on, Idle in Activity: on, Tab icon colour: Always |
+| Herdr `agent_panel_sort = "spaces"` | Agents grouped by workspace | Activity by Session |
+
+### Layout
+
+Rex's sidebar shows one list at a time. `ctrl+b a` switches between the agents list, which Rex calls Activity, and the sessions list with their tabs.
+The agents list is what Herdr shows under "agents". Each row has the program's icon, the tab name, the state and the time.
+Rex knows agent programs by name, so Claude Code, Codex and Grok Build each get their own icon.
+Name each tab after its task, as Firstmate does in Herdr, with `ctrl+b shift+t`.
+The Claude Code status line comes from Claude Code's own settings, so it looks the same in Rex.
+
+### Keys
+
+Press `ctrl+b`, let go, then press the key. Press `ctrl+b` twice to send one `ctrl+b` to the program.
+Run `rex keymap` to see the keys the server loaded. Press `ctrl+b` then `?` in Rex to see the keys that can follow.
+Rex's own `cmd` shortcuts still work.
+
+| Herdr action | Herdr key | Rex key | Rex action |
+| --- | --- | --- | --- |
+| Focus pane left, down, up, right | `prefix+h/j/k/l` | `ctrl+b h/j/k/l` | `pane.focus.left` and so on |
+| Next, previous pane | `prefix+tab`, `prefix+shift+tab` | `ctrl+b tab`, `ctrl+b shift+tab` | `pane.focus_next`, `pane.focus_previous` |
+| Swap pane left, down, up, right | `prefix+shift+h/j/k/l` | `ctrl+b shift+h/j/k/l` | `pane.move.left` and so on |
+| Split, new pane below | `prefix+"` | `ctrl+b "` | `pane.split` down |
+| Split, new pane right | `prefix+%` | `ctrl+b %` | `pane.split` right |
+| Zoom pane | `prefix+z` | `ctrl+b z` | `pane.zoom` |
+| Close pane | `prefix+x` | `ctrl+b x` | `pane.close` |
+| Rename pane | `prefix+shift+p` | `ctrl+b shift+p` | `pane.rename` |
+| Resize mode | `prefix+r` | `ctrl+b r`, then `h/j/k/l` or arrows, `=` to balance, Esc or Enter to leave | `resize` mode with `pane.resize` |
+| Copy mode | `prefix+y` | `ctrl+b y` | `pane.copy_mode.enter` |
+| New tab | `prefix+c` | `ctrl+b c` | `client.tab.new` |
+| Close tab | `prefix+&` | `ctrl+b &` | `client.tab.close` |
+| Next, previous tab | `prefix+n`, `prefix+p` | `ctrl+b n`, `ctrl+b p` | `client.tab.next`, `client.tab.previous` |
+| Go to tab 1 to 9 | `prefix+1..9` | `ctrl+b 1..9` | `client.tab.goto` |
+| Rename tab | `prefix+shift+t` | `ctrl+b shift+t` | `client.tab.rename` |
+| Workspace picker | `prefix+w` | `ctrl+b w` | `session.switch` |
+| Go to an agent or terminal | `prefix+g` | `ctrl+b g` | `pane.go_to` |
+| Jump to the agent that wants you | `prefix+o` | `ctrl+b o` | `pane.view_activity` |
+| New, rename, close workspace | `prefix+shift+n/w/d` | `ctrl+b shift+n/w/d` | `session.new`, `session.rename`, `session.close` |
+| Toggle sidebar | `prefix+b` | `ctrl+b b` | `client.sidebar.toggle` |
+| Agents list or workspaces list | Both always show | `ctrl+b a` | `client.sidebar.activity.toggle` |
+| Settings | `prefix+s` | `ctrl+b s` | `client.settings` |
+| Reload config | `prefix+shift+r` | `ctrl+b shift+r` | `client.config.reload` |
+| Key help | `prefix+?` | `ctrl+b ?` | `client.key_hints.show` |
+| Detach, leave everything running | `prefix+q` | `ctrl+b q` | `client.window.close`. Sessions keep running. |
+
+The `"`, `%`, `&` and `?` keys are written as `shift+'`, `shift+5`, `shift+7` and `shift+/` in `init.lua`. Those are the US-layout keys.
+
+### Not available in Rex
+
+| Herdr feature | Why there is no Rex equivalent |
+| --- | --- |
+| Workspaces and agents in the sidebar at the same time | Rex shows one list at a time. `ctrl+b a` switches between them. |
+| The Git branch under each workspace name | Rex shows the session name only. |
+| Agent rows with "harness · role" in teal and blue (`[ui.sidebar.agents]`) | Rex has no setting for the rows or their colours. A row shows the program icon, tab name, state and time. |
+| The `role` metadata that Firstmate reports | Rex has no pane metadata that the sidebar shows. |
+| Coloured state dots, green for idle and yellow for busy | Rex writes the state as a word, such as Idle or Blocked, under the tab name. |
+| A tab bar along the top while the sidebar shows | Rex puts the tabs either along the top or in the sidebar, not both. This setup puts them in the sidebar. |
+| The "new" and "menu" links and the collapse arrow | Rex has its own `+` button and sidebar button at the top of the sidebar. |
+| Navigate mode keys inside the workspace picker (`up`, `down`, `h/j/k/l`) | Rex's pickers have their own keys: type to filter, arrows to move, Enter to open. |
+| `prefix+o` jumps straight to the notification target | `ctrl+b o` opens the Activity list. Choose the agent there. |
+| Swap panes | `pane.move` moves the pane past its neighbour. With two panes, this is the same as a swap. |
+| Edit scrollback in `$EDITOR` (`prefix+e`) | Rex has no such action. Use copy mode. |
+| New Git worktree (`prefix+shift+g`) | Rex has no worktree feature. T3 Code and Firstmate create worktrees. |
+| Herdr plugins such as `persiyanov.reviewr` | Rex has no plugin system for the app. |
+| Herdr agent integrations (`herdr integration`) | `rex skill setup` is the nearest. It is optional, and the installer does not run it. |
+| WezTerm opacity 0.8 and blur 50, with the desktop glow showing through | Rex has window transparency and blur under Advanced customization in its Appearance settings. No `rex do` action sets them, so set them by hand if you want them. |
+| Fallback fonts Hack Nerd Font, JetBrains Mono, Menlo | JetBrainsMono Nerd Font has the Nerd Font icons. Rex falls back to the system fonts for other characters. |
+
 ## Verify
 
 `bash verify.sh` checks that `t3 --version` works, that `T3 Code (Nightly).app` exists, and that the Rex CLI reports its version.
+It also checks that `~/.config/rex/init.lua` and the theme file match `config/rex`, and that `rex config check` loads `init.lua` without errors.
 The Rex check uses `rex` on `PATH` first. Then it tries the helper inside `Rex.app` and `Rex Beta.app`. It passes `--autostart=false`, so it never starts a server.
 Check sign-in, `t3 status` and `rex server status` yourself.
 

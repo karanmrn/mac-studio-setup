@@ -53,6 +53,24 @@ elif name=='npm':
   cli='codex' if package=='@openai/codex' else package
   dest=prefix/'bin'/cli;dest.parent.mkdir(parents=True,exist_ok=True)
   dest.write_text('#!/bin/sh\necho '+cli+' '+version+'\n');dest.chmod(0o755)
+elif name=='defaults':
+ # Only Rex's Remote Control value is modeled. A missing file means the key is absent.
+ value=root/'rex-remote-control'
+ if args[0]=='read':
+  if not value.exists(): sys.exit(1)
+  print(value.read_text())
+ elif args[0]=='write': value.write_text('1' if args[-1] in ('true','1') else '0')
+ elif args[0]=='delete': value.unlink(missing_ok=True)
+ elif args[0]=='export': pathlib.Path(args[-1]).write_text('rex preferences\n')
+elif name=='rex':
+ if 'status' in args and os.environ.get('REX_SERVER_DOWN'): sys.exit(1)
+ if 'ls' in args: print(json.dumps({'clients':[{'client_id':'client:app','info':{'kind':'app'},'connection_state':'connected'}]}))
+ if 'do' in args:
+  action=args[args.index('do')+1]
+  remote=root/'rex-remote-control'
+  if not (remote.exists() and remote.read_text()=='1'): sys.exit(1)
+  if action==os.environ.get('REX_FAIL'): sys.exit(1)
+  if action==os.environ.get('REX_TERM'): os.kill(os.getppid(),15)
 elif name=='git':
  if args[0]=='clone':
   p=pathlib.Path(args[-1])
@@ -221,6 +239,55 @@ class PortableInstall(unittest.TestCase):
         self.assertIn('Preserved existing app', output)
         self.assertNotIn('"--cask", "rex-app"', self.calls())
         self.assertNotIn('"--cask", "t3-code@nightly"', self.calls())
+
+    def install_rex_mock(self):
+        rex = self.apps/'Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex'
+        rex.parent.mkdir(parents=True)
+        for f in (rex, self.bin/'defaults'):
+            f.write_text(MOCK)
+            f.chmod(0o755)
+
+    def rex_calls(self, action=''):
+        return [line for line in self.calls().splitlines() if line.startswith('["rex"') and action in line]
+
+    def test_rex_look_applies_once_and_turns_remote_control_off_again(self):
+        self.install_rex_mock()
+        output = self.run_script(args=['--config-only'])
+        self.assertIn('Applied the Rex look.', output)
+        self.assertEqual((self.home/'.config/rex/init.lua').read_text(),
+                         (self.repo/'config/rex/init.lua').read_text())
+        theme = self.home/'.config/rex/themes/catppuccin-mocha'
+        self.assertTrue(any(str(theme) in c for c in self.rex_calls('client.theme.import')))
+        self.assertTrue(self.rex_calls('config", "reload'))
+        self.assertTrue(all('--autostart=false' in c for c in self.rex_calls()))
+        self.assertFalse((self.lab/'rex-remote-control').exists())
+        self.assertTrue(list((self.home/'.local/state/mac-studio-setup/backups').rglob('rex-preferences.plist')))
+        applied = len(self.rex_calls('client.setting'))
+        output = self.run_script(args=['--config-only'])
+        self.assertIn('Unchanged: Rex look', output)
+        self.assertEqual(len(self.rex_calls('client.setting')), applied)
+        self.run_script(file='verify.sh', args=['--config-only'])
+
+    def test_rex_refusal_restores_previous_remote_control_value(self):
+        self.install_rex_mock()
+        (self.lab/'rex-remote-control').write_text('0')
+        output = self.run_script(args=['--config-only'], REX_FAIL='client.setting.terminal.typography.size')
+        self.assertIn('Rex refused client.setting.terminal.typography.size', output)
+        self.assertEqual((self.lab/'rex-remote-control').read_text(), '0')
+        self.assertFalse((self.home/'.local/state/mac-studio-setup/rex-look.sha256').exists())
+
+    def test_interrupted_rex_look_still_removes_remote_control(self):
+        self.install_rex_mock()
+        self.run_script(args=['--config-only'], expected=143, REX_TERM='client.theme.import')
+        self.assertFalse((self.lab/'rex-remote-control').exists())
+        self.assertFalse((self.home/'.local/state/mac-studio-setup/rex-look.sha256').exists())
+
+    def test_rex_look_never_starts_a_server(self):
+        self.install_rex_mock()
+        output = self.run_script(args=['--config-only'], REX_SERVER_DOWN='1')
+        self.assertIn('The Rex server is not running', output)
+        self.assertFalse(self.rex_calls('"do"'))
+        self.assertNotIn('"defaults", "write"', self.calls())
 
     def test_t3_archive_with_link_or_escape_path_is_refused(self):
         link = tarfile.TarInfo(T3_PREFIX+'/escape')

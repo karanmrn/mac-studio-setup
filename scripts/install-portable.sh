@@ -34,8 +34,27 @@ T3_HOME=${T3CODE_HOME:-$HOME/.t3}
 BACKUP_ROOT="$HOME/.local/state/mac-studio-setup/backups"
 BACKUP_DIR="$BACKUP_ROOT/$(date -u +%Y%m%dT%H%M%SZ)-$$"
 TMP=
-trap '[ -z "$TMP" ] || rm -rf "$TMP"' EXIT
+REX_DOMAIN=com.superlogical.rex
+# Remote Control lets clients drive the Rex app. configure_rex turns it on only while it applies
+# the look. This holds the value to restore: absent, true, or false. Empty means nothing to restore.
+REX_REMOTE_PREVIOUS=
 say() { printf '%s\n' "$*"; }
+restore_rex_remote_control() {
+  case "$REX_REMOTE_PREVIOUS" in
+    '') return 0 ;;
+    absent) defaults delete "$REX_DOMAIN" rex.client.remoteControl >/dev/null 2>&1 || true ;;
+    *) defaults write "$REX_DOMAIN" rex.client.remoteControl -bool "$REX_REMOTE_PREVIOUS" ;;
+  esac
+  REX_REMOTE_PREVIOUS=
+  say 'Restored Rex Remote Control.'
+}
+cleanup() {
+  restore_rex_remote_control
+  [ -z "$TMP" ] || rm -rf "$TMP"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 run() {
   if [ "$DRY_RUN" = 1 ]; then printf 'DRY_RUN:'; printf ' %q' "$@"; printf '\n';
   else "$@"; fi
@@ -154,6 +173,88 @@ install_t3_cli() {
   "$target/t3" install </dev/null
   "$launcher" --version
 }
+# The rex CLI is the Rex Server helper inside the app. Homebrew links it as `rex`.
+rex_cli() {
+  local app
+  if command -v rex >/dev/null 2>&1; then command -v rex; return; fi
+  for app in Rex.app 'Rex Beta.app'; do
+    if [ -x "$APPDIR/$app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" ]; then
+      printf '%s\n' "$APPDIR/$app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"; return
+    fi
+  done
+  return 1
+}
+# Apply the Herdr look to Rex through the open Rex app, the way its Settings window does.
+# This never starts a Rex server. A marker records the applied look, so a rerun keeps later
+# changes made in Rex Settings until --replace-config asks for the reviewed look again.
+configure_rex() {
+  local rex client look marker want action args home_from='"~/' home_to="\"$HOME/"
+  rex=$(rex_cli) || { say 'Rex is not installed. Skipped the Rex look.'; return; }
+  if ! "$rex" --autostart=false server status >/dev/null 2>&1; then
+    say 'The Rex server is not running. Open Rex, then run install.sh --config-only for the Rex look.'
+    return
+  fi
+  # Make the running server read the keys in ~/.config/rex/init.lua.
+  run "$rex" --autostart=false config reload
+  look="$ROOT/config/rex/look.txt"
+  marker="$HOME/.local/state/mac-studio-setup/rex-look.sha256"
+  safe_parent "$marker"
+  want=$(cat "$look" "$ROOT/config/rex/catppuccin-mocha" | shasum -a 256 | awk '{print $1}')
+  if [ -f "$marker" ] && [ "$(cat "$marker")" = "$want" ]; then say 'Unchanged: Rex look'; return; fi
+  if [ -f "$marker" ] && [ "$REPLACE" != 1 ]; then
+    say 'Preserved the current Rex look. Review config/rex, then use --replace-config to apply it.'
+    return
+  fi
+  command -v jq >/dev/null || { say 'Install jq to apply the Rex look.'; return; }
+  client=$("$rex" --autostart=false client ls --json | jq -r '[.clients[]
+    | select(.info.kind == "app" and .connection_state == "connected")] | last | .client_id // empty')
+  [ -n "$client" ] || { say 'No Rex window is open. Open Rex, then run install.sh --config-only.'; return; }
+  safe_parent "$BACKUP_DIR/rex-preferences.plist"
+  run mkdir -p "$BACKUP_DIR"
+  run defaults export "$REX_DOMAIN" "$BACKUP_DIR/rex-preferences.plist"
+  say "Backup: $BACKUP_DIR/rex-preferences.plist"
+  allow_rex_remote_control "$rex" "$client" || return 0
+  while read -r action args; do
+    case "$action" in ''|'#'*) continue ;; esac
+    # A JSON value that starts with ~/ names a path under this home.
+    args=${args//$home_from/$home_to}
+    if [ "$DRY_RUN" = 1 ]; then run "$rex" --autostart=false -C "$client" 'do' "$action" --args "$args"; continue; fi
+    if ! "$rex" --autostart=false -C "$client" 'do' "$action" --args "$args" >/dev/null; then
+      say "Rex refused $action. Read docs/REX-T3.md#apply-the-herdr-look, then rerun install.sh --config-only."
+      restore_rex_remote_control
+      return 0
+    fi
+    say "Rex: $action"
+  done < "$look"
+  restore_rex_remote_control
+  [ "$DRY_RUN" != 1 ] || return 0
+  mkdir -p "$(dirname "$marker")"
+  printf '%s\n' "$want" > "$marker"
+  say 'Applied the Rex look.'
+}
+# Turn on Remote Control for this run only and wait until the app accepts actions.
+# The EXIT trap puts the previous value back, also when the installer fails.
+allow_rex_remote_control() {
+  local rex=$1 client=$2 previous try
+  previous=$(defaults read "$REX_DOMAIN" rex.client.remoteControl 2>/dev/null || printf absent)
+  case "$previous" in 1) return 0 ;; absent) ;; *) previous=false ;; esac
+  if [ "$DRY_RUN" = 1 ]; then
+    run defaults write "$REX_DOMAIN" rex.client.remoteControl -bool true
+    say 'DRY_RUN: restore Rex Remote Control after the look is applied'
+    return 0
+  fi
+  REX_REMOTE_PREVIOUS=$previous
+  defaults write "$REX_DOMAIN" rex.client.remoteControl -bool true
+  say 'Turned on Rex Remote Control for this run.'
+  # client.update.status only reports the updater state. It changes nothing.
+  for try in 1 2 3 4 5; do
+    if "$rex" --autostart=false -C "$client" 'do' client.update.status >/dev/null 2>&1; then return 0; fi
+    [ "$try" = 5 ] || sleep 1
+  done
+  say 'Rex did not accept actions. Read docs/REX-T3.md#apply-the-herdr-look.'
+  restore_rex_remote_control
+  return 1
+}
 checkout_firstmate() {
   local remote=https://github.com/karanmrn/firstmate.git head
   safe_parent "$FM_HOME/.git"
@@ -249,6 +350,9 @@ put "$ROOT/config/agents/global-AGENTS.md" "$HOME/.claude/CLAUDE.md"
 put "$ROOT/config/claude/statusline.sh" "$HOME/.claude/statusline.sh"
 put "$ROOT/config/claude/settings.json.example" "$HOME/.claude/settings.json.example"
 put "$ROOT/config/herdr/plugins.example.json" "$HOME/.config/mac-studio-setup/herdr-plugins.example.json"
+put "$ROOT/config/rex/init.lua" "$HOME/.config/rex/init.lua"
+put "$ROOT/config/rex/catppuccin-mocha" "$HOME/.config/rex/themes/catppuccin-mocha"
+configure_rex
 # Seed the Studio orchestrator config into the Firstmate home. Existing home files always stay.
 if [ "$CONFIG_ONLY" = 1 ] || [ "$DRY_RUN" = 1 ] || [ -d "$FM_HOME/.git" ]; then
   seed_args=()
