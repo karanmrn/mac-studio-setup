@@ -3,14 +3,17 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
+import time
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
+WRAPPER = ROOT / 'scripts/noninteractive-upgrade.py'
 
 
 class UpdateAllTest(unittest.TestCase):
-    def test_unattended_upgrade_and_devin_failure_do_not_stop_later_updates(self):
+    def test_unattended_updaters_get_no_input_and_later_updates_still_run(self):
         # Pending terminal input simulates an interactive run that could answer a prompt.
         with tempfile.TemporaryDirectory() as temp:
             home = Path(temp)
@@ -22,11 +25,27 @@ case "$(basename "$0")" in
   npm) echo '{"dependencies":{}}' ;;
   opencode)
     if [ "$1" = upgrade ]; then
-      [ "${CI:-}" = 1 ] || { echo 'prompt would wait'; exit 2; }
+      [ "$*" = 'upgrade --method curl' ] || { echo 'prompt would wait'; exit 2; }
       if read -r answer; then echo 'unexpected input'; exit 3; fi
       echo 'opencode noninteractive'
     fi ;;
-  devin) [ "$1" = update ] && { echo 'authentication failed'; exit 1; } ;;
+  devin)
+    if [ "$1" = update ]; then
+      # The real devin update exits 130 with no output when stdin is not a terminal.
+      [ -t 0 ] || exit 130
+      if read -r answer; then echo 'devin prompt answered'; exit 3; fi
+      echo 'devin updated'
+    fi ;;
+  grok)
+    if [ "$1" = update ]; then
+      echo 'Error: GCS channel pointer fetch failed: HTTP 404 Not Found: <Code>NoSuchKey</Code>'
+      echo 'Error: Update failed: [unauthenticated] Error'
+      exit 1
+    fi ;;
+  cursor-agent)
+    [ "$1" = update ] && { echo 'Error: Update failed: [unauthenticated] Error'; exit 1; } ;;
+  treehouse)
+    [ "$1" = update ] && { echo 'checking for updates: GitHub API returned status 403'; exit 1; } ;;
   droid) echo 'droid reached' ;;
   t3)
     if [ "$1" = update ]; then
@@ -48,17 +67,27 @@ exit 0
 ''')
             stub.chmod(0o755)
             for command in ('brew', 'npm', 'grok', 'cursor-agent', 'no-mistakes', 'vp',
-                            'treehouse', 'omp', 'devin', 'opencode', 'droid', 'hermes',
+                            'treehouse', 'omp', 'devin', 'droid', 'hermes',
                             't3', 'uv', 'herdr', 'npx', 'gh', 'claude', 'codex', 'pi',
                             'quota-axi', 'rex'):
                 (bindir / command).symlink_to(stub)
+            # The opencode installer puts its binary in ~/.opencode/bin.
+            (home / '.opencode/bin').mkdir(parents=True)
+            (home / '.opencode/bin/opencode').symlink_to(stub)
             env = dict(os.environ, HOME=str(home), FM_HOME=str(home / 'firstmate'),
                        PATH=f'{bindir}:/usr/bin:/bin:/usr/sbin:/sbin')
             subprocess.run(['bash', str(ROOT / 'scripts/update-all.sh')], env=env, check=True,
                            timeout=20, input='y\n', text=True)
             log = (home / 'firstmate/data/deck/update-all.log').read_text()
             self.assertIn('opencode noninteractive', log)
-            self.assertIn('devin update failed; check Devin authentication', log)
+            self.assertIn('devin updated', log)
+            self.assertNotIn('devin prompt answered', log)
+            self.assertIn('grok: needs sign-in: grok login', log)
+            self.assertNotIn('NoSuchKey', log)
+            self.assertIn('cursor-agent: needs sign-in: cursor-agent login', log)
+            self.assertNotIn('[unauthenticated]', log)
+            self.assertIn('treehouse: GitHub API refused the release check (403, likely a rate '
+                          'limit); retry later', log)
             self.assertIn('droid reached', log)
             self.assertNotIn('prompt would wait', log)
             self.assertIn('t3 noninteractive', log)
@@ -67,6 +96,80 @@ exit 0
             self.assertIn('t3=0.1.14', log)
             self.assertIn('rex=1.0.0', log)
             self.assertNotIn('rex server autostart', log)
+
+
+    def test_stalled_updater_times_out_and_later_updates_still_run(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            bindir = home / '.local/bin'
+            bindir.mkdir(parents=True)
+            stub = bindir / 'stub'
+            stub.write_text('''#!/bin/bash
+case "$(basename "$0")" in
+  npm) echo '{"dependencies":{}}' ;;
+  omp)
+    # A child process keeps the output pipe open, like a stalled download.
+    sleep 60 &
+    sleep 60 ;;
+  droid) echo 'droid reached' ;;
+esac
+exit 0
+''')
+            stub.chmod(0o755)
+            for command in ('npm', 'omp', 'droid'):
+                (bindir / command).symlink_to(stub)
+            env = dict(os.environ, HOME=str(home), FM_HOME=str(home / 'firstmate'),
+                       UPDATE_ALL_TIMEOUT='1',
+                       PATH=f'{bindir}:/usr/bin:/bin:/usr/sbin:/sbin')
+            started = time.monotonic()
+            subprocess.run(['bash', str(ROOT / 'scripts/update-all.sh')], env=env, check=True,
+                           timeout=30)
+            self.assertLess(time.monotonic() - started, 20)
+            log = (home / 'firstmate/data/deck/update-all.log').read_text()
+            self.assertIn('omp: timed out after 1 seconds; updater stopped', log)
+            self.assertIn('droid reached', log)
+
+
+class NoninteractiveUpgradeTest(unittest.TestCase):
+    def run_wrapper(self, *args):
+        return subprocess.run([sys.executable, str(WRAPPER), *args], capture_output=True,
+                              text=True, timeout=30, input='y\n')
+
+    def test_pipe_mode_gives_no_input(self):
+        result = self.run_wrapper('--', 'bash', '-c',
+                                  'if read -r a; then echo "got $a"; else echo no-input; fi')
+        self.assertEqual(result.stdout.strip(), 'no-input')
+
+    def test_pty_mode_gives_a_terminal_that_only_sends_end_of_file(self):
+        result = self.run_wrapper('--pty', '--', 'bash', '-c',
+                                  '[ -t 0 ] && echo tty; if read -r a; then echo "got $a"; '
+                                  'else echo no-input; fi')
+        self.assertEqual(result.stdout.split(), ['tty', 'no-input'])
+
+    def test_pty_mode_times_out_on_a_prompt_that_ignores_end_of_file(self):
+        result = self.run_wrapper('--pty', '--timeout', '1', '--name', 'stuck', '--', 'bash', '-c',
+                                  'trap "" INT; while true; do read -r a; done')
+        self.assertEqual(result.returncode, 124)
+        self.assertIn('stuck: timed out after 1 seconds', result.stdout)
+
+    def test_failure_reports_exit_status(self):
+        result = self.run_wrapper('--name', 'tool', '--', 'bash', '-c', 'echo boom; exit 7')
+        self.assertEqual(result.returncode, 7)
+        self.assertEqual(result.stdout.splitlines(), ['boom', 'tool: update failed (exit 7)'])
+
+    def test_login_hint_replaces_auth_error_dump(self):
+        result = self.run_wrapper('--name', 'grok', '--login-hint', 'grok login', '--', 'bash', '-c',
+                                  'echo "HTTP 401 Unauthorized"; echo "stack trace"; exit 1')
+        self.assertEqual(result.stdout, 'grok: needs sign-in: grok login\n')
+
+    def test_github_rate_limit_replaces_stack_trace(self):
+        result = self.run_wrapper('--name', 't3', '--', 'bash', '-c',
+                                  'echo "ERROR CliUpdateError"; echo "  at frame"; '
+                                  'echo "(403 GET https://api.github.com/repos/x/y/releases)"; '
+                                  'exit 1')
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, 't3: GitHub API refused the release check (403, likely '
+                                        'a rate limit); retry later\n')
 
 
 if __name__ == '__main__':
