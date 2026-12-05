@@ -25,6 +25,14 @@ Run `scripts/update-all.sh` to update the daily fleet. `--studio` selects the sa
 The script updates Homebrew, global npm packages, installed tool updaters, skills, gstack, Claude plugins, and Firstmate.
 It excludes `npm` and `prime-agent` from the individual npm package updates.
 It skips the no-mistakes update when its status reports a running pipeline.
+Every command in the script reads from `/dev/null`, so no prompt can stop the run.
+Each tool updater runs through `scripts/noninteractive-upgrade.py` with a 300-second limit.
+`hermes` and `uv` get 900 seconds. `UPDATE_ALL_TIMEOUT` and `UPDATE_ALL_LONG_TIMEOUT` change these limits.
+When a limit expires, the script stops that updater and its child processes, writes one log line, and continues.
+`devin update` exits with no output when it has no terminal. The script gives it a pseudo-terminal that receives only end of file.
+The script updates opencode through the installer that owns it: `opencode upgrade --method curl` for `~/.opencode/bin`, or `vp update -g opencode-ai` for a Vite+ copy.
+A grok sign-in error, or a 404 from the grok release server, writes one line: `grok: needs sign-in: grok login`.
+The script uses the same `PATH` order as the login shell. Stale Vite+ copies of grok and opencode come last.
 It runs `t3 update` with no input and without `--yes`, so the update never restarts the T3 background service.
 Rex and T3 Code (Nightly) update themselves in-app. See [Rex and T3 Code](REX-T3.md#update).
 The updater can continue after errors. Check `~/karan-agent-workspace/data/deck/update-all.log` for each step.
