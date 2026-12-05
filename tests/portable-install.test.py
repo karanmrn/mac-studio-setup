@@ -82,6 +82,7 @@ class PortableInstall(unittest.TestCase):
         shutil.copytree(ROOT/'config', self.repo/'config')
         (self.repo/'scripts').mkdir()
         shutil.copyfile(ROOT/'scripts/install-portable.sh', self.repo/'scripts/install-portable.sh')
+        shutil.copyfile(ROOT/'scripts/seed-firstmate-home.sh', self.repo/'scripts/seed-firstmate-home.sh')
         self.bin = self.lab/'bin'
         self.bin.mkdir()
         for cmd in ('brew', 'npm', 'git', 'gh', 'curl', 'uname'):
@@ -252,6 +253,41 @@ class PortableInstall(unittest.TestCase):
         self.assertTrue(any('existing-model' in p.read_text() for p in saved))
         self.assertIn('gpt-6.2-sol', config.read_text())
         self.assertEqual(skills.read_text(), 'custom skill source\n')
+
+    def test_orchestrator_config_is_seeded_from_the_studio_template(self):
+        self.run_script(args=['--config-only'])
+        fm = self.home/'karan-agent-workspace'
+        template = self.repo/'config/firstmate-home'
+        for name in ('crew-dispatch.json', 'backend', 'crew-harness', 'brief-include.md', 'herdr-presentation-spaces'):
+            self.assertEqual((fm/'config'/name).read_bytes(), (template/name).read_bytes(), name)
+        import json
+        tools = json.loads((fm/'config/watched-tools.json').read_text())
+        self.assertEqual(tools['tools'][0]['git']['repo'], str(fm))
+        dispatch = json.loads((fm/'config/crew-dispatch.json').read_text())
+        self.assertEqual({r['use']['harness'] for r in dispatch['rules']}, {'codex'})
+        deck = fm/'data/deck/quota.sh'
+        self.assertTrue(os.access(deck, os.X_OK))
+        self.assertEqual(deck.read_bytes(), (self.repo/'config/deck/quota.sh').read_bytes())
+
+    def test_existing_home_orchestrator_config_is_never_overwritten(self):
+        config = self.home/'karan-agent-workspace/config'
+        config.mkdir(parents=True)
+        (config/'crew-dispatch.json').write_text('{"rules": [], "default": {"harness": "grok"}}\n')
+        (config/'crew-harness').write_text('cursor\n')
+        output = self.run_script(args=['--config-only', '--replace-config'])
+        self.assertIn('Preserved existing Firstmate config', output)
+        self.assertIn('grok', (config/'crew-dispatch.json').read_text())
+        self.assertEqual((config/'crew-harness').read_text(), 'cursor\n')
+        self.assertTrue((config/'backend').exists())
+        backups = self.home/'.local/state/mac-studio-setup/backups'
+        self.assertFalse(list(backups.rglob('crew-dispatch.json')) if backups.exists() else [])
+        self.run_script(file='verify.sh', args=['--config-only'])
+
+    def test_verifier_requires_the_seeded_quota_deck(self):
+        self.run_script(args=['--config-only'])
+        (self.home/'karan-agent-workspace/data/deck/quota.sh').unlink()
+        output = self.run_script(file='verify.sh', args=['--config-only'], expected=1)
+        self.assertIn('FAIL: test -x', output)
 
     def test_symlink_replacement_backs_up_node_and_leaves_owner_untouched(self):
         owner = self.lab/'owner.toml'

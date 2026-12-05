@@ -1,0 +1,3 @@
+## Delivery completion reminder
+For an implementation-authorized no-mistakes ship, the selected delivery path already authorizes starting and driving its pipeline. A local commit and a passing repository gate are intermediate results. Continue through a published PR and the actual CI-ready drive outcome. Do not stop at a local commit to request a separate pipeline instruction.
+Preserve active pipeline custody. Use typed gates for fixes. Escalate ask-user findings to Firstmate. Never use --yes, skip a required check, restart shared infrastructure or infer merge/deployment authority. Report a genuine blocker with its exact evidence.

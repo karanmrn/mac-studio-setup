@@ -18,7 +18,8 @@ For concurrent work on both machines, follow [Two Macs](docs/TWO-MACS.md).
 5. Run `codex login` and `claude auth login`. Complete both logins yourself.
 6. Run `bash verify.sh`. Resolve any reported differences before continuing.
    Sign in to T3 Code and open Rex once. See [Rex and T3 Code](docs/REX-T3.md).
-7. Provision the MacBook as a separate remote secondmate home using [Two Macs](docs/TWO-MACS.md).
+7. Set up Firstmate on Claude Opus 5.5 with [Opus orchestrator](docs/OPUS-ORCHESTRATOR.md).
+   Then provision the MacBook as a separate remote secondmate home using [Two Macs](docs/TWO-MACS.md).
 8. Copy and read the private handover folder as described in that guide.
 
 The installer preserves existing files by default. Review differences before using `--replace-config`.
@@ -141,6 +142,7 @@ Its old dry-run and verification behavior do not carry the portable profile's gu
 | [Skills](docs/PORTABLE-SKILLS.md) | Source metadata and custom skill preservation |
 | [Updating](docs/UPDATING.md) | Daily fleet and reviewed-pin updates |
 | [Rex and T3 Code](docs/REX-T3.md) | Rex server, T3 Code install, updates, and use on both Macs |
+| [Opus orchestrator](docs/OPUS-ORCHESTRATOR.md) | Firstmate on Claude Opus 5.5, sign-in, quotas, worker routing, status line |
 
 The older inventory, subscriptions, secrets, panels, and `sol6.md` files are historical Studio references.
 They do not define the portable install requirements.

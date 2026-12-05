@@ -8,6 +8,7 @@ The portable installer provides the core workflow. It cannot copy every Studio a
 4. Review the [Herdr guide](HERDR.md), plugin inventory, shortcut settings, and the [two-Mac ownership rules](TWO-MACS.md).
    Configure Rex, the Rex server, and T3 Code with [Rex and T3 Code](REX-T3.md).
 5. Review the LaunchAgent templates in `config/launchagents`. They are not installed automatically.
+   Set up the Opus 5.5 orchestrator and the status line with [Opus orchestrator](OPUS-ORCHESTRATOR.md).
 6. Enable only the services this Mac owns. Do not run duplicate supervisors, sync schedules, or runners without coordination.
 7. Run `bash verify.sh` and check the services and shortcuts you chose to enable.
 
