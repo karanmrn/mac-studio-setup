@@ -91,11 +91,85 @@ rex.bind("ctrl+b>a", "client.sidebar.activity.toggle")
 rex.bind("ctrl+b>s", "client.settings")
 rex.bind("ctrl+b>shift+r", "client.config.reload")
 
--- Herdr: help = prefix+?, which is shift+/ on a US layout. Rex shows the keys that can follow ctrl+b.
-rex.bind("ctrl+b>shift+/", "client.key_hints.show")
+-- Herdr: help = prefix+?. Rex 1.0.0 has no key-help action. look.txt turns on Show Key Sequence
+-- Hints, so Rex lists the keys that can follow ctrl+b as soon as you press it. ctrl+b ? opens the
+-- command palette, which lists every action and its key.
+rex.bind("ctrl+b>shift+/", "client.palette.toggle")
 
 -- Herdr: detach = prefix+q. Closing a Rex window also leaves its sessions running.
 rex.bind("ctrl+b>q", "client.window.close")
 
 -- Rex keeps ctrl+b once it starts a sequence. Press it twice to send one ctrl+b to the program.
 rex.bind("ctrl+b>ctrl+b", "pane.send_key", { key = "ctrl+b" })
+
+-- Launchers ------------------------------------------------------------------------------------
+
+-- Open a new tab in the current session that runs one command and stays open after it ends.
+local function open_tab(label, command, cwd)
+  local result, err = rex.session.new_window{
+    label = label,
+    layout = rex.layout.block{
+      flavor = "com.superlogical.terminal.shell",
+      options = {
+        shell = "none",
+        command = command,
+        cwd = cwd,
+        exit = { on_completion = false },
+      },
+    },
+  }
+  if not result then error(err) end
+end
+
+-- ctrl+b f starts Firstmate in a new tab with the Rex backend.
+rex.action{
+  name = "firstmate_rex",
+  title = "FirstMate: Launch with Rex Backend",
+  run = function()
+    open_tab("FirstMate", { "/bin/zsh", "-lic", "FM_BACKEND=rex fm" })
+  end,
+}
+rex.bind("ctrl+b>f", "firstmate_rex")
+
+-- ctrl+b d asks for a Devin model, then starts Devin in a new tab in the current folder.
+rex.action{
+  name = "devin_model",
+  title = "Devin: Pick a Model",
+  run = function()
+    local devin = os.getenv("HOME") .. "/.local/bin/devin"
+    local models = rex.exec({ devin, "models" }, { timeout = 5 })
+    if not models or not models.ok then
+      error("Could not run devin models. Check ~/.local/bin/devin and Devin login.")
+    end
+
+    local items = { { id = "default", title = "default (Devin picks the model)" } }
+    local seen = { default = true }
+    for line in models.stdout:gmatch("[^\n]+") do
+      local id, description = line:match("^  ([%w][%w%.%-]+)%s%s%s+(.*)$")
+      if id and not seen[id] then
+        seen[id] = true
+        items[#items + 1] = { id = id, subtitle = description }
+      end
+    end
+
+    local model, reason = rex.ui.pick{ title = "Devin model", items = items }
+    if reason == "cancelled" then return end
+    if not model then error("Could not open the Devin model picker: " .. reason) end
+
+    local command = { "/bin/zsh", "-lic", 'exec "$@"', "devin", devin }
+    if model ~= "default" then
+      command[#command + 1] = "--model"
+      command[#command + 1] = model
+    end
+    local directory = rex.block.call("com.superlogical.terminal", "pwd", {})
+    local reported_path = directory and directory.pwd or ""
+    local cwd = reported_path:match("^file://[^/]*(/.*)$")
+    if cwd then
+      cwd = cwd:gsub("%%(%x%x)", function(hex) return string.char(tonumber(hex, 16)) end)
+    else
+      cwd = reported_path:match("^/.*$")
+    end
+    open_tab("Devin", command, cwd)
+  end,
+}
+rex.bind("ctrl+b>d", "devin_model")
