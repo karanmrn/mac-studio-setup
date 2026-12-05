@@ -28,3 +28,5 @@ client.setting.notifications.activity.idle_in_activity {"value":true}
 client.setting.interface.tabs.color {"value":"always"}
 # Herdr [ui] agent_panel_sort = "spaces": group agents by workspace.
 client.sidebar.activity.by_session {}
+# Herdr shows its key help with prefix+?. Rex lists the keys that can follow ctrl+b as you press it.
+client.setting.terminal.keyboard.sequence_hints {"value":true}

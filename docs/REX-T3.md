@@ -125,6 +125,7 @@ A rerun keeps changes you make in Rex Settings. When `config/rex` changes, `bash
 | Herdr sidebar and chrome in theme colours | Dark, see-through chrome | Style: Glass, Tint: on |
 | Herdr sidebar on the left | Workspaces, tabs and agents down the left | Toolbar layout: Left |
 | Herdr panes have no title bar | No pane headers | Pane headers: Hidden |
+| Herdr key help after the prefix | Keys listed after `ctrl+b` | Show Key Sequence Hints: on |
 | Herdr agent rows with a state dot | Each agent's state, idle agents too | Tab activity: on, Idle in Activity: on, Tab icon colour: Always |
 | Herdr `agent_panel_sort = "spaces"` | Agents grouped by workspace | Activity by Session |
 
@@ -139,7 +140,7 @@ The Claude Code status line comes from Claude Code's own settings, so it looks t
 ### Keys
 
 Press `ctrl+b`, let go, then press the key. Press `ctrl+b` twice to send one `ctrl+b` to the program.
-Run `rex keymap` to see the keys the server loaded. Press `ctrl+b` then `?` in Rex to see the keys that can follow.
+Run `rex keymap` to see the keys the server loaded. After you press `ctrl+b`, Rex lists the keys that can follow. `ctrl+b ?` opens the command palette with every action.
 Rex's own `cmd` shortcuts still work.
 
 | Herdr action | Herdr key | Rex key | Rex action |
@@ -167,8 +168,15 @@ Rex's own `cmd` shortcuts still work.
 | Agents list or workspaces list | Both always show | `ctrl+b a` | `client.sidebar.activity.toggle` |
 | Settings | `prefix+s` | `ctrl+b s` | `client.settings` |
 | Reload config | `prefix+shift+r` | `ctrl+b shift+r` | `client.config.reload` |
-| Key help | `prefix+?` | `ctrl+b ?` | `client.key_hints.show` |
+| Key help | `prefix+?` | Press `ctrl+b` and wait. `ctrl+b ?` opens the command palette | Show Key Sequence Hints setting, `client.palette.toggle` |
 | Detach, leave everything running | `prefix+q` | `ctrl+b q` | `client.window.close`. Sessions keep running. |
+
+#### Launchers
+
+| Key | Action | What it does |
+| --- | --- | --- |
+| `ctrl+b f` | `firstmate_rex` | Opens a FirstMate tab with `FM_BACKEND=rex fm`. |
+| `ctrl+b d` | `devin_model` | Lists the models from `devin models`, then opens Devin in a new tab in the current folder. |
 
 The `"`, `%`, `&` and `?` keys are written as `shift+'`, `shift+5`, `shift+7` and `shift+/` in `init.lua`. Those are the US-layout keys.
 
