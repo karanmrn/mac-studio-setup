@@ -21,9 +21,30 @@ See [skill preservation](PORTABLE-SKILLS.md) for source metadata.
 ## Daily fleet update
 
 Run `scripts/update-all.sh --dry-run` to see the planned update categories without changing files or running updates.
+The dry run also runs `kstack.py sync --dry-run` from the current kstack checkout, without a fetch, and prints its report.
 Run `scripts/update-all.sh` to update the daily fleet. `--studio` selects the same update.
-The script updates Homebrew, global npm packages, installed tool updaters, skills, gstack, Claude plugins, and Firstmate.
-It excludes `npm` and `prime-agent` from the individual npm package updates.
+The script updates Homebrew, global npm packages, installed tool updaters, skills, kstack, gstack, Claude plugins, and Firstmate.
+
+### kstack daily sync
+
+After `npx skills update -g`, the `kstack` step runs the [kstack](https://github.com/karanmrn/kstack) daily sync.
+The sync checks each approved author for changed and new skills and opens or updates one kstack refresh pull request.
+It also installs new skills and sets `"user-invocable-only"` overrides in `~/.claude/settings.json`.
+kstack `INSTALL.md` ("Daily sync") describes the sync.
+
+1. The step uses the checkout at `~/karan-agent-workspace/projects/kstack`. `KSTACK_DIR` changes this location.
+2. If the checkout does not exist, the step clones `KSTACK_REPO` (default `https://github.com/karanmrn/kstack.git`) there.
+3. If the checkout exists, the step fetches it and fast-forwards it to its default branch.
+4. The step runs `python3 scripts/kstack.py sync` from the checkout, with a 900-second limit.
+
+The step never changes a checkout that has local changes or is on another branch.
+The log gets one summary line for each author, for example `Matt Pocock: 2 updated, 1 new`.
+The log does not get the per-skill override lines.
+A failure writes one line that starts with `kstack sync failed:` or `kstack sync: update failed`. The update then continues.
+
+### Unattended behavior
+
+The script excludes `npm` and `prime-agent` from the individual npm package updates.
 It skips the no-mistakes update when its status reports a running pipeline.
 Every command in the script reads from `/dev/null`, so no prompt can stop the run.
 Each tool updater runs through `scripts/noninteractive-upgrade.py` with a 300-second limit.
@@ -35,6 +56,7 @@ A grok sign-in error, or a 404 from the grok release server, writes one line: `g
 A cursor-agent sign-in error writes `cursor-agent: needs sign-in: cursor-agent login`.
 A GitHub API 403 during a release check, usually a rate limit, writes one line instead of a stack trace.
 The script uses the same `PATH` order as the login shell. Stale Vite+ copies of grok and opencode come last.
+`HOMEBREW_PREFIX` sets the Homebrew directory in that order. The default is `/opt/homebrew`. The tests set it to an empty directory, so that no host tool runs.
 It runs `t3 update` with no input and without `--yes`, so the update never restarts the T3 background service.
 Rex and T3 Code (Nightly) update themselves in-app. See [Rex and T3 Code](REX-T3.md#update).
 The updater can continue after errors. Check `~/karan-agent-workspace/data/deck/update-all.log` for each step.

@@ -103,7 +103,7 @@ Linked parent directories cause a refusal. The installer never writes through an
 Use a newer reviewed setup commit to change those pins.
 An existing Firstmate clone at another revision requires its own update procedure.
 
-`scripts/update-all.sh` runs the broad daily fleet update. Use `--dry-run` to preview its categories.
+`scripts/update-all.sh` runs the broad daily fleet update, including the kstack daily sync. Use `--dry-run` to preview its categories.
 Use `scripts/update-all.sh --pinned` for the reviewed package pins instead.
 See [Updating](docs/UPDATING.md) for the log and operational precautions.
 
