@@ -1,0 +1,30 @@
+# Rex settings that reproduce the Herdr and WezTerm look. One Rex action and its JSON arguments per line.
+# install.sh runs each line with `rex -C <app client> do <action> --args <json>`.
+# A JSON value that starts with ~/ names a path under the home folder.
+
+# Herdr [theme] auto_switch = false: always dark.
+client.setting.interface.appearance.scheme {"value":"dark"}
+# Herdr [theme] name = "catppuccin". Importing the theme also selects it.
+client.theme.import {"path":"~/.config/rex/themes/catppuccin-mocha"}
+# Herdr colours its sidebar and chrome from the theme. Glass keeps the chrome light and see-through.
+client.setting.interface.appearance.style {"value":"glass"}
+client.setting.interface.appearance.tint {"value":true}
+
+# WezTerm font: JetBrainsMono Nerd Font, 14 pt, line_height 1.08, which is 8 percent taller lines.
+client.setting.terminal.typography.font {"value":"JetBrainsMono Nerd Font"}
+client.setting.terminal.typography.size {"value":14}
+client.setting.terminal.typography.line_height {"value":8}
+# WezTerm window_padding: 14 points left and right, 12 points top and bottom.
+client.setting.interface.pane_padding.horizontal {"value":14}
+client.setting.interface.pane_padding.vertical {"value":12}
+
+# Herdr's left sidebar lists each workspace and its tabs. Rex shows its sidebar when tabs run down the left.
+client.setting.interface.toolbar.layout {"value":"left"}
+# Herdr panes have no title bar.
+client.setting.interface.panes.headers {"value":"hidden"}
+# Herdr shows each agent's state, idle ones included, with a coloured dot and the harness colour.
+client.setting.notifications.activity.tab_activity {"value":true}
+client.setting.notifications.activity.idle_in_activity {"value":true}
+client.setting.interface.tabs.color {"value":"always"}
+# Herdr [ui] agent_panel_sort = "spaces": group agents by workspace.
+client.sidebar.activity.by_session {}

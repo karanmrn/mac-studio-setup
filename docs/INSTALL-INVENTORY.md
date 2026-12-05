@@ -152,6 +152,7 @@ When `uv` is on PATH (`brew install uv`):
 | WezTerm, Ghostty, Herdr keys, starship, statusline | Symlinks from dotfiles `install.sh` | auto |
 | Global `AGENTS.md` symlinks | install.sh + dotfiles | auto |
 | Herdr `config.toml` fallback | `config/herdr/config.toml` copied if missing | auto |
+| Rex keys, theme and Herdr look | `config/rex` copied if missing. The look is applied through the open Rex app. See [REX-T3.md](REX-T3.md#apply-the-herdr-look). | auto |
 
 ---
 
