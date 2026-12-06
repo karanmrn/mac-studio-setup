@@ -21,3 +21,14 @@ The update agent runs daily at 06:30. It includes the [kstack daily sync](UPDATI
 The runner-up and PubMax templates require their own executables, credentials, registrations, and runtime data. The templates do not provision those dependencies. The older PubMax runner and v2 runner use different supervisors. Review which service is needed. The v2 installer also requires its Colima profile and image. See the [runner instructions](../README.md#optional-pubmax-runner).
 
 Install and load an agent only after you have checked its dependencies and ownership. LaunchAgents are not part of the one-command portable installation.
+
+## Weekly lab prune
+
+The Studio installer (`bash install.sh --studio`) loads `com.firstmate.lab-prune`. To install it alone, run `bash scripts/install-lab-prune.sh`. Add `--dry-run` to see the rendered plist first.
+The agent runs `scripts/lab-prune.sh` on Sundays at 05:00. It looks at each folder in `$FM_HOME/data` that has no `$FM_HOME/state/<task>.meta`.
+When nothing in such a folder changed for 7 days, it deletes the subdirectories. It keeps the top-level reports, logs, and briefs.
+It skips a subdirectory that holds a git repo with uncommitted tracked changes or with commits on no remote.
+It never touches `archive`, `backups`, `deck`, `repo-auto-sync`, or a folder that a plist in `~/Library/LaunchAgents` points into.
+Every deletion and skip goes to `~/Library/Logs/mac-studio-setup/lab-prune.log` with its size.
+
+To see what the prune would delete, run `bash scripts/lab-prune.sh --dry-run`. This deletes nothing.
