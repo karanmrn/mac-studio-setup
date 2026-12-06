@@ -280,5 +280,12 @@ if [ -d "$FM_HOME" ]; then
   run "chmod +x '$FM_HOME/data/deck/quota.sh' '$REPO_ROOT/scripts/build-command-deck.sh'"
 fi
 
+# --- Weekly prune of finished Firstmate lab folders (see docs/MAC-PRO.md) ---
+if [ -d "$FM_HOME/data" ] && [ -d "$FM_HOME/state" ]; then
+  run "FM_HOME='$FM_HOME' bash '$REPO_ROOT/scripts/install-lab-prune.sh'"
+else
+  log "skip lab prune agent ($FM_HOME/data or state missing)"
+fi
+
 log "=== install complete ==="
 log "Next: gh auth login, sign into Claude/Codex/Cursor, copy data/keys.env to $FM_HOME/data/ (never git), run scripts/install-runners.sh if needed."
