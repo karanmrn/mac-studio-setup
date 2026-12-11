@@ -81,7 +81,8 @@ fi
 if [ ! -d "$DOTFILES_DIR/.git" ]; then
   run "git clone '$DOTFILES_REPO' '$DOTFILES_DIR'"
 else
-  log "skip dotfiles clone ($DOTFILES_DIR exists)"
+  log "dotfiles exist; fast-forwarding $DOTFILES_DIR"
+  run "git -C '$DOTFILES_DIR' pull --ff-only --quiet" || log "warn: could not fast-forward $DOTFILES_DIR; left as is"
 fi
 quarantine_dangling_symlinks
 if [ -x "$DOTFILES_DIR/install.sh" ]; then

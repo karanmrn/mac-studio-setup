@@ -50,6 +50,14 @@ check cmp -s "$ROOT/config/terminal/starship.toml" "$HOME/.config/starship.toml"
 check cmp -s "$ROOT/config/terminal/fleet-env.zsh" "$HOME/.config/mac-studio-setup/fleet-env.zsh"
 check cmp -s "$ROOT/config/agents/global-AGENTS.md" "$HOME/.config/agents/AGENTS.md"
 check cmp -s "$ROOT/config/agents/global-AGENTS.md" "$HOME/.claude/CLAUDE.md"
+GUIDES_DIR=${PROMPT_MASTERY_DIR:-$HOME/.prompt-mastery}
+if [ -d "$GUIDES_DIR/.git" ]; then
+  for guide in SOUL VOICE USER; do
+    check test "$(readlink "$HOME/.config/agents/$guide.md")" = "$GUIDES_DIR/$guide.md"
+  done
+else
+  printf 'SKIP: agent guides (%s not cloned; run gh auth login and install.sh)\n' "$GUIDES_DIR"
+fi
 check cmp -s "$ROOT/config/claude/statusline.sh" "$HOME/.claude/statusline.sh"
 check cmp -s "$ROOT/config/claude/settings.json.example" "$HOME/.claude/settings.json.example"
 check cmp -s "$ROOT/config/herdr/plugins.example.json" "$HOME/.config/mac-studio-setup/herdr-plugins.example.json"
