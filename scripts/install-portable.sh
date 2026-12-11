@@ -255,6 +255,32 @@ allow_rex_remote_control() {
   restore_rex_remote_control
   return 1
 }
+# Shared agent guides (SOUL.md, VOICE.md, USER.md) live in the private repo karanmrn/prompt-mastery.
+# global-AGENTS.md tells every agent to read them from ~/.config/agents/.
+install_agent_guides() {
+  local dir=${PROMPT_MASTERY_DIR:-$HOME/.prompt-mastery} guide dest
+  if [ "$DRY_RUN" = 1 ]; then
+    say "DRY_RUN: clone or update $dir, then link SOUL.md, VOICE.md and USER.md into $HOME/.config/agents"
+    return 0
+  fi
+  if [ -d "$dir/.git" ]; then
+    run git -C "$dir" pull --ff-only --quiet || say "Could not update $dir; left as is."
+  elif command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+    run gh repo clone karanmrn/prompt-mastery "$dir" -- --quiet
+  else
+    say 'Skipped agent guides: run gh auth login, then re-run install.sh.'
+    return 0
+  fi
+  for guide in SOUL VOICE USER; do
+    dest="$HOME/.config/agents/$guide.md"
+    safe_parent "$dest"
+    if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$dir/$guide.md" ]; then continue; fi
+    if [ -e "$dest" ] && [ ! -L "$dest" ]; then backup "$dest"; fi
+    run mkdir -p "$(dirname "$dest")"
+    run ln -sfn "$dir/$guide.md" "$dest"
+    say "Linked: $dest"
+  done
+}
 checkout_firstmate() {
   local remote=https://github.com/karanmrn/firstmate.git head
   safe_parent "$FM_HOME/.git"
@@ -347,6 +373,7 @@ put "$ROOT/config/terminal/starship.toml" "$HOME/.config/starship.toml"
 put "$ROOT/config/terminal/fleet-env.zsh" "$HOME/.config/mac-studio-setup/fleet-env.zsh"
 put "$ROOT/config/agents/global-AGENTS.md" "$HOME/.config/agents/AGENTS.md"
 put "$ROOT/config/agents/global-AGENTS.md" "$HOME/.claude/CLAUDE.md"
+install_agent_guides
 put "$ROOT/config/claude/statusline.sh" "$HOME/.claude/statusline.sh"
 put "$ROOT/config/claude/settings.json.example" "$HOME/.claude/settings.json.example"
 put "$ROOT/config/herdr/plugins.example.json" "$HOME/.config/mac-studio-setup/herdr-plugins.example.json"
