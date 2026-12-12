@@ -140,7 +140,7 @@ When `uv` is on PATH (`brew install uv`):
 |------|---------|--------------|
 | arize-ax-cli | `uv tool install arize-ax-cli` | auto if uv present |
 | browser-use | `uv tool install browser-use` | auto if uv present |
-| skillspector | `uv tool install git+https://github.com/NVIDIA/skillspector.git` | auto if uv present |
+| skillspector | `uv tool install git+https://github.com/NVIDIA/skillspector.git@v2.13.9` (`SKILLSPECTOR_VERSION`) | auto if uv present |
 
 ---
 

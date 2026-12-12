@@ -11,6 +11,7 @@ DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles-karan}"
 FM_HOME="${FM_HOME:-$HOME/karan-agent-workspace}"
 TREEHOUSE_VERSION="${TREEHOUSE_VERSION:-v3.1.1}"
 NO_MISTAKES_VERSION="${NO_MISTAKES_VERSION:-v1.84.0}"
+SKILLSPECTOR_VERSION="${SKILLSPECTOR_VERSION:-v2.13.9}"
 
 log() { printf '[%s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "$LOG"; }
 run() {
@@ -222,13 +223,16 @@ fi
 # --- uv tools (optional, from captain's machine) ---
 if command -v uv >/dev/null 2>&1; then
   for tool in arize-ax-cli browser-use skillspector; do
-    if uv tool list 2>/dev/null | grep -q "^$tool "; then
+    installed="^$tool "
+    # SkillSpector is pinned, so another version is replaced instead of skipped.
+    [ "$tool" != skillspector ] || installed="^skillspector ${SKILLSPECTOR_VERSION//./\\.}$"
+    if uv tool list 2>/dev/null | grep -q "$installed"; then
       log "skip uv tool $tool"
     else
       case "$tool" in
         arize-ax-cli) run 'uv tool install arize-ax-cli' ;;
         browser-use) run 'uv tool install browser-use' ;;
-        skillspector) run 'uv tool install git+https://github.com/NVIDIA/skillspector.git' ;;
+        skillspector) run "uv tool install 'git+https://github.com/NVIDIA/skillspector.git@${SKILLSPECTOR_VERSION}'" ;;
       esac
     fi
   done
