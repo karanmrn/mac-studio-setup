@@ -134,6 +134,7 @@ That option does not initialize a project or start the shared daemon.
 The historical Studio bundle remains available through `bash install.sh --studio`.
 It includes broad tools, project clones, and skill packs. Review it before use.
 Its old dry-run and verification behavior do not carry the portable profile's guarantees.
+The bundle pins SkillSpector. Run `skillspector scan <skill-folder> --no-llm` before you install or update a skill from another author.
 
 ## Documentation
 
