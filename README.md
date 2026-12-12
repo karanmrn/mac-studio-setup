@@ -27,7 +27,16 @@ That option backs up replaced files. It does not write through linked parent dir
 
 The installed WezTerm and Herdr configs reproduce the Studio colours, fonts, spacing, and shortcuts.
 Install the pinned Reviewr plugin separately with `herdr plugin install --ref aede1794248fbfc3fc8f45ff77977a718aadbef0 persiyanov/herdr-reviewr`.
-Review the plugin before installing it. The plugin inventory does not include runtime state.
+Install the pinned model display plugin and link the local launch model plugin separately:
+
+```bash
+herdr plugin install --ref 48a4b9490f71d2d818db145564ca6c31fc2805fa pdalinis/herdr-disp-model
+herdr plugin action invoke dev.pdalinis.model-display.setup-codex
+herdr plugin action invoke dev.pdalinis.model-display.setup-claude
+herdr plugin link ~/.config/herdr/plugins-local/launch-model
+```
+
+Review the plugins before installing them. The plugin inventory does not include runtime state.
 The Starship config is installed, but shell startup files are not changed. Add `eval "$(starship init zsh)"` to your zsh configuration after review.
 Source `~/.config/mac-studio-setup/fleet-env.zsh` in your shell after review.
 
