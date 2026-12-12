@@ -201,6 +201,10 @@ class PortableInstall(unittest.TestCase):
 
     def test_first_install_and_rerun_preserve_files_and_skip_npm_downloads(self):
         self.run_script()
+        for name in ('herdr-plugin.toml', 'launch_model.py'):
+            source = ROOT/'config/herdr/plugins-local/launch-model'/name
+            installed = self.home/'.config/herdr/plugins-local/launch-model'/name
+            self.assertEqual(installed.read_bytes(), source.read_bytes())
         self.run_script(file='verify.sh', args=['--config-only'])
         before = self.snapshot()
         calls = self.calls().count('"npm", "install"')

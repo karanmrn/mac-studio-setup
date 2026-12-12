@@ -368,6 +368,8 @@ if [ "$CONFIG_ONLY" != 1 ]; then
 fi
 put "$ROOT/config/codex/config.toml" "$HOME/.codex/config.toml"
 put "$ROOT/config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+put "$ROOT/config/herdr/plugins-local/launch-model/herdr-plugin.toml" "$HOME/.config/herdr/plugins-local/launch-model/herdr-plugin.toml"
+put "$ROOT/config/herdr/plugins-local/launch-model/launch_model.py" "$HOME/.config/herdr/plugins-local/launch-model/launch_model.py"
 put "$ROOT/config/terminal/wezterm.lua" "$HOME/.config/wezterm/wezterm.lua"
 put "$ROOT/config/terminal/starship.toml" "$HOME/.config/starship.toml"
 put "$ROOT/config/terminal/fleet-env.zsh" "$HOME/.config/mac-studio-setup/fleet-env.zsh"
