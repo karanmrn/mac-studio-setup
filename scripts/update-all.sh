@@ -97,6 +97,11 @@ exec </dev/null
 # Tests set HOMEBREW_PREFIX to an empty directory so that no host tool runs.
 export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$HOME/.grok/bin:$HOME/.no-mistakes/bin:${HOMEBREW_PREFIX:-/opt/homebrew}/bin:$HOME/.local/share/vite-plus/bin:$PATH"
 
+# npm 12 blocks install scripts unless a package is named here. Grok and zvec-grep
+# unpack their binary in one, so a blocked script leaves the old version running.
+# "grok update" also installs through npm, so set this for every step.
+export npm_config_allow_scripts="@xai-official/grok,@zvec/zvec-grep"
+
 echo "===== update-all $(date -u '+%F %T')Z repo=$REPO_ROOT ====="
 
 step() { echo "--- $1"; }
