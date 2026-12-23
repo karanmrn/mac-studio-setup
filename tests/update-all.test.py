@@ -99,6 +99,36 @@ exit 0
             self.assertNotIn('rex server autostart', log)
 
 
+    def test_npm_install_scripts_are_allowed_only_for_tools_that_need_them(self):
+        # npm 12 blocks install scripts. Grok and zvec-grep unpack their binary in one.
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            bindir = home / '.local/bin'
+            bindir.mkdir(parents=True)
+            stub = bindir / 'stub'
+            stub.write_text('''#!/bin/bash
+case "$(basename "$0") ${1:-}" in
+  'npm ls') echo '{"dependencies":{"@xai-official/grok":{},"other":{}}}' ;;
+  'npm install') echo "npm $3 allow=${npm_config_allow_scripts:-none}" >> "$HOME/calls" ;;
+  'grok update') echo "grok update allow=${npm_config_allow_scripts:-none}" >> "$HOME/calls" ;;
+esac
+exit 0
+''')
+            stub.chmod(0o755)
+            for command in ('npm', 'grok'):
+                (bindir / command).symlink_to(stub)
+            env = dict(os.environ, HOME=str(home), FM_HOME=str(home / 'firstmate'),
+                       KSTACK_REPO=str(home / 'no-kstack'), HOMEBREW_PREFIX=str(home / 'brew'),
+                       PATH=f'{bindir}:/usr/bin:/bin:/usr/sbin:/sbin')
+            env.pop('npm_config_allow_scripts', None)
+            subprocess.run(['bash', str(ROOT / 'scripts/update-all.sh')], env=env, check=True,
+                           timeout=20)
+            allowed = 'allow=@xai-official/grok,@zvec/zvec-grep'
+            self.assertEqual((home / 'calls').read_text().splitlines(), [
+                f'npm @xai-official/grok@latest {allowed}',
+                f'npm other@latest {allowed}',
+                f'grok update {allowed}'])
+
     def test_stalled_updater_times_out_and_later_updates_still_run(self):
         with tempfile.TemporaryDirectory() as temp:
             home = Path(temp)
