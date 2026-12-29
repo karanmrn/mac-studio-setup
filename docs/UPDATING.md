@@ -51,7 +51,8 @@ future comparisons. The regular updater runs the comparison after sync. Dry runs
 The job checks changes to master, saved proposals and fetched sync branches in a
 temporary Git repository without a checkout. It uses the installed driver and
 `gpt-6.3-astra` with the signed-in account allowance. Each three-case comparison
-takes up to 18 model turns. The updater stops this step after an hour.
+takes up to 18 model turns. A comparison can run for ten minutes. The job stops
+starting comparisons after 48 minutes. The updater stops this step after an hour.
 Add positive tasks and unrelated controls to `config/kstack-cases/<name>.json`.
 Unlisted skills get a read check only and remain uncovered. The architecture
 driver also delivers the HTML template as text. No proposal scripts run.

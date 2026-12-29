@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -84,9 +85,21 @@ def evaluate(work, base, name, scratch):
     elif skill == 'improve-codebase-architecture':
         driver = Path(__file__).with_name('kstack-report-driver.py').resolve()
     command = [CHECK, '--base', base, 'evaluate', name, '--cases', cases, '--model', MODEL, '--driver', driver]
-    result = subprocess.run(command, cwd=work, env=dict(os.environ, HOME=str(STATE/'lab')),
-                            capture_output=True, text=True)
-    if result.returncode and not any(s in result.stderr for s in
+    limit = max(1, min(600, int(os.environ.get('KSTACK_EVAL_TIMEOUT', '600'))))
+    with subprocess.Popen(command, cwd=work, env=dict(os.environ, HOME=str(STATE/'lab')),
+                          stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                          start_new_session=True, text=True) as result:
+        try:
+            _, errors = result.communicate(timeout=limit)
+        except subprocess.TimeoutExpired:
+            # Stop the whole comparison, including the driver and model subprocess.
+            try:
+                os.killpg(result.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            result.wait()
+            return 'incomplete'
+    if result.returncode and not any(s in errors for s in
                                      ('incorrect answer or trigger', 'no improvement over')):
         return 'incomplete'
     if not covered:
@@ -158,11 +171,11 @@ def main(repo):
                 failed = compare(repo, *pair, state, deadline)
             except ERRORS:
                 failed = 1
+            state['queue'].remove(pair)
             if failed:
                 incomplete += failed
-            else:
-                state['queue'].remove(pair)
-                save(state)
+                state['queue'].append(pair)
+            save(state)
         day = date.today().isoformat()
         status = ', '.join(f'{key} {counts[key]}' for key in ('passed','held','uncovered'))
         message = (f'Daily kstack comparison {day} at {master[:10]}. {status}, incomplete {incomplete}. '

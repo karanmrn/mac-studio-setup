@@ -35,6 +35,7 @@ if [ "$3" = plan ]; then
 elif [ "$3" = evaluate ]; then
  echo 'PRIVATE INPUT'
  if [ "$STOP_ON" = "$4" ]; then kill -KILL "$PPID"; exit 3; fi
+ if [ "$STALL_ON" = "$4" ]; then exec sleep 8; fi
  test "$FAIL_MODEL" != 1 || exit 2
  echo 'kstack-check: no improvement over current' >&2
  exit 1
@@ -116,6 +117,19 @@ else exit 90; fi''')
         self.assertEqual(self.job().returncode,0)
         self.assertEqual(self.calls.read_text().count('evaluate skills/domain-modeling'),1)
         self.assertIn('held 2',self.board.read_text())
+
+    def test_a_stalled_evaluation_does_not_starve_the_next_proposal(self):
+        first = self.commit('implement','after')
+        self.git('update-ref','refs/remotes/origin/master',first)
+        second = self.commit('domain-modeling','new')
+        self.git('update-ref','refs/kstack/pending/'+second,second)
+        result = self.job(STALL_ON='skills/implement',KSTACK_EVAL_TIMEOUT='1')
+        self.assertEqual(result.returncode,1,result.stderr)
+        self.assertIn('incomplete 1',self.board.read_text())
+        self.assertIn('held 1',self.board.read_text())
+        self.assertEqual(self.job().returncode,0)
+        self.assertEqual(self.calls.read_text().count('evaluate skills/implement'),2)
+        self.assertEqual(self.calls.read_text().count('evaluate skills/domain-modeling'),1)
 
     def test_unrelated_history_does_not_prevent_another_comparison(self):
         unrelated = self.git('commit-tree','HEAD^{tree}','-m','unrelated')
