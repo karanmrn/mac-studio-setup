@@ -65,8 +65,8 @@ else exit 90; fi''')
         self.git('commit','-qm','change')
         return self.git('rev-parse','HEAD')
 
-    def job(self,**env):
-        return subprocess.run([sys.executable,'-I',JOB,self.repo],env=dict(self.env,**env),
+    def job(self,*args,**env):
+        return subprocess.run([sys.executable,'-I',JOB,self.repo,*args],env=dict(self.env,**env),
                               text=True,capture_output=True,timeout=15)
 
     def test_pending_tie_is_private_and_does_not_touch_checkout(self):
@@ -173,6 +173,25 @@ else exit 90; fi''')
         self.assertEqual(self.job().returncode,0)
         self.assertIn('--base '+self.base+' evaluate skills/greploop',self.calls.read_text())
         self.assertIn('--base '+replacement+' evaluate skills/domain-modeling',self.calls.read_text())
+
+    def test_recreated_failures_run_once_and_stop_after_three_attempts(self):
+        sha = self.commit('implement','after')
+        duplicate = self.git('commit-tree','HEAD^{tree}','-p',self.base,'-m','recreated')
+        for commit in (sha,duplicate):
+            self.git('update-ref','refs/kstack/pending/'+commit,commit)
+        for _ in range(4):
+            self.assertNotEqual(self.job(FAIL_MODEL='1').returncode,0)
+        self.assertEqual(self.calls.read_text().count('evaluate skills/implement'),3)
+        self.assertIn('manual 1',self.board.read_text())
+        self.assertEqual(len(self.git('for-each-ref','refs/kstack-daily/').splitlines()),2)
+        self.commit('implement','fixed proposal')
+        self.git('update-ref','refs/kstack/pending/next','HEAD')
+        self.job()
+        self.assertIn('held 1',self.board.read_text())
+
+        self.assertEqual(self.job('--retry-manual').returncode,0)
+        self.assertEqual(self.calls.read_text().count('evaluate skills/implement'),5)
+        self.assertEqual(self.git('for-each-ref','refs/kstack-daily/'),'')
 
     def test_unrelated_history_does_not_prevent_another_comparison(self):
         unrelated = self.git('commit-tree','HEAD^{tree}','-m','unrelated')

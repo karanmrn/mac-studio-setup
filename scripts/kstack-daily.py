@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -69,7 +70,7 @@ def discover(repo, master, state):
             previous = git(repo, 'rev-list', '--first-parent', '--max-count=2', master).splitlines()[-1]
         if previous != master and [previous, master] not in queue:
             pin(repo, [previous, master])
-            queue.append([previous, master])
+            queue.insert(0, [previous, master])
         state['master'] = master
     except ERRORS:
         incomplete += 1
@@ -84,7 +85,7 @@ def discover(repo, master, state):
             pair = [git(repo, 'merge-base', master, head), head]
             if pair not in queue:
                 pin(repo, pair)
-                queue.append(pair)
+                queue.insert(0, pair)
         except ERRORS:
             incomplete += 1
     save(state)
@@ -109,8 +110,10 @@ def evaluate(work, base, name, scratch, lock):
         driver = Path(__file__).with_name('kstack-report-driver.py').resolve()
     command = [CHECK, '--base', base, 'evaluate', name, '--cases', cases, '--model', MODEL, '--driver', driver]
     limit = max(1, min(600, int(os.environ.get('KSTACK_EVAL_TIMEOUT', '600'))))
-    # If the coordinator is killed, the checker keeps the same exclusive lock until it exits.
-    with subprocess.Popen(command, cwd=work, pass_fds=(lock.fileno(),), env=dict(os.environ, HOME=str(STATE/'lab')),
+    # exec preserves the alarm and lock even if the coordinator is killed.
+    arm = 'import os,signal,sys; signal.alarm(int(sys.argv[1])); os.execv(sys.argv[2],sys.argv[2:])'
+    guarded = [sys.executable, '-I', '-c', arm, str(limit + 5), *command]
+    with subprocess.Popen(guarded, cwd=work, pass_fds=(lock.fileno(),), env=dict(os.environ, HOME=str(STATE/'lab')),
                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                           start_new_session=True, text=True) as result:
         try:
@@ -131,9 +134,9 @@ def evaluate(work, base, name, scratch, lock):
     return 'held' if result.returncode else 'passed'
 
 
-def compare(repo, base, head, state, deadline, lock):
+def compare(repo, base, head, state, deadline, lock, attempted):
     incomplete = 0
-    with tempfile.TemporaryDirectory(dir=STATE) as folder:
+    with tempfile.TemporaryDirectory(dir=STATE, prefix='comparison-') as folder:
         scratch = Path(folder)
         work = scratch/'source'
         git(repo, 'clone', '-q', '--no-checkout', '--shared', '--', str(repo), str(work))
@@ -152,17 +155,24 @@ def compare(repo, base, head, state, deadline, lock):
                 if source.is_file():
                     key.update(hashlib.sha256(source.read_bytes()).digest())
             receipt = key.hexdigest()
-            if receipt in state['results']:
+            if receipt in state['results'] or receipt in attempted:
                 continue
             if time.monotonic() >= deadline:
                 return incomplete + 1
+            attempted.add(receipt)
             try:
                 outcome = evaluate(work, base, name, scratch, lock)
             except ERRORS:
                 outcome = 'incomplete'
             if outcome == 'incomplete':
-                incomplete += 1
-                continue
+                attempts = state['retries'].get(receipt, 0) + 1
+                if attempts < 3:
+                    state['retries'][receipt] = attempts
+                    incomplete += 1
+                    save(state)
+                    continue
+                outcome = 'manual'
+            state['retries'].pop(receipt, None)
             state['results'][receipt] = dict(base=base, head=head, skill=name, outcome=outcome)
             state['unreported'][outcome] += 1
             save(state)
@@ -177,22 +187,37 @@ def flush(repo, state):
         save(state)
 
 
-def main(repo):
+def main(repo, retry_manual=False):
     os.umask(0o077)
     (STATE/'lab').mkdir(parents=True, exist_ok=True)
     with (STATE/'lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        for stale in STATE.glob('comparison-*'):
+            if stale.is_dir() and not stale.is_symlink():
+                shutil.rmtree(stale)
         deadline = time.monotonic() + 48 * 60
         state = json.loads(JOURNAL.read_text()) if JOURNAL.exists() else dict(queue=[], results={}, outbox=[])
         counts = state['unreported'] = Counter(state.get('unreported', {}))
         master = git(repo, 'rev-parse', '--verify', 'refs/remotes/origin/master^{commit}')
+        state.setdefault('retries', {})
+        if retry_manual:
+            for key, item in list(state['results'].items()):
+                if item['outcome'] != 'manual':
+                    continue
+                pair = [item['base'], item['head']]
+                pin(repo, pair)
+                if pair not in state['queue']:
+                    state['queue'].append(pair)
+                del state['results'][key]
+            save(state)
+        attempted = set()
         incomplete = discover(repo, master, state)
         for pair in state['queue'].copy():
             if time.monotonic() >= deadline:
                 incomplete += 1
                 continue
             try:
-                failed = compare(repo, *pair, state, deadline, lock)
+                failed = compare(repo, *pair, state, deadline, lock, attempted)
             except ERRORS:
                 failed = 1
             state['queue'].remove(pair)
@@ -200,9 +225,12 @@ def main(repo):
                 incomplete += failed
                 state['queue'].append(pair)
             save(state)
+        held_refs = [[row['base'], row['head']] for row in state['results'].values()
+                     if row['outcome'] == 'manual']
+        manual = len(held_refs)
         day = date.today().isoformat()
         status = ', '.join(f'{key} {counts[key]}' for key in ('passed','held','uncovered'))
-        message = (f'Daily kstack comparison {day} at {master[:10]}. {status}, incomplete {incomplete}. '
+        message = (f'Daily kstack comparison {day} at {master[:10]}. {status}, incomplete {incomplete}, manual {manual}. '
                    'No automatic approval or merge.')
         if counts or incomplete or state.get('reported') != day:
             state['outbox'].append(message)
@@ -210,9 +238,9 @@ def main(repo):
             state['reported'] = day
             save(state)
         flush(repo, state)
-        release(repo, state['queue'])
+        release(repo, state['queue'] + held_refs)
         print(message)
-        return int(bool(incomplete))
+        return int(bool(incomplete or manual))
 
 
 def terminate(signum, frame):
@@ -222,6 +250,6 @@ def terminate(signum, frame):
 if __name__ == '__main__':
     signal.signal(signal.SIGTERM, terminate)
     try:
-        sys.exit(main(Path(sys.argv[1]).resolve()))
+        sys.exit(main(Path(sys.argv[1]).resolve(), sys.argv[2:] == ['--retry-manual']))
     except (OSError, subprocess.SubprocessError, ValueError):
         sys.exit('Daily kstack comparison incomplete. Check the private state and board connection.')

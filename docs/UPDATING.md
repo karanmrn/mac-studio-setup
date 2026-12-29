@@ -63,7 +63,12 @@ driver also delivers the HTML template as text. No proposal scripts run.
 
 The kstack board receives aggregate counts. Held comparisons include wrong
 answers, incorrect reads and ties. Unfinished checks and unsent reports retry
-on the next run. Keep `~/.local/state/kstack-daily` and the driver's traces private.
+on the next run. The job tries each comparison once per run, even if several
+proposals have the same content. After three incomplete attempts, it records
+the comparison as manual and retains one copy of the input revisions.
+Check the private journal. To retry manual cases, run
+`python3 -I scripts/kstack-daily.py ~/karan-agent-workspace/projects/kstack --retry-manual`.
+Keep `~/.local/state/kstack-daily` and the driver's traces private.
 Local Git refs under `refs/kstack-daily/` keep unfinished revisions available
 until the job finishes them. The job leaves the working tree and branches alone.
 It cannot approve, publish or merge a change.
