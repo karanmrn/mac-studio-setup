@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $axi. A list command returns large bodies. Which flag selects just two output columns? Return only the long flag name with its leading dashes and no arguments.",
+    "prompt": "Use $axi. A list command returns large bodies. Which flag selects just two output columns? Return only the long flag name with its leading dashes and no arguments. Use no formatting or backticks.",
     "expected": "--fields",
     "trigger": true
   },

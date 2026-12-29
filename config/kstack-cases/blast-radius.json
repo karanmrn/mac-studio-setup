@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "From \"api/tasks.ts:23\" return only the base filename with its extension. Omit the directory and line number.",
+    "prompt": "From \"api/tasks.ts:23\" return only the base filename with its extension. Omit the directory and line number. Use no formatting or backticks.",
     "expected": "tasks.ts",
     "trigger": false
   }

@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $catch-up. We have permission to publish a rewritten branch. Which Git push option guards intervening remote work? Return only the option name with its leading dashes. Omit the equals sign, ref and value.",
+    "prompt": "Use $catch-up. We have permission to publish a rewritten branch. Which Git push option guards intervening remote work? Return only the option name with its leading dashes. Omit the equals sign, ref and value. Use no formatting or backticks.",
     "expected": "--force-with-lease",
     "trigger": true
   },

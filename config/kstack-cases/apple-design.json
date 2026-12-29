@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $apple-design. A drag loses contact when the finger leaves the handle. Which DOM method should the handle call at pointer down? Return only the case-sensitive method name without a receiver, parentheses or arguments.",
+    "prompt": "Use $apple-design. A drag loses contact when the finger leaves the handle. Which DOM method should the handle call at pointer down? Return only the case-sensitive method name without a receiver, parentheses or arguments. Use no formatting or backticks.",
     "expected": "setPointerCapture",
     "trigger": true
   },

@@ -112,12 +112,15 @@ else exit 90; fi''')
         self.assertFalse(self.calls.exists())
         self.assertFalse(self.board.exists())
 
-    def test_binary_answers_specify_case_for_exact_matching(self):
+    def test_exact_answers_specify_case_and_flag_format(self):
         for path in (JOB.parents[1]/'config/kstack-cases').glob('*.json'):
             for case in json.loads(path.read_text()):
                 if case['expected'] in ('yes', 'no'):
                     with self.subTest(skill=path.stem):
                         self.assertIn('lowercase', case['prompt'].lower())
+                if case['expected'].startswith('--'):
+                    with self.subTest(skill=path.stem):
+                        self.assertRegex(case['prompt'].lower(), r'\b(?:without|no) formatting\b')
 
     def test_dedicated_tasks_match_the_driver_contract(self):
         valid = runpy.run_path(str(JOB))['valid_cases']
