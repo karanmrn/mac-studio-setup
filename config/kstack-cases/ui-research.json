@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "Extract the domain suffix from example.org. Give only the answer.",
+    "prompt": "Extract the domain suffix from example.org without the dot. Give only the answer.",
     "expected": "org",
     "trigger": false
   }

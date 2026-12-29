@@ -97,6 +97,12 @@ else exit 90; fi''')
         self.assertIn('config/kstack-cases/ahoy.json', self.calls.read_text())
         self.assertIn('held 1',self.board.read_text())
 
+    def test_mistyped_offline_check_never_runs_the_daily_job(self):
+        for args in (('--check-case',), ('--check-cases', '--retry-manual')):
+            self.assertNotEqual(self.job(*args).returncode, 0)
+        self.assertFalse(self.calls.exists())
+        self.assertFalse(self.board.exists())
+
     def test_invalid_catalogue_cannot_pass_offline(self):
         for group in (['../implement'], ['animate'], [None]):
             self.catalogue(group, ['animate'])

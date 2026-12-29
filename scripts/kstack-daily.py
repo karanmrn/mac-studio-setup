@@ -1,4 +1,5 @@
 """Compare updated skills without checking out, running or publishing proposals."""
+import argparse
 from collections import Counter
 from datetime import date
 import fcntl
@@ -293,15 +294,21 @@ def terminate(signum, frame):
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('repo', type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check-cases', action='store_true', help='Check catalogue coverage offline and exit.')
+    mode.add_argument('--retry-manual', action='store_true', help='Requeue manual comparisons before running.')
+    args = parser.parse_args()
     signal.signal(signal.SIGTERM, terminate)
     try:
-        repo = Path(sys.argv[1]).resolve()
-        if sys.argv[2:] == ['--check-cases']:
+        repo = args.repo.resolve()
+        if args.check_cases:
             total, gaps = coverage(repo, git(repo, 'rev-parse', '--verify', 'refs/remotes/origin/master^{commit}'))
             print(f'{total-len(gaps)}/{total} skills have dedicated cases.')
             for name in gaps:
                 print('Missing or invalid:', name)
             sys.exit(int(bool(gaps)))
-        sys.exit(main(repo, sys.argv[2:] == ['--retry-manual']))
+        sys.exit(main(repo, args.retry_manual))
     except (OSError, subprocess.SubprocessError, ValueError):
         sys.exit('Daily kstack comparison incomplete. Check the private state and board connection.')
