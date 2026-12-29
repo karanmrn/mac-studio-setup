@@ -58,8 +58,12 @@ temporary Git repository without a checkout. It uses the installed driver and
 takes up to 18 model turns. A comparison can run for ten minutes. The job stops
 starting comparisons after 48 minutes. The updater stops this step after an hour.
 
-Keep one private `config/kstack-cases/<name>.json` per catalogue entry. Include
-linked and optional skills. Give each skill two or more distinct tasks that
+Keep one `config/kstack-cases/<name>.json` per catalogue entry, including
+linked and optional skills. These regression cases and their answers are
+public. Use synthetic examples. Keep private tasks, unseen evaluation cases
+and model traces outside this repository.
+
+Give each skill two or more distinct tasks that
 request it by `$name` and at least one unrelated task with no skill request.
 Each object in the JSON array needs a `prompt`, an exact `expected` answer and
 a boolean `trigger`. The driver sees the prompt only. It checks explicit use
