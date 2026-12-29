@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $no-mistakes. The custody-returned branch was rebased and is already published. The next_action.code is adopt_published. Return only the exact CLI command specified for this case, with no formatting. Return X if it is unspecified.",
+    "expected": "no-mistakes axi sync --adopt-published",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $no-mistakes. At a CI gate with automatic selection, how many distinct report-only finding codes does the skill explicitly list as never selected? Return only the number, or X if the skill is unavailable.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "I only need the arithmetic from a local test log. Out of ten tests, seven passed and none skipped. How many failed? Give one digit.",
+    "expected": "3",
+    "trigger": false
+  }
+]

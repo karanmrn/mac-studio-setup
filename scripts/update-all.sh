@@ -207,6 +207,9 @@ if ! command -v git >/dev/null 2>&1; then
   echo "kstack sync failed: git not found"
 elif reason="$(GIT_TERMINAL_PROMPT=0 kstack_checkout)"; then
   kstack_sync
+  if [ -f "$HOME/.config/kstack/daily-evaluations" ]; then
+    updater --name "kstack evaluations" --timeout 3600 -- python3 -I "$ROOT/scripts/kstack-daily.py" "$KSTACK_DIR"
+  fi
 else
   echo "kstack sync failed: $reason"
 fi

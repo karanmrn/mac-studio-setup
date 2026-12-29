@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $greploop. The review trigger has no reaction and no check. What exact status does the GitHub helper return at the skill's no-response deadline? Reply with just the status token. If unspecified, return X.",
+    "expected": "no_response",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $greploop. A review of the current head is still running. How many minutes in total can it run before the skill says Greptile cannot review? Give the number only, or X if unspecified.",
+    "expected": "45",
+    "trigger": true
+  },
+  {
+    "prompt": "In an offline unit test, a list has three comments. If we remove one, how many remain? Give one digit.",
+    "expected": "2",
+    "trigger": false
+  }
+]

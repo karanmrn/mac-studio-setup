@@ -42,6 +42,37 @@ The log gets one summary line for each author, for example `Matt Pocock: 2 updat
 The log does not get the per-skill override lines.
 A failure writes one line that starts with `kstack sync failed:` or `kstack sync: update failed`. The update then continues.
 
+### Daily skill comparisons on the Studio
+
+After installing the kstack checker and signing in to Codex with ChatGPT, create
+`~/.config/kstack/daily-evaluations` on the Studio to opt in. Remove it to stop
+future comparisons. The regular updater runs the comparison after sync. Dry runs skip it.
+
+The job compares the latest master snapshot with the last observed one.
+It skips intermediate edits that were reverted between runs. After a rewrite,
+it uses the common ancestor. If no baseline survives, it reports a gap and
+resumes from the latest first-parent change.
+It checks these changes, saved proposals and fetched sync branches in a
+temporary Git repository without a checkout. It uses the installed driver and
+`gpt-6.3-astra` with the signed-in account allowance. Each three-case comparison
+takes up to 18 model turns. A comparison can run for ten minutes. The job stops
+starting comparisons after 48 minutes. The updater stops this step after an hour.
+Add positive tasks and unrelated controls to `config/kstack-cases/<name>.json`.
+Unlisted skills get a read check only and remain uncovered. The architecture
+driver also delivers the HTML template as text. No proposal scripts run.
+
+The kstack board receives aggregate counts. Held comparisons include wrong
+answers, incorrect reads and ties. Unfinished checks and unsent reports retry
+on the next run. The job tries each comparison once per run, even if several
+proposals have the same content. After three incomplete attempts, it records
+the comparison as manual and retains one copy of the input revisions.
+Check the private journal. To retry manual cases, run
+`python3 -I scripts/kstack-daily.py ~/karan-agent-workspace/projects/kstack --retry-manual`.
+Keep `~/.local/state/kstack-daily` and the driver's traces private.
+Local Git refs under `refs/kstack-daily/` keep unfinished revisions available
+until the job finishes them. The job leaves the working tree and branches alone.
+It cannot approve, publish or merge a change.
+
 ### Unattended behavior
 
 The script excludes `npm` and `prime-agent` from the individual npm package updates.
