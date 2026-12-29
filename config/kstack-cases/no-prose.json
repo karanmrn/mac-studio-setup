@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $no-prose. Only a proposed lint sketch covers a production rule. May the rule be removed now? Reply with only yes or no in lowercase, without punctuation.",
+    "prompt": "Use $no-prose. Only a proposed lint sketch covers a production rule. May the rule be removed now? Reply with only yes or no in lowercase, without punctuation. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },

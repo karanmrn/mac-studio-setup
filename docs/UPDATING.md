@@ -72,7 +72,8 @@ selection. The architecture driver also supplies the report template as text.
 
 Specify the exact answer format in the prompt. Ask for digits only when
 units would fail the check. Ask for lowercase yes or no when that is what
-the answer key requires. Quote text to be counted. If a workflow requires
+the answer key requires. Quote text to be counted. For a guide request,
+explicitly exclude formatting, including Markdown backticks. If a workflow requires
 other skills, ask about the documented rule with its prerequisites met.
 The isolated driver supplies only the guide under test.
 

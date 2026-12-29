@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $principle-migrate-callers-then-delete-legacy-apis. An external consumer still requires backwards compatibility. Does the same-wave deletion rule apply? Reply with only yes or no in lowercase, without punctuation.",
+    "prompt": "Use $principle-migrate-callers-then-delete-legacy-apis. An external consumer still requires backwards compatibility. Does the same-wave deletion rule apply? Reply with only yes or no in lowercase, without punctuation. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },

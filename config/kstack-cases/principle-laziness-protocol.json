@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "A diff adds 6 lines and removes 4. Give the net increase. Reply with digits only.",
+    "prompt": "A diff adds 6 lines and removes 4. Give the net increase. Reply with digits only. Use no formatting or backticks.",
     "expected": "2",
     "trigger": false
   }

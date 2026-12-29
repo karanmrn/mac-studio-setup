@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $animation-performance. A drawer animates left and forces layout. Which CSS property should move it on the compositor instead? Give only the lowercase property name without a value or punctuation.",
+    "prompt": "Use $animation-performance. A drawer animates left and forces layout. Which CSS property should move it on the compositor instead? Give only the lowercase property name without a value or punctuation. Use no formatting or backticks.",
     "expected": "transform",
     "trigger": true
   },

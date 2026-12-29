@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $principle-model-the-domain. A checkout now uses three interdependent phase booleans. Give the model recommended for transition rules. Reply with two lowercase words and no punctuation.",
+    "prompt": "Use $principle-model-the-domain. A checkout now uses three interdependent phase booleans. Give the model recommended for transition rules. Reply with two lowercase words and no punctuation. Use no formatting or backticks.",
     "expected": "state machine",
     "trigger": true
   },

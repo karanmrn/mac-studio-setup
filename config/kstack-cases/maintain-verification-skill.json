@@ -1,11 +1,11 @@
 [
   {
-    "prompt": "Use $maintain-verification-skill. In the guide, which outcome label applies when the sources look correct but a login failure prevents live coverage? Return the label only. Reply with one lowercase word and no punctuation.",
+    "prompt": "Use $maintain-verification-skill. In the guide, which outcome label applies when the sources look correct but a login failure prevents live coverage? Return the label only. Reply with one lowercase word and no punctuation. Use no formatting or backticks.",
     "expected": "blocked",
     "trigger": true
   },
   {
-    "prompt": "Use $maintain-verification-skill. In the guide, which outcome label applies when source and live checks cover every feature with no corrections to ship? Return the label only. Reply with one lowercase word and no punctuation.",
+    "prompt": "Use $maintain-verification-skill. In the guide, which outcome label applies when source and live checks cover every feature with no corrections to ship? Return the label only. Reply with one lowercase word and no punctuation. Use no formatting or backticks.",
     "expected": "clean",
     "trigger": true
   },

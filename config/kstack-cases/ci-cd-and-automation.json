@@ -5,12 +5,12 @@
     "trigger": true
   },
   {
-    "prompt": "Use $ci-cd-and-automation. A flaky test sometimes passes when rerun. Is another green run alone enough? Reply with only yes or no in lowercase, without punctuation.",
+    "prompt": "Use $ci-cd-and-automation. A flaky test sometimes passes when rerun. Is another green run alone enough? Reply with only yes or no in lowercase, without punctuation. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },
   {
-    "prompt": "A pipeline has four sequential jobs of two minutes each. How many minutes in total? Reply with digits only.",
+    "prompt": "A pipeline has four sequential jobs of two minutes each. How many minutes in total? Reply with digits only. Use no formatting or backticks.",
     "expected": "8",
     "trigger": false
   }

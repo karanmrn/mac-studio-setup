@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $principle-encode-lessons-in-structure. A type now makes the recurring invalid call impossible. Should we also add an identical reminder? Reply with only yes or no in lowercase, without punctuation.",
+    "prompt": "Use $principle-encode-lessons-in-structure. A type now makes the recurring invalid call impossible. Should we also add an identical reminder? Reply with only yes or no in lowercase, without punctuation. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },

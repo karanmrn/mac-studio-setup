@@ -1,11 +1,11 @@
 [
   {
-    "prompt": "Use $improve-codebase-architecture to prepare an HTML report. Inspect the supplied HTML-REPORT.md. How many explicit securityLevel overrides are in its Mermaid initialisation? Reply with a single digit. Reply X if the template is unavailable.",
+    "prompt": "Use $improve-codebase-architecture to prepare an HTML report. Inspect the supplied HTML-REPORT.md. How many explicit securityLevel overrides are in its Mermaid initialisation? Reply with a single digit. Reply X if the template is unavailable. Use no formatting or backticks.",
     "expected": "0",
     "trigger": true
   },
   {
-    "prompt": "Use $improve-codebase-architecture to prepare an HTML report from HTML-REPORT.md. Give only the exact theme string in the Mermaid initialisation, without quotes. If unavailable, return X.",
+    "prompt": "Use $improve-codebase-architecture to prepare an HTML report from HTML-REPORT.md. Give only the exact theme string in the Mermaid initialisation, without quotes. If unavailable, return X. Use no formatting or backticks.",
     "expected": "neutral",
     "trigger": true
   },

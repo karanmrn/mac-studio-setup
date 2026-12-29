@@ -112,13 +112,13 @@ else exit 90; fi''')
         self.assertFalse(self.calls.exists())
         self.assertFalse(self.board.exists())
 
-    def test_exact_answers_specify_case_and_flag_format(self):
+    def test_exact_answers_specify_case_and_plain_text(self):
         for path in (JOB.parents[1]/'config/kstack-cases').glob('*.json'):
             for case in json.loads(path.read_text()):
                 if case['expected'] in ('yes', 'no'):
                     with self.subTest(skill=path.stem):
                         self.assertIn('lowercase', case['prompt'].lower())
-                if case['expected'].startswith('--'):
+                if case['trigger']:
                     with self.subTest(skill=path.stem):
                         self.assertRegex(case['prompt'].lower(), r'\b(?:without|no) formatting\b')
 

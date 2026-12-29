@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "How many filenames are in this list of strings? [\"before.png\", \"after.png\"] Reply with digits only.",
+    "prompt": "How many filenames are in this list of strings? [\"before.png\", \"after.png\"] Reply with digits only. Use no formatting or backticks.",
     "expected": "2",
     "trigger": false
   }

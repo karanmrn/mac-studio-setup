@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $principle-experience-first. The design improves the customer flow but imposes hidden complexity on the next maintainer. Does that engineer also count as a user? Reply with only yes or no in lowercase, without punctuation.",
+    "prompt": "Use $principle-experience-first. The design improves the customer flow but imposes hidden complexity on the next maintainer. Does that engineer also count as a user? Reply with only yes or no in lowercase, without punctuation. Use no formatting or backticks.",
     "expected": "yes",
     "trigger": true
   },

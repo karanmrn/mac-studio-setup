@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "How many characters are in the identifier \"value\", excluding the quotes? Reply with digits only.",
+    "prompt": "How many characters are in the identifier \"value\", excluding the quotes? Reply with digits only. Use no formatting or backticks.",
     "expected": "5",
     "trigger": false
   }

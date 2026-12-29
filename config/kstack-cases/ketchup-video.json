@@ -1,16 +1,16 @@
 [
   {
-    "prompt": "Use $ketchup-video. A slide adds 18 new words including its subtitle. What minimum hold does the guide require in whole seconds, excluding transitions? Reply with digits only.",
+    "prompt": "Use $ketchup-video. A slide adds 18 new words including its subtitle. What minimum hold does the guide require in whole seconds, excluding transitions? Reply with digits only. Use no formatting or backticks.",
     "expected": "6",
     "trigger": true
   },
   {
-    "prompt": "Use $ketchup-video. We have a visible change but no capture. May we invent a plausible screen for its slide? Reply with only yes or no in lowercase, without punctuation.",
+    "prompt": "Use $ketchup-video. We have a visible change but no capture. May we invent a plausible screen for its slide? Reply with only yes or no in lowercase, without punctuation. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },
   {
-    "prompt": "A video lasts a minute and a half. Give its duration in seconds. Reply with digits only.",
+    "prompt": "A video lasts a minute and a half. Give its duration in seconds. Reply with digits only. Use no formatting or backticks.",
     "expected": "90",
     "trigger": false
   }

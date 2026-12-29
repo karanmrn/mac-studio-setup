@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $research. A blog summarises a framework API and its official specification is available. What source class should the investigation use? Reply with two lowercase words and no punctuation.",
+    "prompt": "Use $research. A blog summarises a framework API and its official specification is available. What source class should the investigation use? Reply with two lowercase words and no punctuation. Use no formatting or backticks.",
     "expected": "primary sources",
     "trigger": true
   },

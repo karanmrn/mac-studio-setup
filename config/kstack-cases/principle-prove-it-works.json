@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $principle-prove-it-works. A UI compiles but has never been run. Is that sufficient evidence that the feature works? Reply with only yes or no in lowercase, without punctuation.",
+    "prompt": "Use $principle-prove-it-works. A UI compiles but has never been run. Is that sufficient evidence that the feature works? Reply with only yes or no in lowercase, without punctuation. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },

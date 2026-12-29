@@ -1,11 +1,11 @@
 [
   {
-    "prompt": "Use $domain-modeling to reconcile glossary terms. In the same context, Action would mean two things. Give only the two-word qualified example from the skill for the messaging concept, with its original capitalisation. If there is no such example, return X.",
+    "prompt": "Use $domain-modeling to reconcile glossary terms. In the same context, Action would mean two things. Give only the two-word qualified example from the skill for the messaging concept, with its original capitalisation. If there is no such example, return X. Use no formatting or backticks.",
     "expected": "Message Action",
     "trigger": true
   },
   {
-    "prompt": "Use $domain-modeling. We need to record an order's agreed meaning. What exact uppercase-stem markdown filename is used for the domain glossary? Reply with the filename only.",
+    "prompt": "Use $domain-modeling. We need to record an order's agreed meaning. What exact uppercase-stem markdown filename is used for the domain glossary? Reply with the filename only. Use no formatting or backticks.",
     "expected": "GLOSSARY.md",
     "trigger": true
   },

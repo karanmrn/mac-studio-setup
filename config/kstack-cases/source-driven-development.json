@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $source-driven-development. A teammate suggests implementing from memory. Which source class must back framework-specific decisions? Reply with two lowercase words and no punctuation.",
+    "prompt": "Use $source-driven-development. A teammate suggests implementing from memory. Which source class must back framework-specific decisions? Reply with two lowercase words and no punctuation. Use no formatting or backticks.",
     "expected": "official documentation",
     "trigger": true
   },
