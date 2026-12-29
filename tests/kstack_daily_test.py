@@ -122,6 +122,21 @@ else exit 90; fi''')
                     with self.subTest(skill=path.stem):
                         self.assertRegex(case['prompt'].lower(), r'\b(?:without|no) formatting\b')
 
+    def test_code_tokens_are_requested_without_backticks(self):
+        sets = JOB.parents[1]/'config/kstack-cases'
+        # A correct token wrapped in a Markdown code span fails exact matching.
+        for skill, token in (
+            ('animation-performance', 'transform'), ('apple-design', 'setPointerCapture'),
+            ('axi', '--fields'), ('catch-up', '--force-with-lease'),
+            ('delegate-to-model', 'read-only'), ('delegate-to-model', 'workspace-write'),
+            ('typescript-best-practices', 'NonEmpty<T>'),
+            ('blast-radius', 'tasks.ts'), ('diagnosing-bugs', 'run.py'),
+        ):
+            with self.subTest(skill=skill, token=token):
+                cases = json.loads((sets/(skill+'.json')).read_text())
+                case, = [c for c in cases if c['expected'] == token]
+                self.assertIn('no formatting or backticks', case['prompt'].lower())
+
     def test_dedicated_tasks_match_the_driver_contract(self):
         valid = runpy.run_path(str(JOB))['valid_cases']
         sets = JOB.parents[1]/'config/kstack-cases'
