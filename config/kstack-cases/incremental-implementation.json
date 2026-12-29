@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $incremental-implementation. Which one-word slicing direction delivers a working behaviour across layers at each increment? Give only the answer, without formatting.",
+    "prompt": "Use $incremental-implementation. Which slicing direction delivers a working behaviour across layers at each increment? Reply with one lowercase word and no punctuation.",
     "expected": "vertical",
     "trigger": true
   },

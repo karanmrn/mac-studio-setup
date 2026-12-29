@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $deprecation-and-migration. We are renaming a populated column. In the first expansion, should the new column be nullable or required? Give one word. Give only the answer, without formatting.",
+    "prompt": "Use $deprecation-and-migration. We are renaming a populated column. In the first expansion, should the new column be nullable or required? Reply with one lowercase word and no punctuation.",
     "expected": "nullable",
     "trigger": true
   },

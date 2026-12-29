@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $why. The record is silent about a rationale I deduced. What plural noun should label my own deductions? Give only the answer, without formatting.",
+    "prompt": "Use $why. The record is silent about a rationale I deduced. What plural noun should label my own deductions? Reply with one lowercase word and no punctuation.",
     "expected": "inferences",
     "trigger": true
   },

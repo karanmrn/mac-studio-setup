@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $full-send. A queue accepted our PR. Is acceptance sufficient evidence to report it merged? Answer yes or no. Give only the answer, without formatting.",
+    "prompt": "Use $full-send. A queue accepted our PR. Is acceptance sufficient evidence to report it merged? Reply with only yes or no in lowercase, without punctuation.",
     "expected": "no",
     "trigger": true
   },

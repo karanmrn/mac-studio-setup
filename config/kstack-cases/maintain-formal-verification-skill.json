@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $maintain-formal-verification-skill. A previously stale proof now describes the new code and passes. Give the outcome label. Give only the answer, without formatting.",
+    "prompt": "Use $maintain-formal-verification-skill. A previously stale proof now describes the new code and passes. What is the outcome label? Reply with one lowercase word and no punctuation.",
     "expected": "updated",
     "trigger": true
   },

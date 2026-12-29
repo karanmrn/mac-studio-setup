@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "How many files are named in before.png and after.png? Give only the answer.",
+    "prompt": "How many filenames are in this list of strings? [\"before.png\", \"after.png\"] Reply with digits only.",
     "expected": "2",
     "trigger": false
   }

@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $principle-make-operations-idempotent. A crash may leave a partially written config. After writing to a temporary path, what single filesystem operation publishes it? Give only the answer, without formatting.",
+    "prompt": "Use $principle-make-operations-idempotent. A crash may leave a partially written config. After writing to a temporary path, which filesystem operation publishes it? Give only the lowercase verb, without modifiers or punctuation.",
     "expected": "rename",
     "trigger": true
   },

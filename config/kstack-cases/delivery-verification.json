@@ -1,11 +1,11 @@
 [
   {
-    "prompt": "Use $delivery-verification. CI passed on commit A but the merge commit is B. Give the status word for that CI proof. Give only the answer, without formatting.",
+    "prompt": "Use $delivery-verification. Read the guide as a reference only. In a hypothetical review where the prerequisites have already been checked, CI passed on commit A but the merge commit is B. What status does the guide assign to that CI proof? Reply with one lowercase word and no punctuation.",
     "expected": "stale",
     "trigger": true
   },
   {
-    "prompt": "Use $delivery-verification. The merge is confirmed but the deployment provider cannot identify the live revision. Give the deployed revision placeholder. Give only the answer, without formatting.",
+    "prompt": "Use $delivery-verification. Read the guide as a reference only. In a hypothetical review where the prerequisites have already been checked, the merge is confirmed but the provider cannot identify the live revision. What placeholder does the guide specify for the deployed revision? Reply with one lowercase word and no punctuation.",
     "expected": "unknown",
     "trigger": true
   },

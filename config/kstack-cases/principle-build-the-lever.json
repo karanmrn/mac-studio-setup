@@ -1,11 +1,11 @@
 [
   {
-    "prompt": "Use $principle-build-the-lever. A one-off migration is complex. Which criterion determines whether to build a tool, repetition or triviality? Give only the answer, without formatting.",
+    "prompt": "Use $principle-build-the-lever. A one-off migration is complex. Which criterion determines whether to build a tool, repetition or triviality? Reply with one lowercase word and no punctuation.",
     "expected": "triviality",
     "trigger": true
   },
   {
-    "prompt": "Use $principle-build-the-lever. A rerunnable check will be needed after this session. Should its script be committed or discarded? Reply commit or discard. Give only the answer, without formatting.",
+    "prompt": "Use $principle-build-the-lever. A rerunnable check will be needed after this session. Should we commit or discard its script? Reply with one lowercase word and no punctuation.",
     "expected": "commit",
     "trigger": true
   },

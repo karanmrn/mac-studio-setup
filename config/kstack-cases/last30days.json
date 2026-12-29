@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "How many days are in three weeks? Give only the answer.",
+    "prompt": "How many days are in three weeks? Reply with digits only.",
     "expected": "21",
     "trigger": false
   }

@@ -1,11 +1,11 @@
 [
   {
-    "prompt": "Use $delegate-to-model. A worker is only authorised to analyse a diff. Give the Codex sandbox value. Give only the answer, without formatting.",
+    "prompt": "Use $delegate-to-model. A worker is only authorised to analyse a diff. Give only the bare Codex sandbox value, without the command or flag.",
     "expected": "read-only",
     "trigger": true
   },
   {
-    "prompt": "Use $delegate-to-model. A second worker may edit files in the project. Give the specific sandbox setting for that job. Give only the answer, without formatting.",
+    "prompt": "Use $delegate-to-model. A second worker may edit files in the project. Give only the bare Codex sandbox value, without the command or flag.",
     "expected": "workspace-write",
     "trigger": true
   },

@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $principle-outcome-oriented-execution. An active module is mid-migration. May we drop all checks until the end? Answer yes or no. Give only the answer, without formatting.",
+    "prompt": "Use $principle-outcome-oriented-execution. An active module is mid-migration. May we drop all checks until the end? Reply with only yes or no in lowercase, without punctuation.",
     "expected": "no",
     "trigger": true
   },

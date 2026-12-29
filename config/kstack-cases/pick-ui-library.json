@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $pick-ui-library. The app needs toast notifications. Give the exact recommended library name. Give only the answer, without formatting.",
+    "prompt": "Use $pick-ui-library. The app needs toast notifications. Give only the recommended library name, first letter uppercase and the rest lowercase.",
     "expected": "Sonner",
     "trigger": true
   },

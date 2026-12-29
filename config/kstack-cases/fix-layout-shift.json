@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "How many pixels wider is a 600px box than a 400px box? Give only the answer.",
+    "prompt": "How many pixels wider is a 600px box than a 400px box? Reply with digits only.",
     "expected": "200",
     "trigger": false
   }

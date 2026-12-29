@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $principle-redesign-from-first-principles. The design must absorb a new requirement. Which starting point should the thought experiment assume, scratch or patch? Give only the answer, without formatting.",
+    "prompt": "Use $principle-redesign-from-first-principles. The design must absorb a new requirement. Which starting point should the thought experiment assume, scratch or patch? Reply with one lowercase word and no punctuation.",
     "expected": "scratch",
     "trigger": true
   },

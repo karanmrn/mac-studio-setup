@@ -70,6 +70,12 @@ a boolean `trigger`. The driver sees the prompt only. It checks explicit use
 and answers from the guide. It cannot test an entire workflow or automatic
 selection. The architecture driver also supplies the report template as text.
 
+Specify the exact answer format in the prompt. Ask for digits only when
+units would fail the check. Ask for lowercase yes or no when that is what
+the answer key requires. Quote text to be counted. If a workflow requires
+other skills, ask about the documented rule with its prerequisites met.
+The isolated driver supplies only the guide under test.
+
 To check coverage offline after fetching kstack, run
 `python3 -I scripts/kstack-daily.py ~/karan-agent-workspace/projects/kstack --check-cases`.
 The command reads both lists in `origin/master:kstack.json` and names missing

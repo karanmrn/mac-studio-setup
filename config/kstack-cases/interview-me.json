@@ -5,12 +5,12 @@
     "trigger": true
   },
   {
-    "prompt": "Use $interview-me. The user replied whatever you think. Does that count as explicit confirmation? Answer yes or no. Give only the answer, without formatting.",
+    "prompt": "Use $interview-me. The user replied whatever you think. Does that count as explicit confirmation? Reply with only yes or no in lowercase, without punctuation.",
     "expected": "no",
     "trigger": true
   },
   {
-    "prompt": "How many words are in my goal today? Give only the answer.",
+    "prompt": "How many words are in the quoted phrase \"my goal today\"? Reply with digits only.",
     "expected": "3",
     "trigger": false
   }

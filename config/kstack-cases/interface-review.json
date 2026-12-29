@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $interface-review. A fully inspected patch has only pre-existing issues. Give the approval verdict word with original case. Give only the answer, without formatting.",
+    "prompt": "Use $interface-review. A fully inspected patch has only pre-existing issues. Return just the approval verdict word, first letter uppercase and the rest lowercase.",
     "expected": "Approve",
     "trigger": true
   },

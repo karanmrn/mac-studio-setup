@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "How many days are in a fortnight? Give only the answer.",
+    "prompt": "How many days are in a fortnight? Reply with digits only.",
     "expected": "14",
     "trigger": false
   }

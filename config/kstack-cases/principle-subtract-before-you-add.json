@@ -1,11 +1,11 @@
 [
   {
-    "prompt": "Use $principle-subtract-before-you-add. A reference file contributes no unique information. Which action applies, delete or stub? Give only the answer, without formatting.",
+    "prompt": "Use $principle-subtract-before-you-add. A reference file contributes no unique information. Which action applies, delete or stub? Reply with one lowercase word and no punctuation.",
     "expected": "delete",
     "trigger": true
   },
   {
-    "prompt": "Use $principle-subtract-before-you-add. Should we add a parser for an unrequested hypothetical format? Answer yes or no. Give only the answer, without formatting.",
+    "prompt": "Use $principle-subtract-before-you-add. Should we add a parser for an unrequested hypothetical format? Reply with only yes or no in lowercase, without punctuation.",
     "expected": "no",
     "trigger": true
   },

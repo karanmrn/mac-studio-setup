@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $typescript-best-practices. A collection guarantees a first element and the present code needs a non-null assertion. Give the named generic type with parameter T. Give only the answer, without formatting.",
+    "prompt": "Use $typescript-best-practices. A collection guarantees a first element and the present code needs a non-null assertion. Give only the name of the recommended generic type with T in angle brackets. Omit the declaration, definition and formatting.",
     "expected": "NonEmpty<T>",
     "trigger": true
   },

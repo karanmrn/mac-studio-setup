@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "Return the filename in src/run.py:56 without the line number. Give only the answer.",
+    "prompt": "From \"src/run.py:56\" return only the base filename with its extension. Omit the directory and line number.",
     "expected": "run.py",
     "trigger": false
   }

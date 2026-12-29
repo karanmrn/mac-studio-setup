@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "A clip contains 30 frames per second. How many frames in two seconds? Give only the answer.",
+    "prompt": "A clip contains 30 frames per second. How many frames in two seconds? Reply with digits only.",
     "expected": "60",
     "trigger": false
   }
