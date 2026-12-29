@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $spec-driven-development. A project needs separate capabilities for billing and identity. Give the exact relative path for the capability map. Give only the answer, without formatting.",
+    "expected": "spec/capability-map.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $spec-driven-development. Give the corresponding relative Markdown spec path for billing. Give only the answer, without formatting.",
+    "expected": "spec/SPEC-billing.md",
+    "trigger": true
+  },
+  {
+    "prompt": "How many items are listed in plans, invoices, payments? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

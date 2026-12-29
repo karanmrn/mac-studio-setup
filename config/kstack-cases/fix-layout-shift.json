@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $fix-layout-shift. The authenticated shift only appears on phones. Which browser context field reuses an existing login? Give only the answer, without formatting.",
+    "expected": "storageState",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $fix-layout-shift. Give the fresh mobile context width in CSS pixels as digits. Give only the answer, without formatting.",
+    "expected": "390",
+    "trigger": true
+  },
+  {
+    "prompt": "How many pixels wider is a 600px box than a 400px box? Give only the answer.",
+    "expected": "200",
+    "trigger": false
+  }
+]

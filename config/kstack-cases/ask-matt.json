@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ask-matt. We have a spec and blocking edges. Give the slash command that orchestrates the entire graph on one integration branch. Give only the answer, without formatting.",
+    "expected": "/implement-spec",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ask-matt. A prototype needs its own directory and session. Which slash command bridges both transitions? Give only the answer, without formatting.",
+    "expected": "/handoff",
+    "trigger": true
+  },
+  {
+    "prompt": "Alphabetise Matt and Ada. Return only the first name. Give only the answer.",
+    "expected": "Ada",
+    "trigger": false
+  }
+]

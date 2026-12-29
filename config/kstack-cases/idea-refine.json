@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $idea-refine. The requester does not yet know what they want. Which interview skill should handle this instead? Give the name. Give only the answer, without formatting.",
+    "expected": "interview-me",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $idea-refine. The direction is settled and a specification is needed. Give the next recommended skill name. Give only the answer, without formatting.",
+    "expected": "spec-driven-development",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the stem of proposal.md. Give only the answer.",
+    "expected": "proposal",
+    "trigger": false
+  }
+]

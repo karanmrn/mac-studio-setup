@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $diagnosing-bugs. An error trace contains a private value. Give the exact redaction placeholder with brackets. Give only the answer, without formatting.",
+    "expected": "<REDACTED>",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $diagnosing-bugs. We can reproduce a regression with one script. Give the three-word Git command prefix to automate the revision search. Give only the answer, without formatting.",
+    "expected": "git bisect run",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the filename in src/run.py:56 without the line number. Give only the answer.",
+    "expected": "run.py",
+    "trigger": false
+  }
+]

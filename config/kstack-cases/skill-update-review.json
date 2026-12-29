@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $skill-update-review. Give the original provenance notes filename to inspect alongside the manifests. Give only the answer, without formatting.",
+    "expected": "UPSTREAM.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $skill-update-review. A new upstream pin has unclear redistribution rights. Give the one-word action for that copy, ship or hold. Give only the answer, without formatting.",
+    "expected": "hold",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the last segment of upstream/main? Give only the answer.",
+    "expected": "main",
+    "trigger": false
+  }
+]

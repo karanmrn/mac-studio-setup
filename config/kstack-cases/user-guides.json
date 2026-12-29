@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $user-guides. An automated tool may have typed in the window. Which flag prevents misattributing apparent human input? Give only the answer, without formatting.",
+    "expected": "--worker",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $user-guides. Which list option filters sessions by project folder? Give only the flag. Give only the answer, without formatting.",
+    "expected": "--project",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the final component of guides/setup.md? Give only the answer.",
+    "expected": "setup.md",
+    "trigger": false
+  }
+]

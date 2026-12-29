@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $last30days. A request needs a comparison of competitors. Give the double-hyphen mode flag. Give only the answer, without formatting.",
+    "expected": "--competitors",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $last30days. The research engine runs locally. Give the minimum supported Python version as major.minor. Give only the answer, without formatting.",
+    "expected": "3.12",
+    "trigger": true
+  },
+  {
+    "prompt": "How many days are in three weeks? Give only the answer.",
+    "expected": "21",
+    "trigger": false
+  }
+]

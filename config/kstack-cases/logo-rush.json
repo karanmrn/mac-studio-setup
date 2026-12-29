@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $logo-rush. We have twelve accurate label ideas for a rush. How many labels may we use at most? Give a digit. Give only the answer, without formatting.",
+    "expected": "8",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $logo-rush. Which dotted configuration field overrides the mock profile name? Give only the answer, without formatting.",
+    "expected": "brand.handle",
+    "trigger": true
+  },
+  {
+    "prompt": "A designer supplies six black and four white marks. How many in total? Give only the answer.",
+    "expected": "10",
+    "trigger": false
+  }
+]

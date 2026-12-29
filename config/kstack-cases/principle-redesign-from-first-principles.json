@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-redesign-from-first-principles. The design must absorb a new requirement. Which starting point should the thought experiment assume, scratch or patch? Give only the answer, without formatting.",
+    "expected": "scratch",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-redesign-from-first-principles. After considering the whole redesign, how should we deliver it? Give the guide's lowercase adverb. Give only the answer, without formatting.",
+    "expected": "incrementally",
+    "trigger": true
+  },
+  {
+    "prompt": "Which number is smaller, 31 or 13? Give only the answer.",
+    "expected": "13",
+    "trigger": false
+  }
+]

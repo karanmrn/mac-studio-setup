@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $find-animation-opportunities. A pressable element has no tactile feedback. Give the CSS pseudo-class to search for, including punctuation. Give only the answer, without formatting.",
+    "expected": ":active",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $find-animation-opportunities. For that missing press interaction, give the example transform duration with its unit. Give only the answer, without formatting.",
+    "expected": "160ms",
+    "trigger": true
+  },
+  {
+    "prompt": "Which index does the second element have in a zero-based list? Give only the answer.",
+    "expected": "1",
+    "trigger": false
+  }
+]

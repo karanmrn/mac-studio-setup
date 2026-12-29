@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $build-design. The reference design has a contrast conflict. Which skill measures the ratio? Give the bare name. Give only the answer, without formatting.",
+    "expected": "better-colors",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $build-design. The kit already contains an instance matching the design. Which should be used, the existing component or a newly drawn copy? Reply existing or copy. Give only the answer, without formatting.",
+    "expected": "existing",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the numeric part of a layer called Frame 27. Give only the answer.",
+    "expected": "27",
+    "trigger": false
+  }
+]

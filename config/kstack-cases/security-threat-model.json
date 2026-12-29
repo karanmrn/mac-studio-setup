@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $security-threat-model. Only the billing subdirectory is in scope. Give the expected final Markdown filename. Give only the answer, without formatting.",
+    "expected": "billing-threat-model.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $security-threat-model. Give the relative reference path that provides the inventory of security controls and assets. Give only the answer, without formatting.",
+    "expected": "references/security-controls-and-assets.md",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the basename of /src/billing? Give only the answer.",
+    "expected": "billing",
+    "trigger": false
+  }
+]

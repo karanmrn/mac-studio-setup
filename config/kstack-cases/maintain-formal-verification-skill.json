@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $maintain-formal-verification-skill. A previously stale proof now describes the new code and passes. Give the outcome label. Give only the answer, without formatting.",
+    "expected": "updated",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $maintain-formal-verification-skill. A check describes the current implementation correctly but the property fails. Give the lowercase finding label. Give only the answer, without formatting.",
+    "expected": "bug",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the file stem of proof.txt? Give only the answer.",
+    "expected": "proof",
+    "trigger": false
+  }
+]

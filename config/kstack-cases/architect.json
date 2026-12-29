@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $architect. Before coding a small uncontested storage change, how many distinct module designs should I sketch? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $architect. Two teams disagree on a large ownership redesign. Which skill should replace a solo sketch? Give its bare name. Give only the answer, without formatting.",
+    "expected": "arena",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the file suffix from diagram.drawio without the dot. Give only the answer.",
+    "expected": "drawio",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $council. One reviewer returned prose without a rating. Give the exact lowercase table entry for that reviewer. Give only the answer, without formatting.",
+    "expected": "no score",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $council. For a scored code review, what denominator should each independent reviewer use? Give digits. Give only the answer, without formatting.",
+    "expected": "10",
+    "trigger": true
+  },
+  {
+    "prompt": "A call starts at 10:00 and ends at 10:25. How many minutes pass? Give only the answer.",
+    "expected": "25",
+    "trigger": false
+  }
+]

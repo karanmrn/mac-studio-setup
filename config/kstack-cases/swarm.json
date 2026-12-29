@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $swarm. A worker gives no required commit IDs. How many replacement attempts are allowed before recording a gap? Give a digit. Give only the answer, without formatting.",
+    "expected": "1",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $swarm. We want all independent race results ranked. Give the exact two-word lowercase selection mode to declare before dispatch. Give only the answer, without formatting.",
+    "expected": "rank all",
+    "trigger": true
+  },
+  {
+    "prompt": "How many pairs can be formed from six items without reuse? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

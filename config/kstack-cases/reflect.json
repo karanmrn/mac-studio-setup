@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $reflect. A lesson could be enforced with a lint rule. Give the capitalised report section for that candidate. Give only the answer, without formatting.",
+    "expected": "Backlog",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $reflect. Before keeping a lesson, how many months ahead must we expect it to remain true? Give a digit. Give only the answer, without formatting.",
+    "expected": "6",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the last letter of reflect? Give only the answer.",
+    "expected": "t",
+    "trigger": false
+  }
+]

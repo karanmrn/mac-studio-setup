@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $blast-radius. The safety assumption could not be verified. Give the exact lowercase word used to label that fact. Give only the answer, without formatting.",
+    "expected": "unproven",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $blast-radius. We checked a downstream call and ruled out a failure. Under which one-word capitalised handoff heading does it go? Give only the answer, without formatting.",
+    "expected": "Cleared",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the filename from api/tasks.ts:23 without the line number. Give only the answer.",
+    "expected": "tasks.ts",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $interface-review. A diff removed an existing focus treatment without replacement. Give the capitalised finding category. Give only the answer, without formatting.",
+    "expected": "Regression",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $interface-review. A fully inspected patch has only pre-existing issues. Give the approval verdict word with original case. Give only the answer, without formatting.",
+    "expected": "Approve",
+    "trigger": true
+  },
+  {
+    "prompt": "From PR 482 extract the number. Give only the answer.",
+    "expected": "482",
+    "trigger": false
+  }
+]

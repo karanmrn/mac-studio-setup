@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $formal-verification. A stateful UI gains a new navigation edge. Give the slash command recommended for checking its transitions. Give only the answer, without formatting.",
+    "expected": "/statechart",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $formal-verification. A project needs its own repeatable proof workflow. Give the creation slash command. Give only the answer, without formatting.",
+    "expected": "/create-formal-verification-skill",
+    "trigger": true
+  },
+  {
+    "prompt": "Spell SQL in lowercase. Give only the answer.",
+    "expected": "sql",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-foundational-thinking. Two concurrent writers can corrupt one another's results. Give the guide's one-word imperative for handling the state. Give only the answer, without formatting.",
+    "expected": "isolate",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-foundational-thinking. Shared types and a feature both need work. Which goes first after removing dead code, scaffold or feature? Give only the answer, without formatting.",
+    "expected": "scaffold",
+    "trigger": true
+  },
+  {
+    "prompt": "How many strings are in the array [\"x\",\"y\"]? Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

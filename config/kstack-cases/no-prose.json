@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $no-prose. Prose remains after mechanical enforcement. Which bare skill owns the blinded Eval playbook? Give only the answer, without formatting.",
+    "expected": "poteto-mode",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $no-prose. Only a proposed lint sketch covers a production rule. May the rule be removed now? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the second letter in prose? Give only the answer.",
+    "expected": "r",
+    "trigger": false
+  }
+]

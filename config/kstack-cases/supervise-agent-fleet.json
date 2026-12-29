@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $supervise-agent-fleet. A worker cannot continue until the owner chooses between two product directions. Give the specific hyphenated status. Give only the answer, without formatting.",
+    "expected": "needs-decision",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $supervise-agent-fleet. Some workers left old checkouts. Which bare skill is required before cleanup? Give only the answer, without formatting.",
+    "expected": "audit-agent-worktrees",
+    "trigger": true
+  },
+  {
+    "prompt": "Four jobs are running and two are queued. How many jobs are there? Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

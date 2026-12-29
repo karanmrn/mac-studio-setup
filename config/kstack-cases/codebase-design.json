@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $codebase-design. A repository interface has only one concrete implementation. Give the two-word lowercase classification of this seam. Give only the answer, without formatting.",
+    "expected": "hypothetical seam",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $codebase-design. A Postgres implementation satisfies an interface at a boundary. Give the capitalised term for its role. Give only the answer, without formatting.",
+    "expected": "Adapter",
+    "trigger": true
+  },
+  {
+    "prompt": "Count the vowels in module. Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $kun. A local cache path must be customised. Give the environment variable name without a dollar sign. Give only the answer, without formatting.",
+    "expected": "KUN_PULL_DIR",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $kun. Give the relative JSON manifest path for tracking which content changed. Give only the answer, without formatting.",
+    "expected": "content/MANIFEST.json",
+    "trigger": true
+  },
+  {
+    "prompt": "Which name comes first alphabetically, Kun or Lin? Give only the answer.",
+    "expected": "Kun",
+    "trigger": false
+  }
+]

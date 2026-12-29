@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $wizard. Which starting file should be copied to retain the wizard's progress and confirmation stages? Give only the answer, without formatting.",
+    "expected": "template.sh",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $wizard. Give the exact helper name for prompting for a value without displaying it. Give only the answer, without formatting.",
+    "expected": "ask_secret",
+    "trigger": true
+  },
+  {
+    "prompt": "What extension follows setup in setup.sh? Omit the dot. Give only the answer.",
+    "expected": "sh",
+    "trigger": false
+  }
+]

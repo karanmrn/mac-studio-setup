@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ea. Before briefing a worker, which exact Markdown index should be read first? Give only the answer, without formatting.",
+    "expected": "index.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ea. A batch has ten comparable subagent sessions. About how many should receive retros at the recommended sampling rate? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Which file sorts first alphabetically, b.md or a.md? Give only the answer.",
+    "expected": "a.md",
+    "trigger": false
+  }
+]

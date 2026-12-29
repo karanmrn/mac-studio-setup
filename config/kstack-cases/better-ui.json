@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $better-ui. A borderless nested card has an inner radius of 8px and uniform padding of 4px. Give the concentric outer radius with unit. Give only the answer, without formatting.",
+    "expected": "12px",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $better-ui. An icon sits beside weight 400 text. Give the recommended stroke width with unit. Give only the answer, without formatting.",
+    "expected": "1.5px",
+    "trigger": true
+  },
+  {
+    "prompt": "Convert lowercase ui to uppercase. Give only the answer.",
+    "expected": "UI",
+    "trigger": false
+  }
+]

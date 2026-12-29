@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $astra-loop. Verified new ideas keep coming. What is the default maximum round count without further permission? Give a digit. Give only the answer, without formatting.",
+    "expected": "4",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $astra-loop. One worker is already running. How many additional Astra workers can start concurrently? Give a digit. Give only the answer, without formatting.",
+    "expected": "0",
+    "trigger": true
+  },
+  {
+    "prompt": "Round 8.7 to the nearest whole number. Give only the answer.",
+    "expected": "9",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $unslop. A draft attributes a claim to unnamed experts. Which stable rule number flags this? Give digits. Give only the answer, without formatting.",
+    "expected": "5",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $unslop. Which rule number addresses pointless trailing phrases like highlighting progress? Give digits. Give only the answer, without formatting.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "Give the singular of sentences. Give only the answer.",
+    "expected": "sentence",
+    "trigger": false
+  }
+]

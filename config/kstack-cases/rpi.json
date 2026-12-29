@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $rpi. The user must choose a flow. Give the chart reference path relative to the skill root. Give only the answer, without formatting.",
+    "expected": "references/workflow-choice.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $rpi. A phase just finished. Give the separate reference path used to decide the next step, relative to the skill root. Give only the answer, without formatting.",
+    "expected": "references/workflow.md",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the acronym for Research Plan Implement using initials? Give only the answer.",
+    "expected": "RPI",
+    "trigger": false
+  }
+]

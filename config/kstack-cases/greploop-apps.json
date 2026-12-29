@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $greploop-apps. The compatibility entrypoint receives a PR. Give the exact underlying slash invocation with its trigger override. Give only the answer, without formatting.",
+    "expected": "/greploop --trigger @greptile-apps",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $greploop-apps. A user caps a review at four iterations. The compatibility wrapper forwards the request to its sibling. What limit should it pass? Give a digit. Give only the answer, without formatting.",
+    "expected": "4",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the singular of apps? Give only the answer.",
+    "expected": "app",
+    "trigger": false
+  }
+]

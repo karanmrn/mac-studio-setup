@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $remove-animations. A keyboard shortcut animates the command palette on every invocation. Should that effect stay? Reply remove or retain. Give only the answer, without formatting.",
+    "expected": "remove",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $remove-animations. A user wants missing feedback opportunities, not a deletion pass. Give the recommended alternative skill name. Give only the answer, without formatting.",
+    "expected": "find-animation-opportunities",
+    "trigger": true
+  },
+  {
+    "prompt": "How many vowels are in fade? Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

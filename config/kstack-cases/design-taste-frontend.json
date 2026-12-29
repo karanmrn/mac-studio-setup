@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $design-taste-frontend. We are building an interactive operations tool, not its marketing page. Give the lowercase direction keyword. Give only the answer, without formatting.",
+    "expected": "dashboard",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $design-taste-frontend. The supplied photograph shows just one subject. Give the flag marking that constraint. Give only the answer, without formatting.",
+    "expected": "--single",
+    "trigger": true
+  },
+  {
+    "prompt": "A photo is 400 by 300. Give the reduced width-to-height ratio with a colon. Give only the answer.",
+    "expected": "4:3",
+    "trigger": false
+  }
+]

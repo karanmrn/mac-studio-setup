@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $leaving-pr-comments. An agent will write a normal attributed PR reply. Give the exact first Markdown callout line including the quote marker. Give only the answer, without formatting.",
+    "expected": "> [!NOTE]",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $leaving-pr-comments. Posting the response failed. May we resolve its review thread now? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "Remove the leading hash from #412. Give only the answer.",
+    "expected": "412",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $empirical-research. A cache is faster but delivers fewer records. What two-word identifier set should we compare before crediting it? Preserve capitalisation. Give only the answer, without formatting.",
+    "expected": "record IDs",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $empirical-research. Both variants completed equal work but timings drift with run order. Should we group or alternate the runs? Give one lowercase verb. Give only the answer, without formatting.",
+    "expected": "alternate",
+    "trigger": true
+  },
+  {
+    "prompt": "Compute the median of 2, 6 and 9. Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $catch-up. A stale patch has been rebased. Give the two-word Git command to compare the old and new commit series. Give only the answer, without formatting.",
+    "expected": "git range-diff",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $catch-up. We have permission to publish the rewritten branch. Give the push option that guards intervening remote work. Give only the answer, without formatting.",
+    "expected": "--force-with-lease",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the later year in the pair 2021 and 2024. Give only the answer.",
+    "expected": "2024",
+    "trigger": false
+  }
+]

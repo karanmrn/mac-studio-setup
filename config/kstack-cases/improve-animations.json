@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $improve-animations. Halfway through a slide a second click causes a jump. Give the lowercase mode keyword for investigating this. Give only the answer, without formatting.",
+    "expected": "interrupt",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $improve-animations. An app-wide motion roadmap is requested with no implementation edits. Give the mode keyword. Give only the answer, without formatting.",
+    "expected": "audit",
+    "trigger": true
+  },
+  {
+    "prompt": "A clip contains 30 frames per second. How many frames in two seconds? Give only the answer.",
+    "expected": "60",
+    "trigger": false
+  }
+]

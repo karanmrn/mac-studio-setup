@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $taste-copywriting. How many seconds should a reader need to read the hero? Give a digit. Give only the answer, without formatting.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $taste-copywriting. A scripted demo is being presented publicly. Should it be labelled or left unmarked? Reply label or omit. Give only the answer, without formatting.",
+    "expected": "label",
+    "trigger": true
+  },
+  {
+    "prompt": "What punctuation ends the sentence Try it! Give the symbol. Give only the answer.",
+    "expected": "!",
+    "trigger": false
+  }
+]

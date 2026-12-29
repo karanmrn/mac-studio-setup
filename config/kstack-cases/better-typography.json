@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $better-typography. A live price jitters as digits change. Give the CSS numeric variant value. Give only the answer, without formatting.",
+    "expected": "tabular-nums",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $better-typography. A dense table uses 15px text. What is its minimum font weight? Give the integer. Give only the answer, without formatting.",
+    "expected": "400",
+    "trigger": true
+  },
+  {
+    "prompt": "Give the third character of Helvetica, preserving case. Give only the answer.",
+    "expected": "l",
+    "trigger": false
+  }
+]

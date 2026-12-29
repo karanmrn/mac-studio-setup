@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $browser-testing-with-devtools. A test browser needs a clean profile separate from my current session. Give the MCP launch flag. Give only the answer, without formatting.",
+    "expected": "--isolated",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $browser-testing-with-devtools. We want DevTools to attach to the existing Chrome instance automatically. Give the exact camelCase CLI flag. Give only the answer, without formatting.",
+    "expected": "--autoConnect",
+    "trigger": true
+  },
+  {
+    "prompt": "Which URL scheme starts https://example.org? Omit punctuation. Give only the answer.",
+    "expected": "https",
+    "trigger": false
+  }
+]

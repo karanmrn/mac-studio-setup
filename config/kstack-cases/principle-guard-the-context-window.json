@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-guard-the-context-window. An investigation produces thousands of log lines. Which belongs in the main thread, summaries or raw payloads? Reply summaries or payloads. Give only the answer, without formatting.",
+    "expected": "summaries",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-guard-the-context-window. Before reading a huge tree, what scope unit should be limited per phase? Give the plural noun. Give only the answer, without formatting.",
+    "expected": "files",
+    "trigger": true
+  },
+  {
+    "prompt": "How many letters does window have? Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

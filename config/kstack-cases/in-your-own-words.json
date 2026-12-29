@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $in-your-own-words. A user says, I lose drafts on reload and want them to survive. Which restatement preserves their goal? Return A for adopt Redis or B for keep drafts after reload. Give only the answer, without formatting.",
+    "expected": "B",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $in-your-own-words. A user wants faster search because staff miss calls. Which detail explains the underlying problem? Return A for missed calls or B for database choice. Give only the answer, without formatting.",
+    "expected": "A",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the first word of the phrase a short sentence. Give only the answer.",
+    "expected": "a",
+    "trigger": false
+  }
+]

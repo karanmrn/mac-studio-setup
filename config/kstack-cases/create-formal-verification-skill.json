@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $create-formal-verification-skill. We selected a TLA+ model for the queue. Which prerequisite skill must we check? Give its bare name. Give only the answer, without formatting.",
+    "expected": "statechart",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $create-formal-verification-skill. A later code change leaves this proof out of date. Give the slash command recommended for keeping it aligned. Give only the answer, without formatting.",
+    "expected": "/maintain-formal-verification-skill",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the file extension of Queue.tla without the dot? Give only the answer.",
+    "expected": "tla",
+    "trigger": false
+  }
+]

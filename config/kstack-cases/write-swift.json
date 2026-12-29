@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $write-swift. Before adopting the Swift examples, what exact command checks the installed toolchain? Give only the answer, without formatting.",
+    "expected": "swift --version",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $write-swift. Which function attribute marks concurrent work under the modern concurrency model? Include the at sign. Give only the answer, without formatting.",
+    "expected": "@concurrent",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the filename stem of App.swift. Give only the answer.",
+    "expected": "App",
+    "trigger": false
+  }
+]

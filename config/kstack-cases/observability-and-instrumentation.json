@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $observability-and-instrumentation. To avoid collision with ECS network fields, which camelCase log key identifies a scheduled run's origin? Give only the answer, without formatting.",
+    "expected": "entryPoint",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $observability-and-instrumentation. Give the relative shared checklist path for the instrumentation gate. Give only the answer, without formatting.",
+    "expected": "references/shared/observability-checklist.md",
+    "trigger": true
+  },
+  {
+    "prompt": "A trace has eight spans. Three ended. How many are open? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

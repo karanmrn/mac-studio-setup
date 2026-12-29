@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $writing-fragments. The user has raw ideas and no agreed structure. Which lowercase phase word describes this work? Give only the answer, without formatting.",
+    "expected": "explore",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $writing-fragments. Which three punctuation characters on their own line separate fragments? Give only those characters. Give only the answer, without formatting.",
+    "expected": "---",
+    "trigger": true
+  },
+  {
+    "prompt": "Join sun and rise as a single lowercase word. Give only the answer.",
+    "expected": "sunrise",
+    "trigger": false
+  }
+]

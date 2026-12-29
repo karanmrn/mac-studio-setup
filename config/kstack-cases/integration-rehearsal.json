@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $integration-rehearsal. We want an offline merge rehearsal of branches ui and api in that order. Give the Python command using the supplied script. Give only the answer, without formatting.",
+    "expected": "python3 scripts/check-integration.py ui api",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $integration-rehearsal. The first merge conflicts. Give the exact one-word status for later checks. Give only the answer, without formatting.",
+    "expected": "unrun",
+    "trigger": true
+  },
+  {
+    "prompt": "In ui then api, which label comes last? Give only the answer.",
+    "expected": "api",
+    "trigger": false
+  }
+]

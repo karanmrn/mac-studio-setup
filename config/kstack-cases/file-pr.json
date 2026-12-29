@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $file-pr. We kept no permanent tests but have a reproduction trace. Give the exact short tests declaration including punctuation. Give only the answer, without formatting.",
+    "expected": "Tests kept: none",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $file-pr. The GraphQL creation quota is exhausted. Give the four-letter alternative API type in uppercase. Give only the answer, without formatting.",
+    "expected": "REST",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the repository from owner/widget without the owner. Give only the answer.",
+    "expected": "widget",
+    "trigger": false
+  }
+]

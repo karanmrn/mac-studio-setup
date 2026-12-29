@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-prove-it-works. A worker reports a successful export. Of these three checks, which directly confirms that the file contains the right total? Reply A for mtime, B for reading the actual total or C for a cached report. Give only the answer, without formatting.",
+    "expected": "B",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-prove-it-works. A UI compiles but has never been run. Is that sufficient evidence that the feature works? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "Give the suffix of export.csv without punctuation. Give only the answer.",
+    "expected": "csv",
+    "trigger": false
+  }
+]

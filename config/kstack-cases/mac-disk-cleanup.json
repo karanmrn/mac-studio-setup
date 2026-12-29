@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $mac-disk-cleanup. Abandoned agent worktrees look large. Give the bare skill name required to decide whether any are disposable. Give only the answer, without formatting.",
+    "expected": "audit-agent-worktrees",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $mac-disk-cleanup. Which path in the cache inventory identifies npm content-addressed data? Start with a tilde. Give only the answer, without formatting.",
+    "expected": "~/.npm/_cacache",
+    "trigger": true
+  },
+  {
+    "prompt": "Convert 3 GiB to MiB. Give the integer. Give only the answer.",
+    "expected": "3072",
+    "trigger": false
+  }
+]

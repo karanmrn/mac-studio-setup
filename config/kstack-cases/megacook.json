@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $megacook. Which T3 tool, when listed, discovers supported routes before assigning work? Give only the answer, without formatting.",
+    "expected": "orchestrator_capabilities",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $megacook. Four workers were requested. Three started and one of those timed out. The other two delivered verified results. How many completed? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Divide six identical tasks evenly among two people. How many per person? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

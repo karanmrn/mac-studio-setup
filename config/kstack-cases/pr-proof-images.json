@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $pr-proof-images. The proof images are ready. Which long option on the PR editor attaches them? Give only the answer, without formatting.",
+    "expected": "--attach",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $pr-proof-images. Which browser channel string does the capture example specify? Give the bare lowercase value. Give only the answer, without formatting.",
+    "expected": "chrome",
+    "trigger": true
+  },
+  {
+    "prompt": "How many files are named in before.png and after.png? Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

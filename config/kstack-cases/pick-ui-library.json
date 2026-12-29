@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $pick-ui-library. The app needs toast notifications. Give the exact recommended library name. Give only the answer, without formatting.",
+    "expected": "Sonner",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $pick-ui-library. For a bottom sheet, give the three-word library component name from the list. Give only the answer, without formatting.",
+    "expected": "Base UI Drawer",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the name from label=Archive. Give only the answer.",
+    "expected": "Archive",
+    "trigger": false
+  }
+]

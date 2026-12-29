@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $gh-axi. I need to discover current GitHub operations on a host without a global wrapper. Give the package's full npx help command. Give only the answer, without formatting.",
+    "expected": "npx -y gh-axi --help",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $gh-axi. A user wants a dashboard of the current repository. Give the complete npx command with no extra arguments. Give only the answer, without formatting.",
+    "expected": "npx -y gh-axi",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the host in https://github.com/org/repo? Give only the answer.",
+    "expected": "github.com",
+    "trigger": false
+  }
+]

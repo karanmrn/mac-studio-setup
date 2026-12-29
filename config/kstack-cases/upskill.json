@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $upskill. Give the private relative Markdown path for project friction notes. Give only the answer, without formatting.",
+    "expected": ".upskill/notes.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $upskill. Which local Git file should hide the scratch directory without changing team rules? Give its relative path. Give only the answer, without formatting.",
+    "expected": ".git/info/exclude",
+    "trigger": true
+  },
+  {
+    "prompt": "A conversation contains ten messages in five pairs. How many pairs? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

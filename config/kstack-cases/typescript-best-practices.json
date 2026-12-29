@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $typescript-best-practices. An API has mutually exclusive result variants. Give the recommended literal discriminant key. Give only the answer, without formatting.",
+    "expected": "kind",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $typescript-best-practices. A collection guarantees a first element and the present code needs a non-null assertion. Give the named generic type with parameter T. Give only the answer, without formatting.",
+    "expected": "NonEmpty<T>",
+    "trigger": true
+  },
+  {
+    "prompt": "How many T characters appear in TypeTest? Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

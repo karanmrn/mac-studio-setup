@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $icon-set-extend. Existing icons include unusually tight details. Which camelCase field records the measured minimum gap? Give only the answer, without formatting.",
+    "expected": "observedSmallestGap",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $icon-set-extend. Which separate field gives the grid-derived spacing rule for new icons? Give only the answer, without formatting.",
+    "expected": "minGap",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the successor of icon-8? Keep the same prefix. Give only the answer.",
+    "expected": "icon-9",
+    "trigger": false
+  }
+]

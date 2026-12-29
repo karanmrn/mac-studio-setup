@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-laziness-protocol. Five modules independently choose the same behaviour. How many sources of truth should remain? Give a digit. Give only the answer, without formatting.",
+    "expected": "1",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-laziness-protocol. The choice is already made upstream. What simple four-letter data item should carry the result? Give only the answer, without formatting.",
+    "expected": "flag",
+    "trigger": true
+  },
+  {
+    "prompt": "A diff adds 6 lines and removes 4. Give the net increase. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

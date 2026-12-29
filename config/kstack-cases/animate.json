@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $animate. A menu should transition as it first becomes visible in CSS. Which at-rule supplies its prior state? Include the at sign. Give only the answer, without formatting.",
+    "expected": "@starting-style",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $animate. A designer wants to audit existing motion across the entire repository. Give the bare name of the recommended alternative skill. Give only the answer, without formatting.",
+    "expected": "improve-animations",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the extension from spinner.svg without the dot. Give only the answer.",
+    "expected": "svg",
+    "trigger": false
+  }
+]

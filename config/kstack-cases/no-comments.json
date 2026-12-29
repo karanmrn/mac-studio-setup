@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $no-comments. Cursor lacks the specialist agent. Give the relative file path containing the fallback prompt. Give only the answer, without formatting.",
+    "expected": "references/comment-sicko.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $no-comments. Several accepted findings require a design. Give the one slash command to sketch the shape before implementation. Give only the answer, without formatting.",
+    "expected": "/architect",
+    "trigger": true
+  },
+  {
+    "prompt": "How many slashes start a standard JS line comment? Give a digit. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

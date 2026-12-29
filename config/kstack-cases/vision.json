@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $vision. Give the relative HTML template path for the strategy review artifact. Give only the answer, without formatting.",
+    "expected": "assets/review-template.html",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $vision. If the primary vision file is absent, give the uppercase-stem Markdown filename whose Vision section is used. Give only the answer, without formatting.",
+    "expected": "STRATEGY.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Which year comes immediately after 2030? Give only the answer.",
+    "expected": "2031",
+    "trigger": false
+  }
+]

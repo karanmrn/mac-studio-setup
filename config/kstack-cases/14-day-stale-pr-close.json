@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $14-day-stale-pr-close. An eligible contributor PR is still waiting on its author after 19 days of silence. A bot replied today. Under an 18-day policy, give the closing stamp outcome token. Give only the answer, without formatting.",
+    "expected": "closed-stale-18d",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $14-day-stale-pr-close. An author pushed 21 days ago but replied inline four days ago. How old is the stale clock in days? Give a digit. Give only the answer, without formatting.",
+    "expected": "4",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the issue number from fix/123-banner. Give only the answer.",
+    "expected": "123",
+    "trigger": false
+  }
+]

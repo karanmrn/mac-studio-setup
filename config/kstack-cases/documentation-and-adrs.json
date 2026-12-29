@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $documentation-and-adrs. Before adding a decision, which dotfile can specify the established ADR location? Give only the answer, without formatting.",
+    "expected": ".adr-dir",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $documentation-and-adrs. An existing series uses ADR-003-Cache.rst. Give the next filename for a decision titled Queue following that style. Give only the answer, without formatting.",
+    "expected": "ADR-004-Queue.rst",
+    "trigger": true
+  },
+  {
+    "prompt": "What number follows 9 in decimal? Give only the answer.",
+    "expected": "10",
+    "trigger": false
+  }
+]

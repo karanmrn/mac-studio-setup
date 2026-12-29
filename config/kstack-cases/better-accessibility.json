@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $better-accessibility. An unavailable action must remain in the tab order. Give the complete ARIA attribute assignment with double quotes. Give only the answer, without formatting.",
+    "expected": "aria-disabled=\"true\"",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $better-accessibility. A button is genuinely unavailable and should leave the tab order. Give the native boolean attribute. Give only the answer, without formatting.",
+    "expected": "disabled",
+    "trigger": true
+  },
+  {
+    "prompt": "Spell the key name TAB in lowercase. Give only the answer.",
+    "expected": "tab",
+    "trigger": false
+  }
+]

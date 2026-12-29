@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $better-layout. A leading margin must flip under RTL. Give the logical CSS property. Give only the answer, without formatting.",
+    "expected": "margin-inline-start",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $better-layout. A toolbar button needs trailing padding in both writing directions. Give the logical CSS property. Give only the answer, without formatting.",
+    "expected": "padding-inline-end",
+    "trigger": true
+  },
+  {
+    "prompt": "How many cells are in a 3 by 4 grid? Give only the answer.",
+    "expected": "12",
+    "trigger": false
+  }
+]

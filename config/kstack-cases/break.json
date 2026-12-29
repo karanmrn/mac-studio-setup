@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $break. A Next harness silently loses fixture data crossing the server boundary. Give the directive with double quotes and no semicolon. Give only the answer, without formatting.",
+    "expected": "\"use client\"",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $break. The requested stress test now spans every route at many widths. Give the name of the recommended dedicated skill. Give only the answer, without formatting.",
+    "expected": "viewport-audit",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the second word in line break here? Give only the answer.",
+    "expected": "break",
+    "trigger": false
+  }
+]

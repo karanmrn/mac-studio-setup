@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $host-policy-diagnosis. A Claude skill should be available only on explicit request. Give the precise override value. Give only the answer, without formatting.",
+    "expected": "user-invocable-only",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $host-policy-diagnosis. A Codex skill is discovered but never selected implicitly. Give the dotted YAML policy key to inspect. Give only the answer, without formatting.",
+    "expected": "policy.allow_implicit_invocation",
+    "trigger": true
+  },
+  {
+    "prompt": "Convert the Boolean literal TRUE to lowercase. Give only the answer.",
+    "expected": "true",
+    "trigger": false
+  }
+]

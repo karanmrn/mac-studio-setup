@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $wait-what. Several bounded contexts have separate glossaries. Which exact Markdown map routes the explanation? Give only the answer, without formatting.",
+    "expected": "GLOSSARY-MAP.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $wait-what. Which numbered Simplified Technical English standard should the explanation use? Give the hyphenated identifier. Give only the answer, without formatting.",
+    "expected": "ASD-STE100",
+    "trigger": true
+  },
+  {
+    "prompt": "Spell wait in uppercase. Give only the answer.",
+    "expected": "WAIT",
+    "trigger": false
+  }
+]

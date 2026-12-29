@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $setup-ts-deep-modules. Where does private implementation conventionally live under a package? Give the directory with trailing slash. Give only the answer, without formatting.",
+    "expected": "lib/",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $setup-ts-deep-modules. A package exposes client.ts at its root next to index.ts. Is client.ts public or private? Give one lowercase word. Give only the answer, without formatting.",
+    "expected": "public",
+    "trigger": true
+  },
+  {
+    "prompt": "Remove the extension from package.json. Give only the answer.",
+    "expected": "package",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $poteto-mode. A decision can be settled with a runnable example. Give the relative playbook path to open. Give only the answer, without formatting.",
+    "expected": "playbooks/prototype.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $poteto-mode. An agent kickoff must first direct the worker to read which file in the skill folder? Give just the filename. Give only the answer, without formatting.",
+    "expected": "worker.md",
+    "trigger": true
+  },
+  {
+    "prompt": "How many words are in ready to work? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

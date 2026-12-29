@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $context-engineering. We need only the relevant source files for a fix. Which context level is that? Give a digit. Give only the answer, without formatting.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $context-engineering. The exact compiler diagnostic is missing. Which numbered context level supplies it? Give a digit. Give only the answer, without formatting.",
+    "expected": "4",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the filename stem of Button.tsx. Give only the answer.",
+    "expected": "Button",
+    "trigger": false
+  }
+]

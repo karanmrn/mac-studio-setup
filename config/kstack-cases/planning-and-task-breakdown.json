@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $planning-and-task-breakdown. No task tracker was designated. Give the default relative path for the task checklist. Give only the answer, without formatting.",
+    "expected": "tasks/todo.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $planning-and-task-breakdown. Give the default relative Markdown path for the plan itself. Give only the answer, without formatting.",
+    "expected": "tasks/plan.md",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the last number in the list 5, 8, 13? Give only the answer.",
+    "expected": "13",
+    "trigger": false
+  }
+]

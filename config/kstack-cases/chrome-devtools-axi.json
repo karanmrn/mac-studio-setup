@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $chrome-devtools-axi. This machine has no global install. Give the exact npx invocation to discover available browser commands. Give only the answer, without formatting.",
+    "expected": "npx -y chrome-devtools-axi --help",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $chrome-devtools-axi. The CLI mentions a command called inspect. Give the npx command to check its current flags without executing the operation. Give only the answer, without formatting.",
+    "expected": "npx -y chrome-devtools-axi inspect --help",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the package name from npm install example-lib. Give only the answer.",
+    "expected": "example-lib",
+    "trigger": false
+  }
+]

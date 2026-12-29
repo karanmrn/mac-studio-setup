@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $full-send. A PR has an authorised merge but stale checks. Give the long admin override flag the workflow forbids. Give only the answer, without formatting.",
+    "expected": "--admin",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $full-send. A queue accepted our PR. Is acceptance sufficient evidence to report it merged? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the branch after refs/heads/ in refs/heads/stable? Give only the answer.",
+    "expected": "stable",
+    "trigger": false
+  }
+]

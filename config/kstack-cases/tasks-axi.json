@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $tasks-axi. Give the npx command for a dashboard of the current backlog, with no extra arguments. Give only the answer, without formatting.",
+    "expected": "npx -y tasks-axi",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $tasks-axi. Which full npx invocation lists global flags and available commands? Give only the answer, without formatting.",
+    "expected": "npx -y tasks-axi --help",
+    "trigger": true
+  },
+  {
+    "prompt": "A checklist has seven items and two are ticked. How many remain? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

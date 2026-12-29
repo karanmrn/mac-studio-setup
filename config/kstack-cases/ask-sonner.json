@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ask-sonner. A loading toast must turn into a success in place. What option key identifies the existing toast? Give only the answer, without formatting.",
+    "expected": "id",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ask-sonner. No notifications appear despite valid calls. Give the exact self-closing provider component tag to mount once, including a space before the slash. Give only the answer, without formatting.",
+    "expected": "<Toaster />",
+    "trigger": true
+  },
+  {
+    "prompt": "Which digit ends notification-582? Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

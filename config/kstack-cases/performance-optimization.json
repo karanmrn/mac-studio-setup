@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $performance-optimization. A slow PostgreSQL query needs an actual execution plan. Give the two-word SQL prefix in capitals. Give only the answer, without formatting.",
+    "expected": "EXPLAIN ANALYZE",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $performance-optimization. Give the shared Markdown path for the performance checklist. Give only the answer, without formatting.",
+    "expected": "references/shared/performance-checklist.md",
+    "trigger": true
+  },
+  {
+    "prompt": "What is 5 percent of 200? Give digits. Give only the answer.",
+    "expected": "10",
+    "trigger": false
+  }
+]

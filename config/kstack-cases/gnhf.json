@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $gnhf. We need to check which worker backends this installation supports. Give the exact discovery command. Give only the answer, without formatting.",
+    "expected": "gnhf --help",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $gnhf. Give the flag that selects a worker backend independently of the model ID. Give only the answer, without formatting.",
+    "expected": "--agent",
+    "trigger": true
+  },
+  {
+    "prompt": "In a five-step run interrupted after step two, how many steps remain? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

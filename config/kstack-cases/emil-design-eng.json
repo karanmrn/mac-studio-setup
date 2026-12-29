@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $emil-design-eng. A panel needs coordinated motion across five elements. Which bare skill name handles that scope? Give only the answer, without formatting.",
+    "expected": "choreograph",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $emil-design-eng. Which separate skill handles motion directly driven by the user's finger? Give the bare name. Give only the answer, without formatting.",
+    "expected": "gestures",
+    "trigger": true
+  },
+  {
+    "prompt": "Convert 0.5 to a percentage including the percent sign. Give only the answer.",
+    "expected": "50%",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $sharpen. A task needs sharper success criteria. How many preparatory questions or checks precede its rewrite? Give a digit. Give only the answer, without formatting.",
+    "expected": "4",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $sharpen. A choice can be settled experimentally. Which single verb should the rewritten prompt use to request a working trial? Give only the answer, without formatting.",
+    "expected": "prototype",
+    "trigger": true
+  },
+  {
+    "prompt": "Count the letters in deeper. Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

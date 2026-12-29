@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $security-and-hardening. A session cookie must stay inaccessible to client JavaScript. Give the camelCase cookie option name. Give only the answer, without formatting.",
+    "expected": "httpOnly",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $security-and-hardening. Give the relative path to the shared defensive security checklist. Give only the answer, without formatting.",
+    "expected": "references/shared/security-checklist.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the lowercase form of HTTPS. Give only the answer.",
+    "expected": "https",
+    "trigger": false
+  }
+]

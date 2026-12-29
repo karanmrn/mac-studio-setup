@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $pr. A change permanently discards records. Give the hyphenated Door value used in the PR template. Give only the answer, without formatting.",
+    "expected": "one-way",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $pr. Which two-word section heading contains that rollback judgement? Match capitalisation without Markdown. Give only the answer, without formatting.",
+    "expected": "Merge Danger",
+    "trigger": true
+  },
+  {
+    "prompt": "Give the initials of Pull Request in uppercase. Give only the answer.",
+    "expected": "PR",
+    "trigger": false
+  }
+]

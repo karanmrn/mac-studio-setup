@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $babysit-pr. All current findings have been handled in T3. Which tool waits for the PR now? Give its identifier. Give only the answer, without formatting.",
+    "expected": "watch_pull_request",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $babysit-pr. Before handing back a watched PR, which T3 tool ends monitoring? Give its identifier. Give only the answer, without formatting.",
+    "expected": "unwatch_pull_request",
+    "trigger": true
+  },
+  {
+    "prompt": "Count the uppercase letters in GitHub. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

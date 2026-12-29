@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $migrate-to-shoehorn. A test needs a partial fixture whose provided fields still type-check. Give the helper with empty parentheses. Give only the answer, without formatting.",
+    "expected": "fromPartial()",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $migrate-to-shoehorn. An error test intentionally sends invalid data. Which helper permits it while retaining autocomplete? Include empty parentheses. Give only the answer, without formatting.",
+    "expected": "fromAny()",
+    "trigger": true
+  },
+  {
+    "prompt": "Give the TypeScript extension of sample.ts without a dot. Give only the answer.",
+    "expected": "ts",
+    "trigger": false
+  }
+]

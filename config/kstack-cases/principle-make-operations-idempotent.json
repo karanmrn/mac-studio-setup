@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-make-operations-idempotent. A crash may leave a partially written config. After writing to a temporary path, what single filesystem operation publishes it? Give only the answer, without formatting.",
+    "expected": "rename",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-make-operations-idempotent. A retry depends on leftovers from a prior run. What one-word kind of step should be added before continuing? Give only the answer, without formatting.",
+    "expected": "reconciliation",
+    "trigger": true
+  },
+  {
+    "prompt": "If an operation is invoked twice per hour for three hours, how many invocations occur? Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

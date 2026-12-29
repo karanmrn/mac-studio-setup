@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $viewport-audit. Give the starting phone width for the application sweep in pixels as digits. Give only the answer, without formatting.",
+    "expected": "320",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $viewport-audit. Which exact version command checks whether the first-choice browser CLI is available? Give only the answer, without formatting.",
+    "expected": "agent-browser --version",
+    "trigger": true
+  },
+  {
+    "prompt": "What number is greater, 768 or 390? Give only the answer.",
+    "expected": "768",
+    "trigger": false
+  }
+]

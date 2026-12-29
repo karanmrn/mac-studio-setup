@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $better-writing. A label renders in uppercase because of a CSS transform. Which named skill owns that visual issue? Give only the answer, without formatting.",
+    "expected": "better-typography",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $better-writing. A new error message reads well but the screen reader never announces it. Which named skill owns the markup fix? Give only the answer, without formatting.",
+    "expected": "better-accessibility",
+    "trigger": true
+  },
+  {
+    "prompt": "Count the words in Save a copy. Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

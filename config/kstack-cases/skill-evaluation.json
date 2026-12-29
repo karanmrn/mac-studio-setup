@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $skill-evaluation. A judge prefers whichever side appears first. After swapping the order, what plural outcome should these flips count as? Give only the answer, without formatting.",
+    "expected": "ties",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $skill-evaluation. A required baseline was unavailable. Give the one-word lowercase verdict for missing evidence. Give only the answer, without formatting.",
+    "expected": "inconclusive",
+    "trigger": true
+  },
+  {
+    "prompt": "Two arms each have six trials. How many trials in total? Give only the answer.",
+    "expected": "12",
+    "trigger": false
+  }
+]

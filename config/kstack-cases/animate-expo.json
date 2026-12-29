@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $animate-expo. A sheet follows a finger continuously. Which Reanimated hook holds its changing position off React state? Give the hook name. Give only the answer, without formatting.",
+    "expected": "useSharedValue",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $animate-expo. A toggle just changes colour between two states. Name the camelCase style key that selects which property transitions. Give only the answer, without formatting.",
+    "expected": "transitionProperty",
+    "trigger": true
+  },
+  {
+    "prompt": "What platform is named in the filename Button.ios.tsx? Preserve case. Give only the answer.",
+    "expected": "ios",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $why. The record is silent about a rationale I deduced. What plural noun should label my own deductions? Give only the answer, without formatting.",
+    "expected": "inferences",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $why. The actual question concerns runtime behaviour rather than historical choices. Give the bare sibling skill name. Give only the answer, without formatting.",
+    "expected": "how",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the last letter of why? Give only the answer.",
+    "expected": "y",
+    "trigger": false
+  }
+]

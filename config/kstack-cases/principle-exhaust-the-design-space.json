@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-exhaust-the-design-space. A novel interaction has no precedent. What maximum number of competing prototypes does the guide suggest? Give a digit. Give only the answer, without formatting.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-exhaust-the-design-space. The difference is the feel of dragging. How should we compare the prototypes? Give the three-word spatial phrase. Give only the answer, without formatting.",
+    "expected": "side by side",
+    "trigger": true
+  },
+  {
+    "prompt": "A gallery has four designs per row. How many designs in two rows? Give only the answer.",
+    "expected": "8",
+    "trigger": false
+  }
+]

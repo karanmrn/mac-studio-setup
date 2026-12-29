@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $skill-install-verification. I need to record a custom installation before upgrading. Give the verifier subcommand that creates the baseline. Give only the answer, without formatting.",
+    "expected": "snapshot",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $skill-install-verification. Which long flag marks a sibling as mandatory during the preservation check? Give only the answer, without formatting.",
+    "expected": "--require",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the directory name immediately before check.py in tools/check.py. Give only the answer.",
+    "expected": "tools",
+    "trigger": false
+  }
+]

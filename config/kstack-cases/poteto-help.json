@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $poteto-help. We need a repeatable way for agents to drive the app. Give the suggested creation slash command. Give only the answer, without formatting.",
+    "expected": "/create-verification-skill",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $poteto-help. A race is hard to reach with ordinary tests. Give the distinct slash command for creating a formal check. Give only the answer, without formatting.",
+    "expected": "/create-formal-verification-skill",
+    "trigger": true
+  },
+  {
+    "prompt": "Spell help backwards in lowercase. Give only the answer.",
+    "expected": "pleh",
+    "trigger": false
+  }
+]

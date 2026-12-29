@@ -206,6 +206,7 @@ class KstackSyncTest(unittest.TestCase):
         script = self.seed / 'scripts/kstack.py'
         script.parent.mkdir(exist_ok=True)
         script.write_text(KSTACK_STUB.format(version=version, status=status))
+        (self.seed / 'kstack.json').write_text('{"skills":[{"name":"implement"}],"optional":[]}')
         git('add', '-A', cwd=self.seed)
         git('commit', '-q', '-m', f'v{version}', cwd=self.seed)
         git('push', '-q', 'origin', 'master', cwd=self.seed)
@@ -240,6 +241,7 @@ class KstackSyncTest(unittest.TestCase):
         self.assertLess(log.index('version 1 args sync'), log.index('Daily kstack comparison'))
         notices = self.home / 'notifications'
         self.assertIn('--project kstack', notices.read_text())
+        self.assertIn('case gaps 0', notices.read_text())
         notices.unlink()
         self.run_update('--dry-run')
         self.assertFalse(notices.exists())

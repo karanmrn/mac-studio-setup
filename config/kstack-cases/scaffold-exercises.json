@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $scaffold-exercises. Give the folder name for exercise 3 in section 2 titled search, omitting a trailing slash. Give only the answer, without formatting.",
+    "expected": "02.03-search",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $scaffold-exercises. Which exact pnpm lint command validates the course before committing? Give only the answer, without formatting.",
+    "expected": "pnpm ai-hero-cli internal lint",
+    "trigger": true
+  },
+  {
+    "prompt": "How many lessons are left if four of nine are done? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

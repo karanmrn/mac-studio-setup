@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $how. When explaining a subsystem in Cursor, give the precise subagent_type value with its original case. Give only the answer, without formatting.",
+    "expected": "generalPurpose",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $how. In OpenCode what subagent_type does the same explanation use? Give only the answer, without formatting.",
+    "expected": "general",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the word between one and three in one two three. Give only the answer.",
+    "expected": "two",
+    "trigger": false
+  }
+]

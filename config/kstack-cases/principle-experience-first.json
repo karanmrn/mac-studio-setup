@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-experience-first. Which is the target when choosing between a convenient implementation and a delightful user outcome? Reply convenience or delight. Give only the answer, without formatting.",
+    "expected": "delight",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-experience-first. The design improves the customer flow but imposes hidden complexity on the next maintainer. Does that engineer also count as a user? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "yes",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the last word of user experience. Give only the answer.",
+    "expected": "experience",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $review-evidence-reconciliation. A successful test belongs to the previous revision. Give the lower-case evidence status. Give only the answer, without formatting.",
+    "expected": "stale",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $review-evidence-reconciliation. The tested revision is missing and cannot be reconstructed. Give the lowercase match status. Give only the answer, without formatting.",
+    "expected": "unknown",
+    "trigger": true
+  },
+  {
+    "prompt": "How many records have IDs between 8 and 10 inclusive? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

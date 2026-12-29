@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $better-interface. A fully inspected diff has only pre-existing findings. Give the exact verdict label. Give only the answer, without formatting.",
+    "expected": "Approve",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $better-interface. The review concerns a patch against a base revision. Which bare skill name handles the change first? Give only the answer, without formatting.",
+    "expected": "interface-review",
+    "trigger": true
+  },
+  {
+    "prompt": "Two of six comments are resolved. How many remain? Give only the answer.",
+    "expected": "4",
+    "trigger": false
+  }
+]

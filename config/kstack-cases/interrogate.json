@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $interrogate. None of the reviewers' hypotheses could be demonstrated by a run. Give the exact three-word lowercase findings text. Give only the answer, without formatting.",
+    "expected": "no verified findings",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $interrogate. Under which one-word capitalised report heading should the per-adversary rejection counts go? Give only the answer, without formatting.",
+    "expected": "Dropped",
+    "trigger": true
+  },
+  {
+    "prompt": "Of eight claims, five were checked. How many are unchecked? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

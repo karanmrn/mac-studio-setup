@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $resolving-merge-conflicts. A conflict is hard to reconcile. Which double-dash exit flag is explicitly ruled out? Give only the answer, without formatting.",
+    "expected": "--abort",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $resolving-merge-conflicts. Two hunks have compatible goals. How many of the two intents should the resolution preserve? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the extension of conflict.patch without the dot. Give only the answer.",
+    "expected": "patch",
+    "trigger": false
+  }
+]

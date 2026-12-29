@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $post-jump. The observed social post includes a verified status. Give the dotted field for this boolean. Give only the answer, without formatting.",
+    "expected": "post.verified",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $post-jump. Which dotted field holds the visible author's display name, distinct from their handle? Give only the answer, without formatting.",
+    "expected": "post.author",
+    "trigger": true
+  },
+  {
+    "prompt": "How many characters are in the handle demo, excluding any prefix? Give only the answer.",
+    "expected": "4",
+    "trigger": false
+  }
+]

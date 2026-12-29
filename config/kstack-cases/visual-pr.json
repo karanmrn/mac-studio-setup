@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $visual-pr. The change has no special considerations. Give the precise Markdown bullet including punctuation. Give only the answer, without formatting.",
+    "expected": "- None.",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $visual-pr. No task directory exists for PR 81. Give the fallback relative description path. Give only the answer, without formatting.",
+    "expected": ".humanlayer/tasks/pr-81/description.md",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the second digit of 81? Give only the answer.",
+    "expected": "1",
+    "trigger": false
+  }
+]

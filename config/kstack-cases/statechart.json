@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $statechart. Which exact Mermaid diagram declaration should render a state model? Give only the answer, without formatting.",
+    "expected": "stateDiagram-v2",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $statechart. Give the XState v5 import path for generating candidate paths. Give only the answer, without formatting.",
+    "expected": "xstate/graph",
+    "trigger": true
+  },
+  {
+    "prompt": "Count transitions in A to B to C. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

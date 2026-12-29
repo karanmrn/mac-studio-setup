@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $takeover. An inherited patch needs updating against its intended base. Give the recommended bare skill name. Give only the answer, without formatting.",
+    "expected": "modernize",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $takeover. The requested finish includes filing a pull request. Which bare skill name owns publication? Give only the answer, without formatting.",
+    "expected": "file-pr",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the first word in original branch. Give only the answer.",
+    "expected": "original",
+    "trigger": false
+  }
+]

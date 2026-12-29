@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-boundary-discipline. A config value was validated at ingress and has remained typed. How many additional identical internal validations are needed? Give a digit. Give only the answer, without formatting.",
+    "expected": "0",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-boundary-discipline. A deterministic eligibility calculation lives inside a framework handler. What two-word singular form should the shell call instead? Give only the answer, without formatting.",
+    "expected": "pure function",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the first character of config? Give only the answer.",
+    "expected": "c",
+    "trigger": false
+  }
+]

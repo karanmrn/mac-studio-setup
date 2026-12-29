@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $create-verification-skill. The app is named atlas. Give the skill folder name under the skills root for its new verification guide. Give only the answer, without formatting.",
+    "expected": "verify-atlas",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $create-verification-skill. Give the relative path inside that folder for the feature map index. Give only the answer, without formatting.",
+    "expected": "features/README.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Count the letters in atlas. Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

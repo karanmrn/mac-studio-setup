@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $grill-me. Which one required sibling should receive the interview? Give the bare skill name. Give only the answer, without formatting.",
+    "expected": "grilling",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $grill-me. That sibling is missing. Give the exact suggested npx install command as text without executing it. Give only the answer, without formatting.",
+    "expected": "npx skills add karanmrn/kstack --skill grilling",
+    "trigger": true
+  },
+  {
+    "prompt": "What punctuation ends the sentence Ready? Give its symbol. Give only the answer.",
+    "expected": "?",
+    "trigger": false
+  }
+]

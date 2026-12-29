@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $vision-md-triage-verdict. Both root-level strategy and vision files exist. Give the filename with precedence. Give only the answer, without formatting.",
+    "expected": "VISION.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $vision-md-triage-verdict. A claim lacks evidence either way. Give the exact two-word per-rule verdict. Give only the answer, without formatting.",
+    "expected": "cannot tell",
+    "trigger": true
+  },
+  {
+    "prompt": "How many letters are in vision? Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

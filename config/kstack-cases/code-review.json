@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $code-review. The fixed review point is main. Give the exact working-tree diff command that uses its common ancestor. Give only the answer, without formatting.",
+    "expected": "git diff --merge-base main",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $code-review. A spec may be implemented in files Git has never tracked. Give the full listing command excluding ignored files. Give only the answer, without formatting.",
+    "expected": "git ls-files --others --exclude-standard",
+    "trigger": true
+  },
+  {
+    "prompt": "In HEAD~5 what is the numeric offset? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

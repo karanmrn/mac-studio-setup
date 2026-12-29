@@ -1,5 +1,7 @@
 """Use a real Git graph and offline evaluator and board substitutes."""
+import json
 import os
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -24,6 +26,7 @@ class Daily(unittest.TestCase):
                         GIT_AUTHOR_NAME='test', GIT_AUTHOR_EMAIL='test@example.org',
                         GIT_COMMITTER_NAME='test', GIT_COMMITTER_EMAIL='test@example.org')
         self.git('init','-q','-b','master')
+        self.catalogue(['implement'], ['animate'])
         self.commit('implement','before')
         self.base = self.git('rev-parse','HEAD')
         self.git('update-ref','refs/remotes/origin/master',self.base)
@@ -31,7 +34,7 @@ class Daily(unittest.TestCase):
         self.stub('kstack-check', f'''test ! -e skills || exit 80
 echo "$*" >> "{self.calls}"
 if [ "$3" = plan ]; then
- git diff --name-only "$2" HEAD | cut -d/ -f1-2 | sort -u | sed "s/^/Required: evaluate /"
+ git diff --name-only "$2" HEAD -- skills/ | cut -d/ -f1-2 | sort -u | sed "s/^/Required: evaluate /"
 elif [ "$3" = evaluate ]; then
  echo 'PRIVATE INPUT'
  if [ "$STOP_ON" = "$4" ]; then kill -KILL "$PPID"; exit 3; fi
@@ -48,6 +51,82 @@ else exit 90; fi''')
         driver = self.home/'.local/share/kstack-check/codex-driver.py'
         driver.parent.mkdir(parents=True)
         driver.write_text('# offline')
+
+    def catalogue(self, core, optional):
+        def names(group):
+            return [dict(name=n) for n in group]
+
+        (self.repo/'kstack.json').write_text(json.dumps(dict(skills=names(core), optional=names(optional))))
+        self.git('add', 'kstack.json')
+
+    def test_offline_check_uses_committed_core_and_optional_without_model_or_board(self):
+        self.catalogue(['implement', 'missing-core'], ['missing-optional'])
+        tip = self.commit('implement','new')
+        self.git('update-ref','refs/remotes/origin/master',tip)
+        (self.repo/'kstack.json').unlink()
+        r = self.job('--check-cases')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('missing-core', r.stdout)
+        self.assertIn('missing-optional', r.stdout)
+        self.assertNotIn('implement', r.stdout)
+        self.assertFalse(self.calls.exists())
+        self.assertFalse(self.board.exists())
+        self.git('update-ref','refs/remotes/origin/master',self.base)
+        self.assertEqual(self.job('--check-cases').returncode, 0)
+
+    def test_daily_reports_missing_optional_even_without_a_skill_diff(self):
+        self.catalogue(['implement'], ['private-new-name'])
+        self.git('commit', '-qm', 'pin')
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        self.assertNotEqual(self.job().returncode, 0)
+        self.assertIn('case gaps 1', self.board.read_text())
+        self.assertNotIn('private-new-name', self.board.read_text())
+        self.assertNotIn(' evaluate ', self.calls.read_text())
+
+    def test_invalid_cases_cannot_reach_a_model(self):
+        job = runpy.run_path(str(JOB))
+        evaluate = job['evaluate']
+        evaluate.__globals__['CASES'] = self.home
+        (self.home/'implement.json').write_text('[{"prompt":"incomplete"}]')
+        self.assertEqual(evaluate(None, None, 'skills/implement', None, None), 'uncovered')
+
+    def test_new_skill_uses_its_dedicated_cases(self):
+        sha = self.commit('ahoy','new')
+        self.git('update-ref','refs/kstack/pending/'+sha,sha)
+        self.assertEqual(self.job().returncode,0)
+        self.assertIn('config/kstack-cases/ahoy.json', self.calls.read_text())
+        self.assertIn('held 1',self.board.read_text())
+
+    def test_mistyped_offline_check_never_runs_the_daily_job(self):
+        for args in (('--check-case',), ('--check-cases', '--retry-manual')):
+            self.assertNotEqual(self.job(*args).returncode, 0)
+        self.assertFalse(self.calls.exists())
+        self.assertFalse(self.board.exists())
+
+    def test_invalid_catalogue_cannot_pass_offline(self):
+        for group in (['../implement'], ['animate'], [None]):
+            self.catalogue(group, ['animate'])
+            self.git('commit', '-qm', 'invalid catalogue')
+            self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+            self.assertNotEqual(self.job('--check-cases').returncode, 0)
+        self.assertFalse(self.calls.exists())
+        self.assertFalse(self.board.exists())
+
+    def test_dedicated_tasks_match_the_driver_contract(self):
+        valid = runpy.run_path(str(JOB))['valid_cases']
+        sets = JOB.parents[1]/'config/kstack-cases'
+        for path in sets.glob('*.json'):
+            self.assertTrue(valid(path.stem, path), path.name)
+        path = self.home/'demo.json'
+        a,b,c = json.loads((sets/'implement.json').read_text())
+        for rows in ([a,b], [a,c], [a,a,c], [a,b,dict(c,trigger=0)], [a,b,dict(c,expected=' ')],
+                     [a,b,dict(c,prompt='Use $implement')], [a,dict(b,prompt='Use $implement-spec.'),c],
+                     [a,b,None], {}, []):
+            path.write_text(json.dumps(rows))
+            self.assertFalse(valid('implement',path), rows)
+        path.write_text('[')
+        self.assertFalse(valid('implement',path))
+        self.assertFalse(valid('implement',self.home/'missing'))
 
     def stub(self, name, code):
         f = self.bin/name

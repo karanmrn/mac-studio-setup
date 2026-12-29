@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $state-machine. A throwaway page needs to select the active product state. Give the exact query parameter key. Give only the answer, without formatting.",
+    "expected": "__state",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $state-machine. Next loses fixture data across the server boundary. Give the client directive in double quotes without a semicolon. Give only the answer, without formatting.",
+    "expected": "\"use client\"",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the value of tab in ?tab=history? Give only the answer.",
+    "expected": "history",
+    "trigger": false
+  }
+]

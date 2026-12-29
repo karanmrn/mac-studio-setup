@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $triage. A report is waiting for reproduction steps from its author. Give the exact triage label. Give only the answer, without formatting.",
+    "expected": "needs-info",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $triage. The reporter then supplies the missing details. Which label does the issue return to? Give only the answer, without formatting.",
+    "expected": "needs-triage",
+    "trigger": true
+  },
+  {
+    "prompt": "Which digits follow the hash in #219? Give only the answer.",
+    "expected": "219",
+    "trigger": false
+  }
+]

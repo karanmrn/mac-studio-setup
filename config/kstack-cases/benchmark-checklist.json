@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $benchmark-checklist. Two builds need an alternating benchmark. What minimum number of runs does each side need? Give a digit. Give only the answer, without formatting.",
+    "expected": "5",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $benchmark-checklist. A gap is smaller than run-to-run noise. Give the exact three-word conclusion about the difference in lowercase. Give only the answer, without formatting.",
+    "expected": "no measurable difference",
+    "trigger": true
+  },
+  {
+    "prompt": "Convert 2 seconds to milliseconds. Give the integer. Give only the answer.",
+    "expected": "2000",
+    "trigger": false
+  }
+]

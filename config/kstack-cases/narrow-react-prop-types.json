@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $narrow-react-prop-types. Every live caller supplies onSelect. Rewrite onSelect?.(item) as a required call without a semicolon. Give only the answer, without formatting.",
+    "expected": "onSelect(item)",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $narrow-react-prop-types. Give the relative reference path for the CI agent response template. Give only the answer, without formatting.",
+    "expected": "references/response-template.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Which is the first identifier in foo(bar)? Give only the answer.",
+    "expected": "foo",
+    "trigger": false
+  }
+]

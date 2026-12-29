@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $lavish. What exact npx command lists the available artifact playbook IDs? Give only the answer, without formatting.",
+    "expected": "npx -y lavish-axi playbook",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $lavish. Give the npx command for checking the current reply command syntax. Give only the answer, without formatting.",
+    "expected": "npx -y lavish-axi reply --help",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the last word from edit this title. Give only the answer.",
+    "expected": "title",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $show-me-your-work. One effort is running. Give the default filename for its private decision log. Give only the answer, without formatting.",
+    "expected": "decisions.tsv",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $show-me-your-work. Several efforts now overlap. Give the relative audit log path for a task with slug search. Give only the answer, without formatting.",
+    "expected": ".audit/search.tsv",
+    "trigger": true
+  },
+  {
+    "prompt": "How many columns are in a row with fields name, time and status? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

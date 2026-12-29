@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $improve-claude-md. A conditional CLAUDE rule needs a wrapper. Give the exact opening tag using condition as the placeholder and double quotes. Give only the answer, without formatting.",
+    "expected": "<important if=\"condition\">",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $improve-claude-md. Five build commands have different usage frequencies. How many conditional blocks should hold their commands table? Give a digit. Give only the answer, without formatting.",
+    "expected": "1",
+    "trigger": true
+  },
+  {
+    "prompt": "Which file sorts first, A.md or Z.md? Give only the answer.",
+    "expected": "A.md",
+    "trigger": false
+  }
+]
