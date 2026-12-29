@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 HOME = Path.home()
 STATE = HOME/'.local/state/kstack-daily'
@@ -24,27 +25,46 @@ def git(repo, *args):
                                    timeout=60).strip()
 
 
-def store(path, text):
-    tmp = path.with_suffix('.tmp')
-    tmp.write_text(text)
-    tmp.replace(path)
+JOURNAL = STATE/'journal.json'
+ERRORS = (OSError, subprocess.SubprocessError, ValueError)
 
 
-def proposals(repo, master):
-    previous = STATE/'master'
-    if previous.exists():
-        base = previous.read_text()
-    else:
-        history = git(repo, 'rev-list', '--first-parent', '--max-count=2', master).splitlines()
-        base = history[-1]
-    if base != master:
-        if git(repo, 'merge-base', base, master) != base:
-            raise ValueError('Inspect the rewritten default branch.')
-        yield base, master
-    refs = git(repo, 'for-each-ref', '--no-merged='+master, '--format=%(objectname)',
-               'refs/kstack/pending/', 'refs/remotes/origin/kstack-sync/')
+def save(state):
+    tmp = JOURNAL.with_suffix('.tmp')
+    tmp.write_text(json.dumps(state))
+    tmp.replace(JOURNAL)
+
+
+def discover(repo, master, state):
+    incomplete = 0
+    queue = state['queue']
+    try:
+        previous = state.get('master')
+        if not previous:
+            previous = git(repo, 'rev-list', '--first-parent', '--max-count=2', master).splitlines()[-1]
+        if previous != master:
+            if git(repo, 'merge-base', previous, master) != previous:
+                raise ValueError('Inspect the rewritten default branch.')
+            if [previous, master] not in queue:
+                queue.append([previous, master])
+        state['master'] = master
+    except ERRORS:
+        incomplete += 1
+    save(state)
+    try:
+        refs = git(repo, 'for-each-ref', '--no-merged='+master, '--format=%(objectname)',
+                   'refs/kstack/pending/', 'refs/remotes/origin/kstack-sync/')
+    except ERRORS:
+        return incomplete + 1
     for head in sorted(set(refs.splitlines())):
-        yield git(repo, 'merge-base', master, head), head
+        try:
+            pair = [git(repo, 'merge-base', master, head), head]
+            if pair not in queue:
+                queue.append(pair)
+        except ERRORS:
+            incomplete += 1
+    save(state)
+    return incomplete
 
 
 def evaluate(work, base, name, scratch):
@@ -74,13 +94,14 @@ def evaluate(work, base, name, scratch):
     return 'held' if result.returncode else 'passed'
 
 
-def compare(repo, base, head, counts):
+def compare(repo, base, head, state, deadline):
+    incomplete = 0
     with tempfile.TemporaryDirectory(dir=STATE) as folder:
         scratch = Path(folder)
         work = scratch/'source'
         git(repo, 'clone', '-q', '--no-checkout', '--shared', '--', str(repo), str(work))
         git(work, 'update-ref', '--no-deref', 'HEAD', head)
-        plan = subprocess.check_output([CHECK, '--base', base, 'plan'], cwd=work, text=True,
+        plan = subprocess.check_output([CHECK, '--base', base, 'plan'], cwd=work, text=True, timeout=60,
                                        env=dict(os.environ, HOME=str(STATE/'lab')), stderr=subprocess.PIPE)
         for line in plan.splitlines():
             if not line.startswith('Required: evaluate '):
@@ -93,48 +114,67 @@ def compare(repo, base, head, counts):
                            CASES/(Path(name).name+'.json')]:
                 if source.is_file():
                     key.update(hashlib.sha256(source.read_bytes()).digest())
-            receipt = STATE/'results'/key.hexdigest()
-            if receipt.exists():
+            receipt = key.hexdigest()
+            if receipt in state['results']:
                 continue
-            outcome = evaluate(work, base, name, scratch)
-            counts[outcome] += 1
-            if outcome != 'incomplete':
-                store(receipt, json.dumps(dict(base=base, head=head, skill=name, outcome=outcome)))
+            if time.monotonic() >= deadline:
+                return incomplete + 1
+            try:
+                outcome = evaluate(work, base, name, scratch)
+            except ERRORS:
+                outcome = 'incomplete'
+            if outcome == 'incomplete':
+                incomplete += 1
+                continue
+            state['results'][receipt] = dict(base=base, head=head, skill=name, outcome=outcome)
+            state['unreported'][outcome] += 1
+            save(state)
+    return incomplete
 
 
-def flush(repo):
-    for path in sorted((STATE/'outbox').glob('*.txt')):
+def flush(repo, state):
+    while state['outbox']:
         subprocess.run([HOME/'.local/bin/project-board', 'note', '--project', 'kstack', '--agent', 'agent',
-                        path.read_text()], cwd=repo, timeout=45, check=True, capture_output=True)
-        path.unlink()
+                        state['outbox'][0]], cwd=repo, timeout=45, check=True, capture_output=True)
+        state['outbox'].pop(0)
+        save(state)
 
 
 def main(repo):
     os.umask(0o077)
-    for name in ('lab','results','outbox'):
-        (STATE/name).mkdir(parents=True, exist_ok=True)
+    (STATE/'lab').mkdir(parents=True, exist_ok=True)
     with (STATE/'lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        flush(repo)
-        counts = Counter()
+        deadline = time.monotonic() + 48 * 60
+        state = json.loads(JOURNAL.read_text()) if JOURNAL.exists() else dict(queue=[], results={}, outbox=[])
+        counts = state['unreported'] = Counter(state.get('unreported', {}))
         master = git(repo, 'rev-parse', '--verify', 'refs/remotes/origin/master^{commit}')
-        try:
-            for base, head in proposals(repo, master):
-                compare(repo, base, head, counts)
-        except (OSError, subprocess.SubprocessError, ValueError):
-            counts['incomplete'] += 1
+        incomplete = discover(repo, master, state)
+        for pair in state['queue'].copy():
+            if time.monotonic() >= deadline:
+                incomplete += 1
+                continue
+            try:
+                failed = compare(repo, *pair, state, deadline)
+            except ERRORS:
+                failed = 1
+            if failed:
+                incomplete += failed
+            else:
+                state['queue'].remove(pair)
+                save(state)
         day = date.today().isoformat()
-        status = ', '.join(f'{key} {counts[key]}' for key in ('passed','held','uncovered','incomplete'))
-        message = f'Daily kstack comparison {day} at {master[:10]}. {status}. No automatic approval or merge.'
-        if counts or not (STATE/'reported').exists() or (STATE/'reported').read_text() != day:
-            store(STATE/'outbox'/(day+'.txt'), message)
-            flush(repo)
-            store(STATE/'reported', day)
+        status = ', '.join(f'{key} {counts[key]}' for key in ('passed','held','uncovered'))
+        message = (f'Daily kstack comparison {day} at {master[:10]}. {status}, incomplete {incomplete}. '
+                   'No automatic approval or merge.')
+        if counts or incomplete or state.get('reported') != day:
+            state['outbox'].append(message)
+            state['unreported'] = {}
+            state['reported'] = day
+            save(state)
+        flush(repo, state)
         print(message)
-        if counts['incomplete']:
-            return 1
-        store(STATE/'master', master)
-        return 0
+        return int(bool(incomplete))
 
 
 if __name__ == '__main__':

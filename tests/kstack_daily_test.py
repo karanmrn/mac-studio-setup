@@ -34,6 +34,7 @@ if [ "$3" = plan ]; then
  git diff --name-only "$2" HEAD | cut -d/ -f1-2 | sort -u | sed "s/^/Required: evaluate /"
 elif [ "$3" = evaluate ]; then
  echo 'PRIVATE INPUT'
+ if [ "$STOP_ON" = "$4" ]; then kill -KILL "$PPID"; exit 3; fi
  test "$FAIL_MODEL" != 1 || exit 2
  echo 'kstack-check: no improvement over current' >&2
  exit 1
@@ -93,6 +94,37 @@ else exit 90; fi''')
         self.assertEqual(self.job().returncode,0)
         self.assertIn('incomplete 1',self.board.read_text())
         self.assertIn('held 1',self.board.read_text())
+
+    def test_interrupted_first_run_resumes_after_master_moves(self):
+        self.commit('domain-modeling','new')
+        self.commit('implement','changed')
+        tip = self.git('rev-parse','HEAD')
+        self.git('update-ref','refs/remotes/origin/master',tip)
+        self.git('update-ref','refs/kstack/pending/'+tip,tip)
+        self.assertNotEqual(self.job(STOP_ON='skills/implement').returncode,0)
+        advanced = self.commit('greploop','later')
+        self.git('update-ref','refs/remotes/origin/master',advanced)
+        self.assertEqual(self.job().returncode,0)
+        self.assertEqual(self.calls.read_text().count('evaluate skills/implement'),2)
+        self.assertIn('evaluate skills/greploop',self.calls.read_text())
+
+    def test_a_finished_result_survives_interruption_before_the_report(self):
+        self.commit('domain-modeling','new')
+        sha = self.commit('implement','after')
+        self.git('update-ref','refs/kstack/pending/'+sha,sha)
+        self.assertNotEqual(self.job(STOP_ON='skills/implement').returncode,0)
+        self.assertEqual(self.job().returncode,0)
+        self.assertEqual(self.calls.read_text().count('evaluate skills/domain-modeling'),1)
+        self.assertIn('held 2',self.board.read_text())
+
+    def test_unrelated_history_does_not_prevent_another_comparison(self):
+        unrelated = self.git('commit-tree','HEAD^{tree}','-m','unrelated')
+        self.git('update-ref','refs/kstack/pending/'+unrelated,unrelated)
+        sha = self.commit('implement','after')
+        self.git('update-ref','refs/remotes/origin/kstack-sync/topic',sha)
+        self.assertNotEqual(self.job().returncode,0)
+        self.assertIn('held 1',self.board.read_text())
+        self.assertIn('incomplete 1',self.board.read_text())
 
 if __name__ == '__main__':
     unittest.main()
