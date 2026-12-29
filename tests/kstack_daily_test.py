@@ -160,6 +160,20 @@ else exit 90; fi''')
         self.assertIn('held 1',self.board.read_text())
         self.assertEqual(self.git('for-each-ref','refs/kstack-daily/'),'')
 
+    def test_rewritten_master_uses_its_shared_ancestor_then_advances(self):
+        first = self.commit('implement','first')
+        self.git('update-ref','refs/remotes/origin/master',first)
+        self.assertEqual(self.job().returncode,0)
+        self.git('switch','-qd',self.base)
+        replacement = self.commit('greploop','rewrite')
+        self.git('update-ref','refs/remotes/origin/master',replacement)
+        self.assertEqual(self.job().returncode,0)
+        later = self.commit('domain-modeling','next')
+        self.git('update-ref','refs/remotes/origin/master',later)
+        self.assertEqual(self.job().returncode,0)
+        self.assertIn('--base '+self.base+' evaluate skills/greploop',self.calls.read_text())
+        self.assertIn('--base '+replacement+' evaluate skills/domain-modeling',self.calls.read_text())
+
     def test_unrelated_history_does_not_prevent_another_comparison(self):
         unrelated = self.git('commit-tree','HEAD^{tree}','-m','unrelated')
         self.git('update-ref','refs/kstack/pending/'+unrelated,unrelated)

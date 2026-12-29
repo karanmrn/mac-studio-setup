@@ -56,14 +56,20 @@ def discover(repo, master, state):
     queue = state['queue']
     try:
         previous = state.get('master')
+        if previous and previous != master:
+            try:
+                previous = git(repo, 'merge-base', previous, master)
+            except subprocess.CalledProcessError as error:
+                if error.returncode not in (1, 128):
+                    raise
+                # Missing or unrelated baseline. Report the gap, then resume.
+                previous = None
+                incomplete += 1
         if not previous:
             previous = git(repo, 'rev-list', '--first-parent', '--max-count=2', master).splitlines()[-1]
-        if previous != master:
-            if git(repo, 'merge-base', previous, master) != previous:
-                raise ValueError('Inspect the rewritten default branch.')
-            if [previous, master] not in queue:
-                pin(repo, [previous, master])
-                queue.append([previous, master])
+        if previous != master and [previous, master] not in queue:
+            pin(repo, [previous, master])
+            queue.append([previous, master])
         state['master'] = master
     except ERRORS:
         incomplete += 1
@@ -85,7 +91,7 @@ def discover(repo, master, state):
     return incomplete
 
 
-def evaluate(work, base, name, scratch):
+def evaluate(work, base, name, scratch, lock):
     if not re.fullmatch(r'skills/[a-z0-9][a-z0-9-]*', name):
         return 'uncovered'
     skill = name.split('/')[1]
@@ -103,7 +109,8 @@ def evaluate(work, base, name, scratch):
         driver = Path(__file__).with_name('kstack-report-driver.py').resolve()
     command = [CHECK, '--base', base, 'evaluate', name, '--cases', cases, '--model', MODEL, '--driver', driver]
     limit = max(1, min(600, int(os.environ.get('KSTACK_EVAL_TIMEOUT', '600'))))
-    with subprocess.Popen(command, cwd=work, env=dict(os.environ, HOME=str(STATE/'lab')),
+    # If the coordinator is killed, the checker keeps the same exclusive lock until it exits.
+    with subprocess.Popen(command, cwd=work, pass_fds=(lock.fileno(),), env=dict(os.environ, HOME=str(STATE/'lab')),
                           stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                           start_new_session=True, text=True) as result:
         try:
@@ -124,7 +131,7 @@ def evaluate(work, base, name, scratch):
     return 'held' if result.returncode else 'passed'
 
 
-def compare(repo, base, head, state, deadline):
+def compare(repo, base, head, state, deadline, lock):
     incomplete = 0
     with tempfile.TemporaryDirectory(dir=STATE) as folder:
         scratch = Path(folder)
@@ -150,7 +157,7 @@ def compare(repo, base, head, state, deadline):
             if time.monotonic() >= deadline:
                 return incomplete + 1
             try:
-                outcome = evaluate(work, base, name, scratch)
+                outcome = evaluate(work, base, name, scratch, lock)
             except ERRORS:
                 outcome = 'incomplete'
             if outcome == 'incomplete':
@@ -185,7 +192,7 @@ def main(repo):
                 incomplete += 1
                 continue
             try:
-                failed = compare(repo, *pair, state, deadline)
+                failed = compare(repo, *pair, state, deadline, lock)
             except ERRORS:
                 failed = 1
             state['queue'].remove(pair)

@@ -48,7 +48,11 @@ After installing the kstack checker and signing in to Codex with ChatGPT, create
 `~/.config/kstack/daily-evaluations` on the Studio to opt in. Remove it to stop
 future comparisons. The regular updater runs the comparison after sync. Dry runs skip it.
 
-The job checks changes to master, saved proposals and fetched sync branches in a
+The job compares the latest master snapshot with the last observed one.
+It skips intermediate edits that were reverted between runs. After a rewrite,
+it uses the common ancestor. If no baseline survives, it reports a gap and
+resumes from the latest first-parent change.
+It checks these changes, saved proposals and fetched sync branches in a
 temporary Git repository without a checkout. It uses the installed driver and
 `gpt-6.3-astra` with the signed-in account allowance. Each three-case comparison
 takes up to 18 model turns. A comparison can run for ten minutes. The job stops
