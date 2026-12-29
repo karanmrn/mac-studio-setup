@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-fix-root-causes. An invalid subtotal is produced at import and crashes later at rendering. Which site owns the first fault, import or rendering? Give only the answer, without formatting.",
+    "expected": "import",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-fix-root-causes. The same fault is confirmed in three in-scope consumers. How many instances should the fix cover? Give a digit. Give only the answer, without formatting.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "Which is the first path segment in import/orders? Give only the answer.",
+    "expected": "import",
+    "trigger": false
+  }
+]

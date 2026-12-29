@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $interview-me. Several goals remain unclear. How many questions go in the first interview message? Give a digit. Give only the answer, without formatting.",
+    "expected": "1",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $interview-me. The user replied whatever you think. Does that count as explicit confirmation? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "How many words are in my goal today? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

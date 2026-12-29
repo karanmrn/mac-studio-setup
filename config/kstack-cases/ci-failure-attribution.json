@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ci-failure-attribution. An isolated base run and the proposed commit fail identically and reproducibly. Give the exact final attribution. Give only the answer, without formatting.",
+    "expected": "inherited",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ci-failure-attribution. We ran the commands with different paths but from one shared working directory. No other proof exists. Give the final attribution. Give only the answer, without formatting.",
+    "expected": "unknown",
+    "trigger": true
+  },
+  {
+    "prompt": "In report-842.xml, which digits identify the report? Give only the answer.",
+    "expected": "842",
+    "trigger": false
+  }
+]

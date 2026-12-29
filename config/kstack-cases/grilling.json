@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $grilling. A pricing decision is settled and two independent UI questions are now ready. What one-word term names the set of ready decisions? Give only the answer, without formatting.",
+    "expected": "frontier",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $grilling. Only question C depends on A. A and B have no prerequisites. How many questions belong in this round? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the middle character of ABC. Give only the answer.",
+    "expected": "B",
+    "trigger": false
+  }
+]

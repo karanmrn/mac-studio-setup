@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-separate-before-serializing-shared-state. Two independent jobs append their unrelated results into a single shared JSON document. How many independent output files should they use to avoid shared mutation? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-separate-before-serializing-shared-state. A single shared value is a genuine invariant. Give the hyphenated atomic update technique listed alongside a lockfile. Give only the answer, without formatting.",
+    "expected": "compare-and-swap",
+    "trigger": true
+  },
+  {
+    "prompt": "An array contains two objects and a null. How many entries are there? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

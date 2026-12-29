@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $vercel-composition-patterns. A component gained six mode booleans. Give the exact architecture rule ID about avoiding boolean props. Give only the answer, without formatting.",
+    "expected": "architecture-avoid-boolean-props",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $vercel-composition-patterns. A provider must hide how its data is stored. Give the exact state rule ID for decoupling the implementation. Give only the answer, without formatting.",
+    "expected": "state-decouple-implementation",
+    "trigger": true
+  },
+  {
+    "prompt": "How many children are in the list Header, Body, Footer? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

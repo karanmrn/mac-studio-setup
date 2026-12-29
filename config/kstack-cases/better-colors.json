@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $better-colors. A palette includes a new warning ramp with no consumers. How many unused status ramps should we keep? Give a digit. Give only the answer, without formatting.",
+    "expected": "0",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $better-colors. The team needs a semantic token for secondary text. Give the example CSS custom property beginning with two hyphens. Give only the answer, without formatting.",
+    "expected": "--color-text-secondary",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the blue byte in #AABBCC? Return two uppercase hex characters. Give only the answer.",
+    "expected": "CC",
+    "trigger": false
+  }
+]

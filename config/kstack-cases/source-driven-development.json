@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $source-driven-development. A teammate suggests implementing from memory. Which two-word source class must back framework-specific decisions? Give only the answer, without formatting.",
+    "expected": "official documentation",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $source-driven-development. Which project filename in the guide identifies installed JavaScript dependency versions? Give only the answer, without formatting.",
+    "expected": "package.json",
+    "trigger": true
+  },
+  {
+    "prompt": "Which file ends in .js, index.js or style.css? Give only the answer.",
+    "expected": "index.js",
+    "trigger": false
+  }
+]

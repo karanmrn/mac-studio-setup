@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $code-review-and-quality. A hot loop repeatedly calls the database. Which numbered review axis deals with performance? Give a digit. Give only the answer, without formatting.",
+    "expected": "5",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $code-review-and-quality. A patch bypasses module ownership. Give the one-word capitalised label of the third review axis. Give only the answer, without formatting.",
+    "expected": "Architecture",
+    "trigger": true
+  },
+  {
+    "prompt": "Alphabetically, which comes first, test or lint? Give only the answer.",
+    "expected": "lint",
+    "trigger": false
+  }
+]

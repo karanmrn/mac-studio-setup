@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ci-cd-and-automation. An auto-fixable lint failure blocks CI. Give the exact npm command from the correction example. Give only the answer, without formatting.",
+    "expected": "npm run lint -- --fix",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ci-cd-and-automation. A flaky test sometimes passes when rerun. Is another green run alone enough? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "A pipeline has four sequential jobs of two minutes each. How many minutes in total? Give only the answer.",
+    "expected": "8",
+    "trigger": false
+  }
+]

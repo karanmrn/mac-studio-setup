@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $setup-matt-pocock-skills. A legacy CONTEXT.md contains only domain terms. Give its intended glossary filename. Give only the answer, without formatting.",
+    "expected": "GLOSSARY.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $setup-matt-pocock-skills. Give the replacement filename for a legacy CONTEXT-MAP.md that routes multiple glossaries. Give only the answer, without formatting.",
+    "expected": "GLOSSARY-MAP.md",
+    "trigger": true
+  },
+  {
+    "prompt": "In PROJECT.md, which part comes before the dot? Give only the answer.",
+    "expected": "PROJECT",
+    "trigger": false
+  }
+]

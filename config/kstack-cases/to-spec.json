@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $to-spec. We have enough context to publish the agreed spec. Give its exact triage label. Give only the answer, without formatting.",
+    "expected": "ready-for-agent",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $to-spec. No tracker was configured. Which setup slash command should the user run? Give only the answer, without formatting.",
+    "expected": "/setup-matt-pocock-skills",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the lowercase version of SPEC. Give only the answer.",
+    "expected": "spec",
+    "trigger": false
+  }
+]

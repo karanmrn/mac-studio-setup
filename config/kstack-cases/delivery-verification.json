@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $delivery-verification. CI passed on commit A but the merge commit is B. Give the status word for that CI proof. Give only the answer, without formatting.",
+    "expected": "stale",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $delivery-verification. The merge is confirmed but the deployment provider cannot identify the live revision. Give the deployed revision placeholder. Give only the answer, without formatting.",
+    "expected": "unknown",
+    "trigger": true
+  },
+  {
+    "prompt": "How many letters are in the string SHA? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

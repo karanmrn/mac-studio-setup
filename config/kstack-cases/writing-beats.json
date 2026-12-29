@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $writing-beats. The audience already understands DNS before any beat. What capitalised grounding category applies? Give only the answer, without formatting.",
+    "expected": "Prerequisite",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $writing-beats. What maximum number of competing starting beats should be shown to the user? Give a digit. Give only the answer, without formatting.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "Two chapters have three pages each. Give the total number of pages. Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ui-research. I can inspect the reference page directly. Which DOM function supplies actual spacing and shadows? Give its name. Give only the answer, without formatting.",
+    "expected": "getComputedStyle",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ui-research. What exact document call collects live animations for measuring easing? Include parentheses. Give only the answer, without formatting.",
+    "expected": "document.getAnimations()",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the domain suffix from example.org. Give only the answer.",
+    "expected": "org",
+    "trigger": false
+  }
+]

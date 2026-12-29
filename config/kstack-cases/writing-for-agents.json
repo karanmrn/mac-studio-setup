@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $writing-for-agents. Which exact companion filename should guide the design of skill frontmatter and invocation? Give only the answer, without formatting.",
+    "expected": "SKILL-MECHANICS.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $writing-for-agents. An instruction repeats a lookup available from the environment. Which single lowercase noun describes the document in this case? Give only the answer, without formatting.",
+    "expected": "cache",
+    "trigger": true
+  },
+  {
+    "prompt": "How many files are named in a.md, b.md, c.md? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

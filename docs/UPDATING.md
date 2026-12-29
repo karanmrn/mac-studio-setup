@@ -57,9 +57,24 @@ temporary Git repository without a checkout. It uses the installed driver and
 `gpt-6.3-astra` with the signed-in account allowance. Each three-case comparison
 takes up to 18 model turns. A comparison can run for ten minutes. The job stops
 starting comparisons after 48 minutes. The updater stops this step after an hour.
-Add positive tasks and unrelated controls to `config/kstack-cases/<name>.json`.
-Unlisted skills get a read check only and remain uncovered. The architecture
-driver also delivers the HTML template as text. No proposal scripts run.
+
+Keep one private `config/kstack-cases/<name>.json` per catalogue entry. Include
+linked and optional skills. Give each skill two or more distinct tasks that
+request it by `$name` and at least one unrelated task with no skill request.
+Each object in the JSON array needs a `prompt`, an exact `expected` answer and
+a boolean `trigger`. The driver sees the prompt only. It checks explicit use
+and answers from the guide. It cannot test an entire workflow or automatic
+selection. The architecture driver also supplies the report template as text.
+
+To check coverage offline after fetching kstack, run
+`python3 -I scripts/kstack-daily.py ~/karan-agent-workspace/projects/kstack --check-cases`.
+The command reads both lists in `origin/master:kstack.json` and names missing
+or invalid sets. It runs no model and writes no board message. The daily job
+reports only the gap count and exits nonzero for gaps. Coverage is separate
+from a model result. Only changes to skill directories run comparisons.
+A pin change alone never downloads or executes an external skill. A skill
+without cases gets only a discovery check. A malformed set skips the model.
+Both remain uncovered. No proposal scripts run.
 
 The kstack board receives aggregate counts. Held comparisons include wrong
 answers, incorrect reads and ties. Unfinished checks and unsent reports retry

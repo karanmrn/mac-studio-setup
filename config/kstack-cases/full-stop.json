@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $full-stop. The user has authorised putting the PR back in draft after pushback. Give the exact GitHub CLI command as text only. Give only the answer, without formatting.",
+    "expected": "gh pr ready --undo",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $full-stop. What uppercase title prefix, including punctuation, accompanies that draft transition? Give only the answer, without formatting.",
+    "expected": "WIP:",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the final letter in stop? Give only the answer.",
+    "expected": "p",
+    "trigger": false
+  }
+]

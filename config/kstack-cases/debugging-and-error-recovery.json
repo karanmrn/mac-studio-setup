@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $debugging-and-error-recovery. We can now reproduce a crash. Give the capitalised single verb for the next debugging step, before reduction. Give only the answer, without formatting.",
+    "expected": "Localize",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $debugging-and-error-recovery. A root cause is fixed and a regression check exists. Give the step number for end-to-end verification. Give only the answer, without formatting.",
+    "expected": "6",
+    "trigger": true
+  },
+  {
+    "prompt": "In error E704 what are the digits? Give only the answer.",
+    "expected": "704",
+    "trigger": false
+  }
+]

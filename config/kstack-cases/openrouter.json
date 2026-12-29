@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $openrouter. No inline credential is set. Give the environment variable name for the fallback file path, without reading it. Give only the answer, without formatting.",
+    "expected": "OPENROUTER_KEY_FILE",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $openrouter. Before authorising a comparison, how many requests should we account for? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the final segment of /api/v1/models? Give only the answer.",
+    "expected": "models",
+    "trigger": false
+  }
+]

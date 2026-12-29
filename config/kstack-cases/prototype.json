@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $prototype. The user asks for eight visual variants in one run. How many can be generated under the cap? Give a digit. Give only the answer, without formatting.",
+    "expected": "5",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $prototype. Give the verb that keeps the harness and creates another round around the chosen variant. Give only the answer, without formatting.",
+    "expected": "riff",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the slug from /prototypes/cart. Give only the answer.",
+    "expected": "cart",
+    "trigger": false
+  }
+]

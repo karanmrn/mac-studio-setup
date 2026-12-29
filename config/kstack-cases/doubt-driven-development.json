@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $doubt-driven-development. A claim spans several changes. Give the uppercase stage that isolates the smallest reviewable unit. Give only the answer, without formatting.",
+    "expected": "EXTRACT",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $doubt-driven-development. A fresh reviewer has sent findings. Give the uppercase stage for deciding which findings to incorporate. Give only the answer, without formatting.",
+    "expected": "RECONCILE",
+    "trigger": true
+  },
+  {
+    "prompt": "Give the number of unique entries in A,A,B. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

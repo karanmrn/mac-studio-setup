@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $constraint-driven-development. A team is formalising release thresholds for the first time. Give the exact Markdown contract filename. Give only the answer, without formatting.",
+    "expected": "CONSTRAINTS.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $constraint-driven-development. Detection is complete. How many default-backed questions form the initial interview? Give a digit. Give only the answer, without formatting.",
+    "expected": "4",
+    "trigger": true
+  },
+  {
+    "prompt": "Which number is greatest among 5, 2, 7? Give only the answer.",
+    "expected": "7",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $sol-loop. An ordinary review keeps producing new findings. What is its default maximum number of rounds? Give a digit. Give only the answer, without formatting.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $sol-loop. The review concerns permissions. What increased round limit applies? Give a digit. Give only the answer, without formatting.",
+    "expected": "5",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the first letter of Sol in uppercase. Give only the answer.",
+    "expected": "S",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $evidence-driven-testing. The recorder doctor exited successfully. Which snake_case field confirms the screen can actually be captured? Give only the answer, without formatting.",
+    "expected": "capture_ready",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $evidence-driven-testing. What JSON filename accompanies the video and human-readable report in the evidence bundle? Give only the answer, without formatting.",
+    "expected": "manifest.json",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the suffix of evidence.mp4 without the dot. Give only the answer.",
+    "expected": "mp4",
+    "trigger": false
+  }
+]

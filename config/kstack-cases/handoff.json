@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $handoff. On Unix with no TMPDIR set, give the fallback directory for a session brief. Give only the answer, without formatting.",
+    "expected": "/tmp",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $handoff. Give the Windows temporary directory variable with its surrounding percent signs. Give only the answer, without formatting.",
+    "expected": "%TEMP%",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the base filename from /reports/brief.txt. Give only the answer.",
+    "expected": "brief.txt",
+    "trigger": false
+  }
+]

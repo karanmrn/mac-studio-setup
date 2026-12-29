@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-sequence-verifiable-units. A codemod edits four independent units. How many unit checks should run if each passes the first time? Give a digit. Give only the answer, without formatting.",
+    "expected": "4",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-sequence-verifiable-units. A simplification removes redundant paths and then changes the structure. Name the operation that should land before the reshape. Give only the answer, without formatting.",
+    "expected": "subtraction",
+    "trigger": true
+  },
+  {
+    "prompt": "Which label comes first alphabetically, Z or A? Give only the answer.",
+    "expected": "A",
+    "trigger": false
+  }
+]

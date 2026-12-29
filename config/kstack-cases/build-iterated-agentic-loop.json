@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $build-iterated-agentic-loop. Our recurring task is named tighten. Give the repository-relative workflow path for it. Give only the answer, without formatting.",
+    "expected": ".github/workflows/agent-tighten.yml",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $build-iterated-agentic-loop. For task tighten, where do we persist stable reviewer feedback? Give the relative Markdown path. Give only the answer, without formatting.",
+    "expected": ".github/agent-memory/tighten.md",
+    "trigger": true
+  },
+  {
+    "prompt": "A cron entry runs once a week for six weeks. How many runs occur? Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

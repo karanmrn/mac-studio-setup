@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $flaky-test-investigation. A test passed once after a failure and we cannot compare conditions. Give the lowercase result classification. Give only the answer, without formatting.",
+    "expected": "unknown",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $flaky-test-investigation. We suspect three causes of contention. How many should we change per experiment? Give a digit. Give only the answer, without formatting.",
+    "expected": "1",
+    "trigger": true
+  },
+  {
+    "prompt": "A suite took two minutes and ten seconds. Give total seconds. Give only the answer.",
+    "expected": "130",
+    "trigger": false
+  }
+]

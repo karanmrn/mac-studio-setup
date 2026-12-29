@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $code-structure. No existing convention applies. In the recommended split, which plural layer orchestrates domain rules? Give only the answer, without formatting.",
+    "expected": "actions",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $code-structure. Which lowercase plural layer owns reusable operations across those actions? Give only the answer, without formatting.",
+    "expected": "services",
+    "trigger": true
+  },
+  {
+    "prompt": "How many fields are in the object {ready, port, name}? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

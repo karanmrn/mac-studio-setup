@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $new-feature. An existing PR branch must be left untouched. Give the snake_case protection result. Give only the answer, without formatting.",
+    "expected": "leave_alone",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $new-feature. The PR belongs to the user and nobody else is on it. Give the snake_case branch adoption outcome. Give only the answer, without formatting.",
+    "expected": "take_over",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the final path segment of feat/cart? Give only the answer.",
+    "expected": "cart",
+    "trigger": false
+  }
+]

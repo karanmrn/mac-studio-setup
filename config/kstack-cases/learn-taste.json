@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $learn-taste. I approve only the first and third suggested taste rules. Give the exact short selection phrase. Give only the answer, without formatting.",
+    "expected": "write 1, 3",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $learn-taste. A report has five inferred preferences but none are approved. How many should be written now? Give a digit. Give only the answer, without formatting.",
+    "expected": "0",
+    "trigger": true
+  },
+  {
+    "prompt": "Which string is shorter, ink or paper? Give only the answer.",
+    "expected": "ink",
+    "trigger": false
+  }
+]

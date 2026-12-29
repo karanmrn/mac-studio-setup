@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $maintain-verification-skill. The sources look correct but a login failure prevents live coverage. Give the overall outcome. Give only the answer, without formatting.",
+    "expected": "blocked",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $maintain-verification-skill. Source and live checks covered every feature with no corrections to ship. Give the outcome. Give only the answer, without formatting.",
+    "expected": "clean",
+    "trigger": true
+  },
+  {
+    "prompt": "Count unique items in red, red, blue. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

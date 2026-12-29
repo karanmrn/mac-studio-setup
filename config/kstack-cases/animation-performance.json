@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $animation-performance. A drawer animates left and forces layout. Give the composite property for moving it instead. Give only the answer, without formatting.",
+    "expected": "transform",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $animation-performance. A slow page already uses cheap properties. What hyphenated CSS hint should wait until after diagnosis? Give only the answer, without formatting.",
+    "expected": "will-change",
+    "trigger": true
+  },
+  {
+    "prompt": "A log has frames 7 through 11 inclusive. How many entries is that? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

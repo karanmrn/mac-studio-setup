@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $break-ui. A component fails on extreme names. Nobody requested fixes. How many fixes may be applied before reporting? Give a digit. Give only the answer, without formatting.",
+    "expected": "0",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $break-ui. Only findings one and three should be repaired. Give the exact short selection phrase with comma and spacing from the guide. Give only the answer, without formatting.",
+    "expected": "fix 1, 3",
+    "trigger": true
+  },
+  {
+    "prompt": "In an array of six names, what is the last zero-based index? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

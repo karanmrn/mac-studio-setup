@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $teach. Which bare sibling skill explains the mechanisms behind a feature? Give only the answer, without formatting.",
+    "expected": "how",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $teach. Which bare sibling explains the reasons for the design decisions? Give only the answer, without formatting.",
+    "expected": "why",
+    "trigger": true
+  },
+  {
+    "prompt": "Which is the third word of explain it simply? Give only the answer.",
+    "expected": "simply",
+    "trigger": false
+  }
+]

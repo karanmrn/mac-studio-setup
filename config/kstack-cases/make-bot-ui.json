@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $make-bot-ui. Which tool creates the webhook routine? Give the exact snake_case name. Give only the answer, without formatting.",
+    "expected": "update_state",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $make-bot-ui. Give the lowercase trigger type value for an external event delivered over HTTP. Give only the answer, without formatting.",
+    "expected": "webhook",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the hostname in https://example.org/hook? Give only the answer.",
+    "expected": "example.org",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $project-goals. The successful completion count is known but attempts were never recorded. What status word should replace a success rate? Give only the answer, without formatting.",
+    "expected": "unknown",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $project-goals. Queue length fell but messages might have disappeared. Reconcile submitted items against what two-word outcome? Give only the answer, without formatting.",
+    "expected": "delivered results",
+    "trigger": true
+  },
+  {
+    "prompt": "A queue starts with six jobs and receives four more. How many jobs now? Give only the answer.",
+    "expected": "10",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $typesafe-ai. An agent has a calibrated judgement about whether text requests a refund. Where should the final business decision live, model or code? Give only the answer, without formatting.",
+    "expected": "code",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $typesafe-ai. Which named System One model supplies the typed judgement? Preserve capitalisation. Give only the answer, without formatting.",
+    "expected": "Jev",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the status value from status=pending. Give only the answer.",
+    "expected": "pending",
+    "trigger": false
+  }
+]

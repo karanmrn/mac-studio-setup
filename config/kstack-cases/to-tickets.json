@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $to-tickets. The first local ticket for feature checkout has slug cart. Give the relative path including the two-digit prefix. Give only the answer, without formatting.",
+    "expected": ".scratch/checkout/issues/01-cart.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $to-tickets. Task B is blocked by A, and C by B. Give the three ticket letters in publication order without separators. Give only the answer, without formatting.",
+    "expected": "ABC",
+    "trigger": true
+  },
+  {
+    "prompt": "How many numbers are in 4, 7, 12? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

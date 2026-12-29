@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $bro. My last answer was \"The index is stale, so results may be wrong.\" Which simpler paraphrase preserves uncertainty? Reply A for Results are wrong or B for Results might be wrong. Give only the answer, without formatting.",
+    "expected": "B",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $bro. Choose the rewrite for a nontechnical reader. Reply A for We fixed the bug or B for We remediated the defect via intervention. Give only the answer, without formatting.",
+    "expected": "A",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the lowercase plural of brother? Give only the answer.",
+    "expected": "brothers",
+    "trigger": false
+  }
+]

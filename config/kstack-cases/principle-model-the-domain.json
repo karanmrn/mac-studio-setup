@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-model-the-domain. A checkout now uses three interdependent phase booleans. Give the two-word model recommended for transition rules. Give only the answer, without formatting.",
+    "expected": "state machine",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-model-the-domain. Scattered mutations need one update mechanism. Give the recommended single lowercase noun for combining state and actions. Give only the answer, without formatting.",
+    "expected": "reducer",
+    "trigger": true
+  },
+  {
+    "prompt": "Sort 3,1,2 ascending and give the middle value. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

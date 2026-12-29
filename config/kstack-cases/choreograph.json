@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $choreograph. An exiting list row blocks its siblings from filling the gap. Give the AnimatePresence mode value without quotes. Give only the answer, without formatting.",
+    "expected": "popLayout",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $choreograph. A shared-layout child cannot be animated directly. What one-word capitalised technique moves its parent instead? Give only the answer, without formatting.",
+    "expected": "Carry",
+    "trigger": true
+  },
+  {
+    "prompt": "Which is the second item in intro, chorus, outro? Give only the answer.",
+    "expected": "chorus",
+    "trigger": false
+  }
+]

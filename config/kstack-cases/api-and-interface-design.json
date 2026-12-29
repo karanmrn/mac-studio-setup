@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $api-and-interface-design. A tasks API mixes created_at with camelCase JSON. Give the creation timestamp field in the recommended style. Give only the answer, without formatting.",
+    "expected": "createdAt",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $api-and-interface-design. For a task list sorted by creation time with twenty results, give the example query string starting with a question mark. Give only the answer, without formatting.",
+    "expected": "?sortBy=createdAt&pageSize=20",
+    "trigger": true
+  },
+  {
+    "prompt": "Give the path segment after /v1/ in /v1/albums. Give only the answer.",
+    "expected": "albums",
+    "trigger": false
+  }
+]

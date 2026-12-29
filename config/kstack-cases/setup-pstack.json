@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $setup-pstack. Where should Cursor persist its always-applied model choices? Give the full tilde-relative path. Give only the answer, without formatting.",
+    "expected": "~/.cursor/rules/pstack-models.mdc",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $setup-pstack. Give the separate tilde-relative model file for Claude Code. Give only the answer, without formatting.",
+    "expected": "~/.claude/rules/pstack-models.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Which word is longer, rule or setting? Give only the answer.",
+    "expected": "setting",
+    "trigger": false
+  }
+]

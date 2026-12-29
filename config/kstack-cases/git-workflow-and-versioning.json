@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $git-workflow-and-versioning. An internal restructuring changes no behaviour. Give the conventional commit type. Give only the answer, without formatting.",
+    "expected": "refactor",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $git-workflow-and-versioning. Only documentation changes. Give the conventional commit type. Give only the answer, without formatting.",
+    "expected": "docs",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the number of segments in version 3.5.1. Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

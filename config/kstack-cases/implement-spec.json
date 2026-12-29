@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $implement-spec. No issue tracker was provided. Give the setup slash command to suggest. Give only the answer, without formatting.",
+    "expected": "/setup-matt-pocock-skills",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $implement-spec. All tickets have landed on the integration branch. Give the bare skill name for reviewing the combined work. Give only the answer, without formatting.",
+    "expected": "code-review",
+    "trigger": true
+  },
+  {
+    "prompt": "How many edges are in a chain of four tickets? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $modernize. An old branch still pursues a valid goal, but its design is wrong even after rebasing. Give the uppercase disposition. Give only the answer, without formatting.",
+    "expected": "REWORK",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $modernize. Another PR has already delivered the entire goal. Give the uppercase disposition for this obsolete proposal. Give only the answer, without formatting.",
+    "expected": "CLOSE",
+    "trigger": true
+  },
+  {
+    "prompt": "Which date falls later, 2024-02-01 or 2024-01-31? Give only the answer.",
+    "expected": "2024-02-01",
+    "trigger": false
+  }
+]

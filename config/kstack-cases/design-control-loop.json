@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $design-control-loop. What phase letter corresponds to making every component runnable locally, before wiring CI? Give only the answer, without formatting.",
+    "expected": "D",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $design-control-loop. Which relative template path should seed permanent exclusions and reviewer feedback? Give only the answer, without formatting.",
+    "expected": "references/memory-template.md",
+    "trigger": true
+  },
+  {
+    "prompt": "A loop doubles 3 twice. What is the result? Give only the answer.",
+    "expected": "12",
+    "trigger": false
+  }
+]

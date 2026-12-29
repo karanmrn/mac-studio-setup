@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $show-me. The user needs to understand an algorithm. Give the recommended one-word representation. Give only the answer, without formatting.",
+    "expected": "pseudocode",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $show-me. An existing configuration changes in two places. Give the recommended lowercase code-fence language for showing just what changed. Give only the answer, without formatting.",
+    "expected": "diff",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the last word in show me this. Give only the answer.",
+    "expected": "this",
+    "trigger": false
+  }
+]

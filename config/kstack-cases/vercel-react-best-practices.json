@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $vercel-react-best-practices. Independent requests are awaited in sequence. Give the async rule ID for running them concurrently. Give only the answer, without formatting.",
+    "expected": "async-parallel",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $vercel-react-best-practices. A rarely displayed editor dominates the initial JS. Give the bundle rule ID for loading that heavyweight component on demand. Give only the answer, without formatting.",
+    "expected": "bundle-dynamic-imports",
+    "trigger": true
+  },
+  {
+    "prompt": "Convert 2 KiB to bytes. Give digits. Give only the answer.",
+    "expected": "2048",
+    "trigger": false
+  }
+]

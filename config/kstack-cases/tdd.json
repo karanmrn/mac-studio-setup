@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $tdd. A cheap regression path exists. Which must change first, test or production? Give one lowercase word. Give only the answer, without formatting.",
+    "expected": "test",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $tdd. The new test passed before the proposed fix. Does that prove we reproduced the original bug? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "Count characters in the abbreviation TDD. Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

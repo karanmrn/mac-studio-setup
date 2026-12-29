@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $hill-climb. No minimum is specified. What minimum number of completed rounds should I propose before starting? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $hill-climb. For the Opus panel seat, give the pinned model ID for the Claude Code route. Give only the answer, without formatting.",
+    "expected": "claude-opus-5-6",
+    "trigger": true
+  },
+  {
+    "prompt": "How much does a score rise from six to nine? Give a digit. Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

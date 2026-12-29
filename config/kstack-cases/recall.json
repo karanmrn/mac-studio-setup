@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $recall. A branch has verified edits with no commit. Give the exact thread status tag including brackets. Give only the answer, without formatting.",
+    "expected": "[verified, uncommitted]",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $recall. A work capsule has nine proposed bullets. What is the maximum allowed number? Give a digit. Give only the answer, without formatting.",
+    "expected": "5",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the first component of archive/june? Give only the answer.",
+    "expected": "archive",
+    "trigger": false
+  }
+]

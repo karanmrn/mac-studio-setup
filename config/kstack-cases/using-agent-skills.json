@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $using-agent-skills. A rough product concept needs variants before commitment. Give the recommended skill name. Give only the answer, without formatting.",
+    "expected": "idea-refine",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $using-agent-skills. The spec is ready but we need an ordered task list. Give the recommended skill name. Give only the answer, without formatting.",
+    "expected": "planning-and-task-breakdown",
+    "trigger": true
+  },
+  {
+    "prompt": "Create initials for Agent Skills using capitals. Give only the answer.",
+    "expected": "AS",
+    "trigger": false
+  }
+]

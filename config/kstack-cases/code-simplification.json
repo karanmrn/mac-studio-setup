@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $code-simplification. A helper nests three ternary expressions. Name the two-word map-based alternative listed in the guide. Give only the answer, without formatting.",
+    "expected": "lookup objects",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $code-simplification. Replace usr with the full lowercase noun in a local variable. Give the identifier. Give only the answer, without formatting.",
+    "expected": "user",
+    "trigger": true
+  },
+  {
+    "prompt": "What is 12 minus 7? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

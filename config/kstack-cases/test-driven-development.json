@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $test-driven-development. A new test fails for the intended reason. Give the uppercase phase for the smallest passing change. Give only the answer, without formatting.",
+    "expected": "GREEN",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $test-driven-development. All behaviours now pass. Give the uppercase cycle phase for removing duplication. Give only the answer, without formatting.",
+    "expected": "REFACTOR",
+    "trigger": true
+  },
+  {
+    "prompt": "How many characters are in RED? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

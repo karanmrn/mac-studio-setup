@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $incremental-implementation. Which one-word slicing direction delivers a working behaviour across layers at each increment? Give only the answer, without formatting.",
+    "expected": "vertical",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $incremental-implementation. Give the exact shared Markdown reference path for deciding when a slice is done. Give only the answer, without formatting.",
+    "expected": "references/shared/definition-of-done.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Add 1 to a counter set to 17. Give only the answer.",
+    "expected": "18",
+    "trigger": false
+  }
+]

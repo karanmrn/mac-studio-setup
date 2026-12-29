@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $component-wall. A wall lacks browser screenshots. Give the required capture configuration filename. Give only the answer, without formatting.",
+    "expected": "capture.json",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $component-wall. Only the wall will be rendered. Which single lower-case field should be omitted for the separate spotlight view? Give only the answer, without formatting.",
+    "expected": "focus",
+    "trigger": true
+  },
+  {
+    "prompt": "How many thumbnails fill three rows of five? Give only the answer.",
+    "expected": "15",
+    "trigger": false
+  }
+]

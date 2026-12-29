@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $wayfinder. Give the exact issue label identifying the canonical planning map. Give only the answer, without formatting.",
+    "expected": "wayfinder:map",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $wayfinder. A child issue explores unknowns with research. Give its type label including the prefix. Give only the answer, without formatting.",
+    "expected": "wayfinder:research",
+    "trigger": true
+  },
+  {
+    "prompt": "A map has seven stops. Two are removed. How many remain? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

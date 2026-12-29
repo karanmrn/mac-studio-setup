@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $interrupted-work-recovery. A timed-out create request now matches two objects. Give the one-word status for this action. Give only the answer, without formatting.",
+    "expected": "unknown",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $interrupted-work-recovery. All requested objects and links already exist. How many further writes should be proposed? Give a digit. Give only the answer, without formatting.",
+    "expected": "0",
+    "trigger": true
+  },
+  {
+    "prompt": "What follows the slash in job/781? Give only the answer.",
+    "expected": "781",
+    "trigger": false
+  }
+]

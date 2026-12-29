@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $technical-writing. Simplify the verb utilize for a maintenance guide. Give the replacement verb in lowercase. Give only the answer, without formatting.",
+    "expected": "use",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $technical-writing. A team uses --dry-run to preview commands. A draft replaces the flag with a friendly description. Should the reference use the literal token or keep the paraphrase? Reply literal or paraphrase. Give only the answer, without formatting.",
+    "expected": "literal",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the final character in abc? Give only the answer.",
+    "expected": "c",
+    "trigger": false
+  }
+]

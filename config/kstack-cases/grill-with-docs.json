@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $grill-with-docs. We need an interview that also captures project vocabulary. Give the bare name of the vocabulary sibling. Give only the answer, without formatting.",
+    "expected": "domain-modeling",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $grill-with-docs. Both required siblings are available. How many Skill calls does the wrapper direct? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Which file is Markdown, notes.md or notes.pdf? Give only the answer.",
+    "expected": "notes.md",
+    "trigger": false
+  }
+]

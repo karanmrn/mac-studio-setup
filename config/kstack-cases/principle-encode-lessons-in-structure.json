@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-encode-lessons-in-structure. A type now makes the recurring invalid call impossible. Should we also add an identical reminder? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-encode-lessons-in-structure. A correction still requires human judgement. What concrete item should accompany the more prominent instruction? Give the singular noun for a specific illustration. Give only the answer, without formatting.",
+    "expected": "example",
+    "trigger": true
+  },
+  {
+    "prompt": "How many rules are in a list numbered 1 to 4? Give only the answer.",
+    "expected": "4",
+    "trigger": false
+  }
+]

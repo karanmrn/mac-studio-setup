@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $animation-vocabulary. Cards enter in a cascade at short offsets. Give the capitalised one-word glossary term. Give only the answer, without formatting.",
+    "expected": "Stagger",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $animation-vocabulary. A countdown advances in discrete jumps. Give the two-word glossary term in sentence case. Give only the answer, without formatting.",
+    "expected": "Stepped animation",
+    "trigger": true
+  },
+  {
+    "prompt": "Give the past tense of jump in lowercase. Give only the answer.",
+    "expected": "jumped",
+    "trigger": false
+  }
+]

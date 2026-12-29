@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ahoy. The captain said ahoy at 09:00. An agent reported at 09:15 and a routine woke at 09:30. For a new ahoy, which HH:MM starts the recap? Give only the answer, without formatting.",
+    "expected": "09:00",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ahoy. Three unrelated decisions were open before the latest status request. The captain skipped one. How many decision cards should the next response show? Give a digit. Give only the answer, without formatting.",
+    "expected": "1",
+    "trigger": true
+  },
+  {
+    "prompt": "Translate the Spanish greeting hola into lowercase English. Give only the answer.",
+    "expected": "hello",
+    "trigger": false
+  }
+]

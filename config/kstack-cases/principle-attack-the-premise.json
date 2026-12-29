@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-attack-the-premise. Successive fixes share an assumption and fail the same gate. What minimum number of failures triggers an explicit test of the assumption? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-attack-the-premise. Three latency fixes failed only on one device. Which should we inspect first, failure distribution or overall average? Reply distribution or average. Give only the answer, without formatting.",
+    "expected": "distribution",
+    "trigger": true
+  },
+  {
+    "prompt": "If two attempts failed out of eight, how many passed? Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

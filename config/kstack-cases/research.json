@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $research. A blog summarises a framework API and its official specification is available. What two-word source class should the investigation use? Give only the answer, without formatting.",
+    "expected": "primary sources",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $research. A single question leads to eight citations. How many Markdown files should the agent deliver? Give a digit. Give only the answer, without formatting.",
+    "expected": "1",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the year in report-2022.pdf? Give only the answer.",
+    "expected": "2022",
+    "trigger": false
+  }
+]

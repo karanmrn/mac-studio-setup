@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $whathappened. I need the full discussion attached to an X post. Which named tool retrieves that thread? Give only the answer, without formatting.",
+    "expected": "x_thread_fetch",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $whathappened. Which relative reference path should guide the construction of searches? Give only the answer, without formatting.",
+    "expected": "references/query-patterns.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Which number is the ID in /status/345? Give only the answer.",
+    "expected": "345",
+    "trigger": false
+  }
+]

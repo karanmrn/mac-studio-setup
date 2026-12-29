@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $working-agreement. We have approval to merge only. How many of the two remaining operations, deployment and migration, are also authorised? Give a digit. Give only the answer, without formatting.",
+    "expected": "0",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $working-agreement. On a configured local board, which two-word command reads existing project activity before opening a topic? Give only the answer, without formatting.",
+    "expected": "project-board read",
+    "trigger": true
+  },
+  {
+    "prompt": "Count the words in work together today. Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]

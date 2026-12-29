@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $better-motion. A dropdown opens in 250ms. Give the prescribed closing duration with unit. Give only the answer, without formatting.",
+    "expected": "150ms",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $better-motion. A regular enabled button needs the default pressed scale. Give the decimal factor. Give only the answer, without formatting.",
+    "expected": "0.96",
+    "trigger": true
+  },
+  {
+    "prompt": "How many milliseconds are in half a second? Give digits. Give only the answer.",
+    "expected": "500",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $automate-me. A user called Sam wants a personalised conventions skill. Give the lowercase skill slug following the naming pattern. Give only the answer, without formatting.",
+    "expected": "sam-mode",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $automate-me. Before mining history, which glob identifies existing personal mode guides in a skills directory? Give only the answer, without formatting.",
+    "expected": "*-mode/SKILL.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the first name from Sam Patel. Give only the answer.",
+    "expected": "Sam",
+    "trigger": false
+  }
+]

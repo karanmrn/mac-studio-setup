@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $quota-axi. A script needs machine-readable quota data. Give the full npx invocation requesting JSON. Give only the answer, without formatting.",
+    "expected": "npx -y quota-axi --json",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $quota-axi. The user requests just the default compact report. Give its four-letter format name. Give only the answer, without formatting.",
+    "expected": "TOON",
+    "trigger": true
+  },
+  {
+    "prompt": "A quota of 40 has 15 used. How many remain? Give only the answer.",
+    "expected": "25",
+    "trigger": false
+  }
+]

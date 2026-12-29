@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $reframe. A new scheduling tool needs expert vocabulary. Give the upper bound on ranked terms as digits. Give only the answer, without formatting.",
+    "expected": "12",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $reframe. How many neighbouring fields should we consult at minimum? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Which comes first alphabetically, frame or reframe? Give only the answer.",
+    "expected": "frame",
+    "trigger": false
+  }
+]

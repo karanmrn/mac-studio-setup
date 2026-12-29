@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $claude-handoff. A colleague wants to manage a background handoff after it starts. Give the two-word CLI command. Give only the answer, without formatting.",
+    "expected": "claude agents",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $claude-handoff. Give the exact lowercase two-word section heading for the next agent's recommended tools. Give only the answer, without formatting.",
+    "expected": "suggested skills",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the directory from /tmp/brief.md without the trailing slash. Give only the answer.",
+    "expected": "/tmp",
+    "trigger": false
+  }
+]

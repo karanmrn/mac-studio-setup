@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $frontend-ui-engineering. Replace a hardcoded background colour with the example semantic surface class. Give only the answer, without formatting.",
+    "expected": "bg-surface",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $frontend-ui-engineering. Give the shared reference path for the accessibility checklist. Give only the answer, without formatting.",
+    "expected": "references/shared/accessibility-checklist.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the tag name without brackets from <main>. Give only the answer.",
+    "expected": "main",
+    "trigger": false
+  }
+]

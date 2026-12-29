@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $to-questionnaire. The topic slug is billing. Give the exact filename for the asynchronous interview document. Give only the answer, without formatting.",
+    "expected": "to-questionnaire-billing.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $to-questionnaire. The user cannot answer the missing questions. How many recipients is one document designed for? Give a digit. Give only the answer, without formatting.",
+    "expected": "1",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the final word in survey response. Give only the answer.",
+    "expected": "response",
+    "trigger": false
+  }
+]

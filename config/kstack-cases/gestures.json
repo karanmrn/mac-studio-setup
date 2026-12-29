@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $gestures. A custom drawer tracks a finger in Motion. Name the hook that holds position outside React renders. Give only the answer, without formatting.",
+    "expected": "useMotionValue",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $gestures. At drag end which Motion info field gives total displacement? Include the info prefix without the axis. Give only the answer, without formatting.",
+    "expected": "info.offset",
+    "trigger": true
+  },
+  {
+    "prompt": "How many coordinates are in the pair (3,4)? Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

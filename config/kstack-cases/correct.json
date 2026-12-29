@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $correct. A repeated mistake can be prevented by removing a second entry point. What one-word design layer should be tried before types? Give only the answer, without formatting.",
+    "expected": "architecture",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $correct. An invalid state can be made unrepresentable. Which one-word plural enforcement mechanism comes before adding a lint rule? Give only the answer, without formatting.",
+    "expected": "types",
+    "trigger": true
+  },
+  {
+    "prompt": "How many times does r occur in correct? Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

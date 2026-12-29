@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-type-system-discipline. Account IDs and invoice IDs are both strings. Give the one-word verb for making them distinct semantic primitives. Give only the answer, without formatting.",
+    "expected": "brand",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-type-system-discipline. A schema already owns the wire shape. Which verb describes how to obtain the matching static type, derive or duplicate? Give only the answer, without formatting.",
+    "expected": "derive",
+    "trigger": true
+  },
+  {
+    "prompt": "Count the characters in ID. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

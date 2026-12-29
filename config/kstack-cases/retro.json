@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $retro. Which bare skill should guide the style of proposed steering-file changes? Give only the answer, without formatting.",
+    "expected": "writing-for-agents",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $retro. Give the exact uppercase-stem Markdown filename associated with coding standards for reviewers. Give only the answer, without formatting.",
+    "expected": "CODING_STANDARDS.md",
+    "trigger": true
+  },
+  {
+    "prompt": "How many days are in a fortnight? Give only the answer.",
+    "expected": "14",
+    "trigger": false
+  }
+]

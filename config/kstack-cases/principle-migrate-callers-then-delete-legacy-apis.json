@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-migrate-callers-then-delete-legacy-apis. All callers are internal and can migrate together. When do we retire the previous API? Reply same wave or later. Give only the answer, without formatting.",
+    "expected": "same wave",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-migrate-callers-then-delete-legacy-apis. An external consumer still requires backwards compatibility. Does the same-wave deletion rule apply? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the version digit from /v2/users. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]

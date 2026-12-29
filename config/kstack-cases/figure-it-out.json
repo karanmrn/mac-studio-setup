@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $figure-it-out. No playbook fits a new task. Which phase letter designs the workflow before running it? Give only the answer, without formatting.",
+    "expected": "B",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $figure-it-out. What two-word record does the fourth phase preserve for later inspection? Give the lowercase term. Give only the answer, without formatting.",
+    "expected": "audit trail",
+    "trigger": true
+  },
+  {
+    "prompt": "What comes after phase C alphabetically? Give a letter. Give only the answer.",
+    "expected": "D",
+    "trigger": false
+  }
+]

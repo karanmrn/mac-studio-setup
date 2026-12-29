@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $explain-interface. The page is open in Chrome DevTools MCP. Which tool accepts each inspection recipe as a function? Give only the answer, without formatting.",
+    "expected": "evaluate_script",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $explain-interface. Which Playwright page method accepts the same function? Include the page prefix without parentheses. Give only the answer, without formatting.",
+    "expected": "page.evaluate",
+    "trigger": true
+  },
+  {
+    "prompt": "Give the opening HTML tag for a paragraph. Give only the answer.",
+    "expected": "<p>",
+    "trigger": false
+  }
+]

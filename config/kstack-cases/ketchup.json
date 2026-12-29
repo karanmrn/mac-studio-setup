@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ketchup. Which slash command supplies the plain-language voice for a chat recap? Give only the answer, without formatting.",
+    "expected": "/bro",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ketchup. A visible change has no capture. Give the exact three-word summary marker without trailing punctuation. Give only the answer, without formatting.",
+    "expected": "No screenshot yet",
+    "trigger": true
+  },
+  {
+    "prompt": "Convert ketchup to uppercase. Give only the answer.",
+    "expected": "KETCHUP",
+    "trigger": false
+  }
+]

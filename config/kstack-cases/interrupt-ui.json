@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $interrupt-ui. A toggle ignores presses during an animation. What camelCase guard does the symptom table recommend deleting? Give only the answer, without formatting.",
+    "expected": "isAnimating",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $interrupt-ui. A closing menu jumps to fully open before reversing. What single CSS mechanism should replace the reversible keyframes? Use the singular lowercase noun. Give only the answer, without formatting.",
+    "expected": "transition",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the next number in 10, 20, 30. Give only the answer.",
+    "expected": "40",
+    "trigger": false
+  }
+]

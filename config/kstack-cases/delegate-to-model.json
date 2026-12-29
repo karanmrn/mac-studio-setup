@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $delegate-to-model. A worker is only authorised to analyse a diff. Give the Codex sandbox value. Give only the answer, without formatting.",
+    "expected": "read-only",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $delegate-to-model. A second worker may edit files in the project. Give the specific sandbox setting for that job. Give only the answer, without formatting.",
+    "expected": "workspace-write",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the provider from acme/model-2 before the slash. Give only the answer.",
+    "expected": "acme",
+    "trigger": false
+  }
+]

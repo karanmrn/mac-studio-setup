@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $icon-set-audit. The client only authorised an inspection. Give the repair flag that must be omitted. Give only the answer, without formatting.",
+    "expected": "--fix",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $icon-set-audit. The project supplied a style specification. Give the long option used to pass its file path. Give only the answer, without formatting.",
+    "expected": "--spec",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the extension of arrow.svg without a dot? Give only the answer.",
+    "expected": "svg",
+    "trigger": false
+  }
+]

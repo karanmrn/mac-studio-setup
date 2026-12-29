@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ketchup-video. A slide adds 18 new words including its subtitle. What minimum hold does the guide require in whole seconds, excluding transitions? Give only the answer, without formatting.",
+    "expected": "6",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ketchup-video. We have a visible change but no capture. May we invent a plausible screen for its slide? Answer yes or no. Give only the answer, without formatting.",
+    "expected": "no",
+    "trigger": true
+  },
+  {
+    "prompt": "A video lasts a minute and a half. Give its duration in seconds. Give only the answer.",
+    "expected": "90",
+    "trigger": false
+  }
+]

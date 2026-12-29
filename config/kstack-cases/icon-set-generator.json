@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $icon-set-generator. We generated a family under icons. Give the relative JSON path that stores its style contract. Give only the answer, without formatting.",
+    "expected": "icons/style-spec.json",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $icon-set-generator. Where should we save reusable shapes with anchor points and allowed rotations? Give the relative Markdown path. Give only the answer, without formatting.",
+    "expected": "icons/elements.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Count the sides of a hexagon. Give only the answer.",
+    "expected": "6",
+    "trigger": false
+  }
+]

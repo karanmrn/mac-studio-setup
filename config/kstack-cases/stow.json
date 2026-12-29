@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $stow. The repository has no convention for local notes. Give the private fallback filename including its leading dot. Give only the answer, without formatting.",
+    "expected": ".stow-notes.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $stow. A superseded entry was moved to the local archive. Give the exact lowercase action label. Give only the answer, without formatting.",
+    "expected": "archived",
+    "trigger": true
+  },
+  {
+    "prompt": "Which month comes after May? Give only the answer.",
+    "expected": "June",
+    "trigger": false
+  }
+]

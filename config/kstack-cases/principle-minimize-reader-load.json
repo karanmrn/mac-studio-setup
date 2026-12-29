@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-minimize-reader-load. A reader needs 45 seconds to identify who changes a value. What threshold in seconds does the guide use? Give digits. Give only the answer, without formatting.",
+    "expected": "30",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-minimize-reader-load. A method only forwards a call for a single consumer. Give the one-word lowercase refactoring verb. Give only the answer, without formatting.",
+    "expected": "inline",
+    "trigger": true
+  },
+  {
+    "prompt": "How many characters are in the identifier value? Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

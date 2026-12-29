@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $loop-me. A fresh session has little context about the user's terminology. Give the uppercase-stem notes filename to consult. Give only the answer, without formatting.",
+    "expected": "NOTES.md",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $loop-me. Give the relative file glob that holds the completed workflow specifications. Give only the answer, without formatting.",
+    "expected": "workflows/*.md",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the extension of draft.md without the dot? Give only the answer.",
+    "expected": "md",
+    "trigger": false
+  }
+]

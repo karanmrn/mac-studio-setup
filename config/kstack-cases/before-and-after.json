@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $before-and-after. A screenshot comparison used an unscoped package by mistake. Give the correct scoped npm package name. Give only the answer, without formatting.",
+    "expected": "@vercel/before-and-after",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $before-and-after. On a phone comparison covering only the visible area, which long option must be omitted unless the user requests the entire scroll length? Give only the answer, without formatting.",
+    "expected": "--full",
+    "trigger": true
+  },
+  {
+    "prompt": "Which file is a PNG, left.png or right.jpg? Give the filename. Give only the answer.",
+    "expected": "left.png",
+    "trigger": false
+  }
+]

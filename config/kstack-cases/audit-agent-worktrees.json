@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $audit-agent-worktrees. An old unlocked clone has no active users but its remote verification failed. Give its lowercase classification. Give only the answer, without formatting.",
+    "expected": "ask",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $audit-agent-worktrees. A clean tree has an open PR. Give its lowercase classification. Give only the answer, without formatting.",
+    "expected": "keep",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the last component of /src/tmp/images? Give only the answer.",
+    "expected": "images",
+    "trigger": false
+  }
+]

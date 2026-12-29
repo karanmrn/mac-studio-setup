@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $mobile-native. A mobile app shell must follow changes in the visible browser height. Give the CSS height value for the whole viewport. Give only the answer, without formatting.",
+    "expected": "100dvh",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $mobile-native. A hero needs the stable small viewport height. Give its full CSS height value. Give only the answer, without formatting.",
+    "expected": "100svh",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the shorter side of a 390 by 844 display? Give digits. Give only the answer.",
+    "expected": "390",
+    "trigger": false
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $variant. No count is specified for alternative designs. How many versions should the picker offer? Give a digit. Give only the answer, without formatting.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $variant. A user says keep this one. Which URL query key identifies the active option? Give only the answer, without formatting.",
+    "expected": "__variant",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the query value from ?mode=dense. Give only the answer.",
+    "expected": "dense",
+    "trigger": false
+  }
+]

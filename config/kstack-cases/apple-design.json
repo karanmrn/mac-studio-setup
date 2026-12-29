@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $apple-design. A drag loses contact when the finger leaves the handle. Name the DOM method to call at pointer down. Give only the answer, without formatting.",
+    "expected": "setPointerCapture",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $apple-design. A sheet reverses before settling. What physical quantity should the spring carry through the reversal to avoid a sharp stop? Give one lowercase word. Give only the answer, without formatting.",
+    "expected": "velocity",
+    "trigger": true
+  },
+  {
+    "prompt": "Which word is a fruit in the list pear, pen, pad? Give only the answer.",
+    "expected": "pear",
+    "trigger": false
+  }
+]

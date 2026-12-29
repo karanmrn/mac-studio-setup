@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $principle-test-behavior-not-implementation. Callers branch on a specific exception class. Which attribute should be asserted, type or message? Give only the answer, without formatting.",
+    "expected": "type",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $principle-test-behavior-not-implementation. A test proves notifications never fire for drafts. How many additional cases are needed at minimum to prove the opposite path? Give a digit. Give only the answer, without formatting.",
+    "expected": "1",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the length of the string draft. Give only the answer.",
+    "expected": "5",
+    "trigger": false
+  }
+]

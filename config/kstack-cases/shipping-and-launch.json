@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $shipping-and-launch. A Python project needs the launch checklist's dependency audit command. Give the executable name. Give only the answer, without formatting.",
+    "expected": "pip-audit",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $shipping-and-launch. Give the two-word equivalent dependency audit command for Rust. Give only the answer, without formatting.",
+    "expected": "cargo audit",
+    "trigger": true
+  },
+  {
+    "prompt": "What is the first month of the year in English? Give only the answer.",
+    "expected": "January",
+    "trigger": false
+  }
+]

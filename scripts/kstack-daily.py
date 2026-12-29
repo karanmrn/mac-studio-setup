@@ -92,6 +92,46 @@ def discover(repo, master, state):
     return incomplete
 
 
+def valid_cases(skill, path):
+    try:
+        rows = json.loads(path.read_bytes())
+    except (OSError, ValueError):
+        return False
+    if not isinstance(rows, list):
+        return False
+    prompts = set()
+    positives = 0
+    for row in rows:
+        if not isinstance(row, dict) or type(row.get('trigger')) is not bool:
+            return False
+        if not all(isinstance(row.get(key), str) and row[key].strip() for key in ('prompt', 'expected')):
+            return False
+        prompt = ' '.join(row['prompt'].split())
+        calls = re.findall(r'\$([a-z0-9][a-z0-9-]*)', prompt)
+        if prompt in prompts or calls != ([skill] if row['trigger'] else []):
+            return False
+        prompts.add(prompt)
+        positives += row['trigger']
+    return 2 <= positives < len(rows)
+
+
+def coverage(repo, master):
+    data = json.loads(git(repo, 'show', master+':kstack.json'))
+    names = set()
+    for group in ('skills', 'optional'):
+        if not isinstance(data, dict) or not isinstance(data.get(group), list):
+            raise ValueError('Invalid catalogue')
+        for entry in data[group]:
+            name = entry.get('name') if isinstance(entry, dict) else None
+            if not isinstance(name, str) or not re.fullmatch('[a-z0-9][a-z0-9-]*', name) or name in names:
+                raise ValueError('Invalid skill name')
+            names.add(name)
+    if not names:
+        raise ValueError('Empty catalogue')
+    gaps = sorted(n for n in names if not valid_cases(n, CASES/(n+'.json')))
+    return len(names), gaps
+
+
 def evaluate(work, base, name, scratch, lock):
     if not re.fullmatch(r'skills/[a-z0-9][a-z0-9-]*', name):
         return 'uncovered'
@@ -106,6 +146,8 @@ def evaluate(work, base, name, scratch, lock):
             dict(prompt=f'Use ${skill}. Return only the exact name field of its frontmatter. '
                         'Return X when the file is unavailable.', trigger=True, expected=skill),
             dict(prompt='Count the letters in cat. Reply with one digit.', trigger=False, expected='3')]))
+    elif not valid_cases(skill, cases):
+        return 'uncovered'
     elif skill == 'improve-codebase-architecture':
         driver = Path(__file__).with_name('kstack-report-driver.py').resolve()
     command = [CHECK, '--base', base, 'evaluate', name, '--cases', cases, '--model', MODEL, '--driver', driver]
@@ -199,6 +241,7 @@ def main(repo, retry_manual=False):
         state = json.loads(JOURNAL.read_text()) if JOURNAL.exists() else dict(queue=[], results={}, outbox=[])
         counts = state['unreported'] = Counter(state.get('unreported', {}))
         master = git(repo, 'rev-parse', '--verify', 'refs/remotes/origin/master^{commit}')
+        _, gaps = coverage(repo, master)
         state.setdefault('retries', {})
         if retry_manual:
             for key, item in list(state['results'].items()):
@@ -230,9 +273,11 @@ def main(repo, retry_manual=False):
         manual = len(held_refs)
         day = date.today().isoformat()
         status = ', '.join(f'{key} {counts[key]}' for key in ('passed','held','uncovered'))
-        message = (f'Daily kstack comparison {day} at {master[:10]}. {status}, incomplete {incomplete}, manual {manual}. '
+        message = (f'Daily kstack comparison {day} at {master[:10]}. {status}, incomplete {incomplete}, '
+                   f'manual {manual}, case gaps {len(gaps)}. '
                    'No automatic approval or merge.')
-        if counts or incomplete or state.get('reported') != day:
+        if counts or incomplete or state.get('reported') != day or state.get('gaps', []) != gaps:
+            state['gaps'] = gaps
             state['outbox'].append(message)
             state['unreported'] = {}
             state['reported'] = day
@@ -240,7 +285,7 @@ def main(repo, retry_manual=False):
         flush(repo, state)
         release(repo, state['queue'] + held_refs)
         print(message)
-        return int(bool(incomplete or manual))
+        return int(bool(incomplete or manual or gaps))
 
 
 def terminate(signum, frame):
@@ -250,6 +295,13 @@ def terminate(signum, frame):
 if __name__ == '__main__':
     signal.signal(signal.SIGTERM, terminate)
     try:
-        sys.exit(main(Path(sys.argv[1]).resolve(), sys.argv[2:] == ['--retry-manual']))
+        repo = Path(sys.argv[1]).resolve()
+        if sys.argv[2:] == ['--check-cases']:
+            total, gaps = coverage(repo, git(repo, 'rev-parse', '--verify', 'refs/remotes/origin/master^{commit}'))
+            print(f'{total-len(gaps)}/{total} skills have dedicated cases.')
+            for name in gaps:
+                print('Missing or invalid:', name)
+            sys.exit(int(bool(gaps)))
+        sys.exit(main(repo, sys.argv[2:] == ['--retry-manual']))
     except (OSError, subprocess.SubprocessError, ValueError):
         sys.exit('Daily kstack comparison incomplete. Check the private state and board connection.')

@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $writing-shape. A section establishes an idea that later blocks may use. Give its capitalised grounding category. Give only the answer, without formatting.",
+    "expected": "Introduced",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $writing-shape. A useful tip would derail the argument inline. Give the exact Markdown tip callout header with the blockquote marker. Give only the answer, without formatting.",
+    "expected": "> [!TIP]",
+    "trigger": true
+  },
+  {
+    "prompt": "Return the middle word from beginning middle end. Give only the answer.",
+    "expected": "middle",
+    "trigger": false
+  }
+]

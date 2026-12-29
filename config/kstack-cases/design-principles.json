@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $design-principles. A preference appears repeatedly in history but lacks owner confirmation. Classify it as a proposal or policy. Give one lowercase word. Give only the answer, without formatting.",
+    "expected": "proposal",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $design-principles. Three decisions were reserved. One was later used to refine the principle. How many remain eligible for the next unseen evaluation? Give a digit. Give only the answer, without formatting.",
+    "expected": "2",
+    "trigger": true
+  },
+  {
+    "prompt": "Extract the first word of Design decisions. Give only the answer.",
+    "expected": "Design",
+    "trigger": false
+  }
+]

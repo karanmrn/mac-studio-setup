@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $git-guardrails-claude-code. A destructive command should be intercepted before Claude executes it. Give the exact hook event name. Give only the answer, without formatting.",
+    "expected": "PreToolUse",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $git-guardrails-claude-code. The operator wants only this repository protected. Give the relative Claude settings path. Give only the answer, without formatting.",
+    "expected": ".claude/settings.json",
+    "trigger": true
+  },
+  {
+    "prompt": "In docs/a.md, what is the directory name? Give only the answer.",
+    "expected": "docs",
+    "trigger": false
+  }
+]

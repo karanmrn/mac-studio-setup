@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $review-animations. An entrance uses ease-in and delays visible feedback. Give the capitalised verdict label. Give only the answer, without formatting.",
+    "expected": "Block",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $review-animations. Which CSS property should be inspected when a popup expands from the wrong corner? Give only the answer, without formatting.",
+    "expected": "transform-origin",
+    "trigger": true
+  },
+  {
+    "prompt": "What is 120 divided by 4? Give only the answer.",
+    "expected": "30",
+    "trigger": false
+  }
+]

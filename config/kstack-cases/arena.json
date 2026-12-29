@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $arena. A team wants to score independent designs. Give the maximum recommended number of concrete rubric criteria as a digit. Give only the answer, without formatting.",
+    "expected": "6",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $arena. We have picked a base patch. Which named phase brings useful pieces of other patches into it? Give its capitalised verb. Give only the answer, without formatting.",
+    "expected": "Graft",
+    "trigger": true
+  },
+  {
+    "prompt": "A match has scores of 12 and 9. What is the margin? Give only the answer.",
+    "expected": "3",
+    "trigger": false
+  }
+]
