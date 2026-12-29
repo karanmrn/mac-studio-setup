@@ -173,7 +173,7 @@ sys.exit({status})
 
 def git(*args, cwd=None):
     subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True,
-                   env=dict(os.environ, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t',
+                   env=dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_AUTHOR_NAME='t', GIT_AUTHOR_EMAIL='t@t',
                             GIT_COMMITTER_NAME='t', GIT_COMMITTER_EMAIL='t@t'))
 
 
@@ -228,6 +228,21 @@ class KstackSyncTest(unittest.TestCase):
         self.assertIn('Overrides: added 1, removed 0.', log)
         self.assertNotIn('  + some-skill', log)
         self.assertIn('droid reached', log)
+
+    def test_opted_in_comparison_runs_after_sync_only_on_real_updates(self):
+        marker = self.home / '.config/kstack/daily-evaluations'
+        marker.parent.mkdir(parents=True)
+        marker.touch()
+        board = self.bindir / 'project-board'
+        board.write_text('#!/bin/sh\necho "$*" >> "$HOME/notifications"\n')
+        board.chmod(0o700)
+        _, log = self.run_update()
+        self.assertLess(log.index('version 1 args sync'), log.index('Daily kstack comparison'))
+        notices = self.home / 'notifications'
+        self.assertIn('--project kstack', notices.read_text())
+        notices.unlink()
+        self.run_update('--dry-run')
+        self.assertFalse(notices.exists())
 
     def test_clean_checkout_fast_forwards_before_sync(self):
         git('clone', '-q', str(self.origin), str(self.checkout))

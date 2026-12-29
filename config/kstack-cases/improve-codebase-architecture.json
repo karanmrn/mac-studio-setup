@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $improve-codebase-architecture to prepare an HTML report. Inspect the supplied HTML-REPORT.md. How many explicit securityLevel overrides are in its Mermaid initialisation? Reply with a single digit. Reply X if the template is unavailable.",
+    "expected": "0",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $improve-codebase-architecture to prepare an HTML report from HTML-REPORT.md. Give only the exact theme string in the Mermaid initialisation, without quotes. If unavailable, return X.",
+    "expected": "neutral",
+    "trigger": true
+  },
+  {
+    "prompt": "A CSS grid has three equal columns and six items. How many rows are filled? Answer with one digit.",
+    "expected": "2",
+    "trigger": false
+  }
+]
