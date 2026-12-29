@@ -36,6 +36,21 @@ def save(state):
     tmp.replace(JOURNAL)
 
 
+def pin(repo, pair):
+    # Keep a queued revision reachable even when a sync branch is replaced.
+    for oid in pair:
+        git(repo, 'update-ref', '--no-deref', 'refs/kstack-daily/'+oid, oid)
+
+
+def release(repo, queue):
+    keep = {oid for pair in queue for oid in pair}
+    refs = git(repo, 'for-each-ref', '--format=%(objectname) %(refname)', 'refs/kstack-daily/')
+    for line in refs.splitlines():
+        oid, ref = line.split(' ', 1)
+        if ref == 'refs/kstack-daily/'+oid and oid not in keep:
+            git(repo, 'update-ref', '--no-deref', '-d', ref, oid)
+
+
 def discover(repo, master, state):
     incomplete = 0
     queue = state['queue']
@@ -47,6 +62,7 @@ def discover(repo, master, state):
             if git(repo, 'merge-base', previous, master) != previous:
                 raise ValueError('Inspect the rewritten default branch.')
             if [previous, master] not in queue:
+                pin(repo, [previous, master])
                 queue.append([previous, master])
         state['master'] = master
     except ERRORS:
@@ -61,6 +77,7 @@ def discover(repo, master, state):
         try:
             pair = [git(repo, 'merge-base', master, head), head]
             if pair not in queue:
+                pin(repo, pair)
                 queue.append(pair)
         except ERRORS:
             incomplete += 1
@@ -91,14 +108,14 @@ def evaluate(work, base, name, scratch):
                           start_new_session=True, text=True) as result:
         try:
             _, errors = result.communicate(timeout=limit)
-        except subprocess.TimeoutExpired:
-            # Stop the whole comparison, including the driver and model subprocess.
+        except BaseException:
+            # The outer updater can terminate us before the comparison times out.
             try:
                 os.killpg(result.pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
             result.wait()
-            return 'incomplete'
+            raise
     if result.returncode and not any(s in errors for s in
                                      ('incorrect answer or trigger', 'no improvement over')):
         return 'incomplete'
@@ -186,11 +203,17 @@ def main(repo):
             state['reported'] = day
             save(state)
         flush(repo, state)
+        release(repo, state['queue'])
         print(message)
         return int(bool(incomplete))
 
 
+def terminate(signum, frame):
+    raise SystemExit(128 + signum)
+
+
 if __name__ == '__main__':
+    signal.signal(signal.SIGTERM, terminate)
     try:
         sys.exit(main(Path(sys.argv[1]).resolve()))
     except (OSError, subprocess.SubprocessError, ValueError):

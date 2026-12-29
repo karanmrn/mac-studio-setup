@@ -35,6 +35,11 @@ if [ "$3" = plan ]; then
 elif [ "$3" = evaluate ]; then
  echo 'PRIVATE INPUT'
  if [ "$STOP_ON" = "$4" ]; then kill -KILL "$PPID"; exit 3; fi
+ if [ "$TERM_ON" = "$4" ]; then
+   echo $$ > "{self.home}/worker"
+   kill -TERM "$PPID"
+   exec sleep 5
+ fi
  if [ "$STALL_ON" = "$4" ]; then exec sleep 8; fi
  test "$FAIL_MODEL" != 1 || exit 2
  echo 'kstack-check: no improvement over current' >&2
@@ -130,6 +135,30 @@ else exit 90; fi''')
         self.assertEqual(self.job().returncode,0)
         self.assertEqual(self.calls.read_text().count('evaluate skills/implement'),2)
         self.assertEqual(self.calls.read_text().count('evaluate skills/domain-modeling'),1)
+
+    def test_updater_termination_stops_the_running_check(self):
+        sha = self.commit('implement','after')
+        self.git('update-ref','refs/remotes/origin/master',sha)
+        self.assertNotEqual(self.job(TERM_ON='skills/implement').returncode,0)
+        worker = int((self.home/'worker').read_text())
+        with self.assertRaises(ProcessLookupError):
+            os.kill(worker,0)
+        self.assertEqual(self.job().returncode,0)
+        self.assertIn('held 1',self.board.read_text())
+
+    def test_pending_work_survives_branch_removal_and_git_cleanup(self):
+        sha = self.commit('implement','after')
+        ref = 'refs/kstack/pending/'+sha
+        self.git('update-ref',ref,sha)
+        self.git('switch','-qd',self.base)
+        self.git('branch','-f','master',self.base)
+        self.assertNotEqual(self.job(FAIL_MODEL='1').returncode,0)
+        self.git('update-ref','-d',ref)
+        self.git('reflog','expire','--expire=now','--all')
+        self.git('gc','--quiet','--prune=now')
+        self.assertEqual(self.job().returncode,0)
+        self.assertIn('held 1',self.board.read_text())
+        self.assertEqual(self.git('for-each-ref','refs/kstack-daily/'),'')
 
     def test_unrelated_history_does_not_prevent_another_comparison(self):
         unrelated = self.git('commit-tree','HEAD^{tree}','-m','unrelated')

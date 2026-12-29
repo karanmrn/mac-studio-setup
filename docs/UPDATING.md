@@ -60,7 +60,9 @@ driver also delivers the HTML template as text. No proposal scripts run.
 The kstack board receives aggregate counts. Held comparisons include wrong
 answers, incorrect reads and ties. Unfinished checks and unsent reports retry
 on the next run. Keep `~/.local/state/kstack-daily` and the driver's traces private.
-The job does not count towards merge approval, change the checkout or publish a branch.
+Local Git refs under `refs/kstack-daily/` keep unfinished revisions available
+until the job finishes them. The job leaves the working tree and branches alone.
+It cannot approve, publish or merge a change.
 
 ### Unattended behavior
 
