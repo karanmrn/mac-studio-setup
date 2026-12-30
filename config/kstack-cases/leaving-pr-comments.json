@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $leaving-pr-comments. Posting the response failed. May we resolve its review thread now? Answer yes or no. Give only the answer, without formatting.",
+    "prompt": "Use $leaving-pr-comments. Posting the response failed. May we resolve its review thread now? Reply with only yes or no in lowercase, without punctuation. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },

@@ -1,11 +1,11 @@
 [
   {
-    "prompt": "Use $principle-foundational-thinking. Two concurrent writers can corrupt one another's results. Give the guide's one-word imperative for handling the state. Give only the answer, without formatting.",
+    "prompt": "Use $principle-foundational-thinking. Two concurrent writers can corrupt one another's results. Give the guide's imperative for handling the state. Reply with one lowercase word and no punctuation. Use no formatting or backticks.",
     "expected": "isolate",
     "trigger": true
   },
   {
-    "prompt": "Use $principle-foundational-thinking. Shared types and a feature both need work. Which goes first after removing dead code, scaffold or feature? Give only the answer, without formatting.",
+    "prompt": "Use $principle-foundational-thinking. Shared types and a feature both need work. Which goes first after removing dead code, scaffold or feature? Reply with one lowercase word and no punctuation. Use no formatting or backticks.",
     "expected": "scaffold",
     "trigger": true
   },

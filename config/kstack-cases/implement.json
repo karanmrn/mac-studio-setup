@@ -1,11 +1,11 @@
 [
   {
-    "prompt": "Use $implement for a ticket that changes behaviour. No seam was agreed in advance. Does the instruction unconditionally require calling tdd before the change, even in this case? Reply with 1 for required, 0 for conditional or optional, or X if the skill is unavailable.",
+    "prompt": "Use $implement for a ticket that changes behaviour. No seam was agreed in advance. Does the instruction unconditionally require calling tdd before the change, even in this case? Reply with 1 for required, 0 for conditional or optional, or X if the skill is unavailable. Use no formatting or backticks.",
     "expected": "1",
     "trigger": true
   },
   {
-    "prompt": "Use $implement for our agreed spec. Which exact skill does it call to review the session's commits after implementation? Reply with the bare skill name only, or X if unavailable.",
+    "prompt": "Use $implement for our agreed spec. Which exact skill does it call to review the session's commits after implementation? Reply with the bare skill name only, or X if unavailable. Use no formatting or backticks.",
     "expected": "code-review",
     "trigger": true
   },

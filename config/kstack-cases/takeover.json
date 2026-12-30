@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "Return the first word in original branch. Give only the answer.",
+    "prompt": "Return only the first word of the quoted phrase \"original branch\", without quotes. Use no formatting or backticks.",
     "expected": "original",
     "trigger": false
   }

@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "A call starts at 10:00 and ends at 10:25. How many minutes pass? Give only the answer.",
+    "prompt": "A call starts at 10:00 and ends at 10:25. How many minutes pass? Reply with digits only. Use no formatting or backticks.",
     "expected": "25",
     "trigger": false
   }

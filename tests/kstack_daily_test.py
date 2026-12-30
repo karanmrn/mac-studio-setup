@@ -112,6 +112,31 @@ else exit 90; fi''')
         self.assertFalse(self.calls.exists())
         self.assertFalse(self.board.exists())
 
+    def test_exact_answers_specify_case_and_plain_text(self):
+        for path in (JOB.parents[1]/'config/kstack-cases').glob('*.json'):
+            for case in json.loads(path.read_text()):
+                if case['expected'] in ('yes', 'no'):
+                    with self.subTest(skill=path.stem):
+                        self.assertIn('lowercase', case['prompt'].lower())
+                if case['trigger']:
+                    with self.subTest(skill=path.stem):
+                        self.assertRegex(case['prompt'].lower(), r'\b(?:without|no) formatting\b')
+
+    def test_code_tokens_are_requested_without_backticks(self):
+        sets = JOB.parents[1]/'config/kstack-cases'
+        # A correct token wrapped in a Markdown code span fails exact matching.
+        for skill, token in (
+            ('animation-performance', 'transform'), ('apple-design', 'setPointerCapture'),
+            ('axi', '--fields'), ('catch-up', '--force-with-lease'),
+            ('delegate-to-model', 'read-only'), ('delegate-to-model', 'workspace-write'),
+            ('typescript-best-practices', 'NonEmpty<T>'),
+            ('blast-radius', 'tasks.ts'), ('diagnosing-bugs', 'run.py'),
+        ):
+            with self.subTest(skill=skill, token=token):
+                cases = json.loads((sets/(skill+'.json')).read_text())
+                case, = [c for c in cases if c['expected'] == token]
+                self.assertIn('no formatting or backticks', case['prompt'].lower())
+
     def test_dedicated_tasks_match_the_driver_contract(self):
         valid = runpy.run_path(str(JOB))['valid_cases']
         sets = JOB.parents[1]/'config/kstack-cases'

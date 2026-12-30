@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $principle-sequence-verifiable-units. A simplification removes redundant paths and then changes the structure. Name the operation that should land before the reshape. Give only the answer, without formatting.",
+    "prompt": "Use $principle-sequence-verifiable-units. A simplification removes redundant paths and then changes the structure. Name the operation that should land before the reshape. Reply with one lowercase word and no punctuation. Use no formatting or backticks.",
     "expected": "subtraction",
     "trigger": true
   },

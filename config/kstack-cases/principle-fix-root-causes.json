@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $principle-fix-root-causes. An invalid subtotal is produced at import and crashes later at rendering. Which site owns the first fault, import or rendering? Give only the answer, without formatting.",
+    "prompt": "Use $principle-fix-root-causes. An invalid subtotal is produced at import and crashes later at rendering. Which site owns the first fault, import or rendering? Reply with one lowercase word and no punctuation. Use no formatting or backticks.",
     "expected": "import",
     "trigger": true
   },

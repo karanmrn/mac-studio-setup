@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $skill-evaluation. A judge prefers whichever side appears first. After swapping the order, what plural outcome should these flips count as? Give only the answer, without formatting.",
+    "prompt": "Use $skill-evaluation. A judge prefers whichever side appears first. After swapping the order, what plural outcome should these flips count as? Reply with one lowercase word and no punctuation. Use no formatting or backticks.",
     "expected": "ties",
     "trigger": true
   },

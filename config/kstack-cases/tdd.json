@@ -5,7 +5,7 @@
     "trigger": true
   },
   {
-    "prompt": "Use $tdd. The new test passed before the proposed fix. Does that prove we reproduced the original bug? Answer yes or no. Give only the answer, without formatting.",
+    "prompt": "Use $tdd. The new test passed before the proposed fix. Does that prove we reproduced the original bug? Reply with only yes or no in lowercase, without punctuation. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },

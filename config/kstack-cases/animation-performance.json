@@ -1,6 +1,6 @@
 [
   {
-    "prompt": "Use $animation-performance. A drawer animates left and forces layout. Give the composite property for moving it instead. Give only the answer, without formatting.",
+    "prompt": "Use $animation-performance. A drawer animates left and forces layout. Which of the guide's two default CSS properties moves the drawer on the compositor? Give only the lowercase property name without a value or punctuation. Use no formatting or backticks.",
     "expected": "transform",
     "trigger": true
   },

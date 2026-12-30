@@ -10,7 +10,7 @@
     "trigger": true
   },
   {
-    "prompt": "A suite took two minutes and ten seconds. Give total seconds. Give only the answer.",
+    "prompt": "A suite took two minutes and ten seconds. Give total seconds. Reply with digits only. Use no formatting or backticks.",
     "expected": "130",
     "trigger": false
   }
