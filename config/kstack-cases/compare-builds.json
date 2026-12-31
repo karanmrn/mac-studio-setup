@@ -1,21 +1,21 @@
 [
   {
-    "prompt": "Use $compare-builds. A reviewer returned a paired answer. For B they supplied verdict changes and evidence. Which extra JSON key must they provide for B? Return the exact lowercase key only. Do not use formatting or backticks.",
+    "prompt": "Use $compare-builds. A reviewer returned a paired answer. For B they supplied verdict changes and evidence. Which extra JSON key must they provide for B? Return the exact lowercase key only. Use no formatting or backticks.",
     "expected": "reproduce",
     "trigger": true
   },
   {
-    "prompt": "Use $compare-builds. In round two, one implementation changed. Its competitor stayed byte-for-byte at the original commit. Which round supplies the votes for that unchanged commit? Reply with just the round number. Do not use formatting or backticks.",
+    "prompt": "Use $compare-builds. In round two, one implementation changed. Its competitor stayed byte-for-byte at the original commit. Which round supplies the votes for that unchanged commit? Reply with just the round number. Use no formatting or backticks.",
     "expected": "1",
     "trigger": true
   },
   {
-    "prompt": "Use $compare-builds. The target moved after both builders started. In the vote command, which global option pins the original comparison base? Reply only with the literal option including hyphens. Do not use formatting or backticks.",
+    "prompt": "Use $compare-builds. The target moved after both builders started. In the vote command, which global option pins the original comparison base? Reply only with the literal option including hyphens. Use no formatting or backticks.",
     "expected": "--base",
     "trigger": true
   },
   {
-    "prompt": "Compare the string lengths of build and builds. Return only the longer string. Do not use formatting or backticks.",
+    "prompt": "Compare the string lengths of build and builds. Return only the longer string. Use no formatting or backticks.",
     "expected": "builds",
     "trigger": false
   }

@@ -1,21 +1,21 @@
 [
   {
-    "prompt": "Use $land-batch. Five independent fixes await preflight. What is the maximum number of tips allowed in one checker invocation? Give only a digit. Do not use formatting or backticks.",
+    "prompt": "Use $land-batch. Five independent fixes await preflight. What is the maximum number of tips allowed in one checker invocation? Give only a digit. Use no formatting or backticks.",
     "expected": "3",
     "trigger": true
   },
   {
-    "prompt": "Use $land-batch. The Linux report covers the candidate. The Windows and macOS jobs ran on the parent. Should the coordinator release this commit? Reply yes or no in lowercase. Do not use formatting or backticks.",
+    "prompt": "Use $land-batch. The Linux report covers the candidate. The Windows and macOS jobs ran on the parent. Should the coordinator release this commit? Reply yes or no in lowercase. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },
   {
-    "prompt": "Use $land-batch. A trusted runner needs to save a native result for a clean commit. Give just the kstack-check subcommand it should run, without the executable name or flags. Do not use formatting or backticks.",
+    "prompt": "Use $land-batch. A trusted runner needs to save a native result for a clean commit. Give just the kstack-check subcommand it should run, without the executable name or flags. Use no formatting or backticks.",
     "expected": "platform",
     "trigger": true
   },
   {
-    "prompt": "A batch of twelve notebooks costs 48 pounds. Give only the unit price as an integer. Do not use formatting or backticks.",
+    "prompt": "A batch of twelve notebooks costs 48 pounds. Give only the unit price as an integer. Use no formatting or backticks.",
     "expected": "4",
     "trigger": false
   }

@@ -1,21 +1,21 @@
 [
   {
-    "prompt": "Use $software-factory. A draft disappears after a connection loss. Prepare a neutral brief for comparing fixes. Which four field names does the checker require, in order? Give only the capitalised names separated by spaces. Do not use formatting or backticks.",
+    "prompt": "Use $software-factory. A draft disappears after a connection loss. Prepare a neutral brief for comparing fixes. Which four field names does the checker require, in order? Give only the capitalised names separated by spaces. Use no formatting or backticks.",
     "expected": "Goal Principle Evidence Check",
     "trigger": true
   },
   {
-    "prompt": "Use $software-factory. A new validation gate rejects a malformed import and accepts a clean one. How many different realistic faults should the coordinator still plant in disposable copies? Give just the number. Do not use formatting or backticks.",
+    "prompt": "Use $software-factory. A new validation gate rejects a malformed import and accepts a clean one. How many different realistic faults should the coordinator still plant in disposable copies? Give just the number. Use no formatting or backticks.",
     "expected": "5",
     "trigger": true
   },
   {
-    "prompt": "Use $software-factory. A skill edit and the saved version tied on both frozen trials. Should the team install the edit as an improvement? Answer yes or no in lowercase. Do not use formatting or backticks.",
+    "prompt": "Use $software-factory. A skill edit and the saved version tied on both frozen trials. Should the team install the edit as an improvement? Answer yes or no in lowercase. Use no formatting or backticks.",
     "expected": "no",
     "trigger": true
   },
   {
-    "prompt": "Extract the first word of “Factory workers build bicycles.” Give only the word with its original case. Do not use formatting or backticks.",
+    "prompt": "Extract the first word of “Factory workers build bicycles.” Give only the word with its original case. Use no formatting or backticks.",
     "expected": "Factory",
     "trigger": false
   }
