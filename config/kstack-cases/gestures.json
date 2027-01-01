@@ -1,7 +1,7 @@
 [
   {
-    "prompt": "Use $gestures. A custom drawer tracks a finger in Motion. Name the hook that holds position outside React renders. Give only the answer, without formatting.",
-    "expected": "useMotionValue",
+    "prompt": "Use $gestures. A finger flicks a sheet, rests, then lifts. Roughly how many milliseconds must pass since the last move before the release speed counts as zero? Give digits only. Give only the answer, without formatting.",
+    "expected": "50",
     "trigger": true
   },
   {

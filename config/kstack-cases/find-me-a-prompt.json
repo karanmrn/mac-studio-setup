@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $find-me-a-prompt. What is the largest number of prompts you may suggest in one reply? Give a digit. Give only the answer, without formatting.",
+    "expected": "3",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $find-me-a-prompt. A component has five booleans that all change together for one submit button. Give the hyphenated prompt identifier that fits. Give only the answer, without formatting.",
+    "expected": "implicit-state-machines",
+    "trigger": true
+  },
+  {
+    "prompt": "How many vowels are in the word table? Give a digit. Give only the answer.",
+    "expected": "2",
+    "trigger": false
+  }
+]
