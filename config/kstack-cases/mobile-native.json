@@ -5,8 +5,8 @@
     "trigger": true
   },
   {
-    "prompt": "Use $mobile-native. A hero needs the stable small viewport height. Give its full CSS height value. Give only the answer, without formatting.",
-    "expected": "100svh",
+    "prompt": "Use $mobile-native. The keyboard covers a short form's submit button. When the button is scrolled into view, what is the largest gap in pixels to leave above the keyboard? Give digits only. Give only the answer, without formatting.",
+    "expected": "12",
     "trigger": true
   },
   {

@@ -1,12 +1,12 @@
 [
   {
-    "prompt": "Use $ask-sonner. A loading toast must turn into a success in place. What option key identifies the existing toast? Give only the answer, without formatting.",
-    "expected": "id",
+    "prompt": "Use $ask-sonner. Two toasters are mounted and one toast must appear in only one of them. Give the option key to pass in the toast call. Give only the answer, without formatting.",
+    "expected": "toasterId",
     "trigger": true
   },
   {
-    "prompt": "Use $ask-sonner. No notifications appear despite valid calls. Give the exact self-closing provider component tag to mount once, including a space before the slash. Give only the answer, without formatting.",
-    "expected": "<Toaster />",
+    "prompt": "Use $ask-sonner. On the styling escalation ladder, which step number is headless? Give a digit. Give only the answer, without formatting.",
+    "expected": "4",
     "trigger": true
   },
   {
