@@ -169,3 +169,8 @@ A runner that is already online can still accept a job if free space falls below
 Monitor host free space during jobs. The guard does not limit growth during a job.
 The service does not start Colima after a reboot. Start the profile before relying on the runner.
 The repository variable `PUBMAX_SELF_HOSTED` controls merge-group routing and is not changed by the installer.
+
+## License
+
+This repository's own code and documentation are licensed under the [MIT License](LICENSE).
+Third-party parts keep their own licences, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
