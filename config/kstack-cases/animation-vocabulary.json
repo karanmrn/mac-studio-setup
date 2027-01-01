@@ -1,7 +1,7 @@
 [
   {
-    "prompt": "Use $animation-vocabulary. Cards enter in a cascade at short offsets. Give the capitalised one-word glossary term. Give only the answer, without formatting.",
-    "expected": "Stagger",
+    "prompt": "Use $animation-vocabulary. The same rectangle grows and shrinks so people stay oriented between before and after. Give the two-word glossary term in sentence case. Give only the answer, without formatting.",
+    "expected": "Continuity transition",
     "trigger": true
   },
   {

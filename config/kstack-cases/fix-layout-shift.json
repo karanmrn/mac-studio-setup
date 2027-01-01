@@ -5,8 +5,8 @@
     "trigger": true
   },
   {
-    "prompt": "Use $fix-layout-shift. Give the fresh mobile context width in CSS pixels as digits. Give only the answer, without formatting.",
-    "expected": "390",
+    "prompt": "Use $fix-layout-shift. Under which relative folder are the before and after recordings saved? Give the path above the run label, without a trailing slash. Give only the answer, without formatting.",
+    "expected": "out/layout-shift",
     "trigger": true
   },
   {

@@ -1,12 +1,12 @@
 [
   {
-    "prompt": "Use $write-swift. Before adopting the Swift examples, what exact command checks the installed toolchain? Give only the answer, without formatting.",
-    "expected": "swift --version",
+    "prompt": "Use $write-swift. Cleanup must finish even if its task is cancelled, on Swift 6.4. Give the function name without parentheses. Give only the answer, without formatting.",
+    "expected": "withTaskCancellationShield",
     "trigger": true
   },
   {
-    "prompt": "Use $write-swift. Which function attribute marks concurrent work under the modern concurrency model? Include the at sign. Give only the answer, without formatting.",
-    "expected": "@concurrent",
+    "prompt": "Use $write-swift. What is the first Swift version that provides the dictionary transform whose closure receives both key and value? Give the version number. Give only the answer, without formatting.",
+    "expected": "6.5",
     "trigger": true
   },
   {

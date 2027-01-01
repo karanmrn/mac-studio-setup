@@ -5,8 +5,8 @@
     "trigger": true
   },
   {
-    "prompt": "Use $apple-design. A sheet reverses before settling. What physical quantity should the spring carry through the reversal to avoid a sharp stop? Give one lowercase word. Give only the answer, without formatting.",
-    "expected": "velocity",
+    "prompt": "Use $apple-design. Give the damping ratio then the response that Apple ships for a drawer or sheet, each to one decimal place, separated by one space. Give only the answer, without formatting.",
+    "expected": "0.8 0.3",
     "trigger": true
   },
   {

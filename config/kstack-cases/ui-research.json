@@ -1,12 +1,12 @@
 [
   {
-    "prompt": "Use $ui-research. I can inspect the reference page directly. Which DOM function supplies actual spacing and shadows? Give its name. Give only the answer, without formatting.",
-    "expected": "getComputedStyle",
+    "prompt": "Use $ui-research. The findings table in the report is getting long. What is the most rows it may have? Give a digit. Give only the answer, without formatting.",
+    "expected": "6",
     "trigger": true
   },
   {
-    "prompt": "Use $ui-research. What exact document call collects live animations for measuring easing? Include parentheses. Give only the answer, without formatting.",
-    "expected": "document.getAnimations()",
+    "prompt": "Use $ui-research. A handoff prompt must stay under how many words? Give digits only. Give only the answer, without formatting.",
+    "expected": "500",
     "trigger": true
   },
   {

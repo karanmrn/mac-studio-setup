@@ -1,0 +1,17 @@
+[
+  {
+    "prompt": "Use $ask-emil. The app feels over-animated and I want motion taken out. Give the skill name and its mode, separated by one space, without a slash. Give only the answer, without formatting.",
+    "expected": "improve-animations remove",
+    "trigger": true
+  },
+  {
+    "prompt": "Use $ask-emil. A design session is ending and I want my corrections kept for the next agent. Give the bare skill name. Give only the answer, without formatting.",
+    "expected": "learn-taste",
+    "trigger": true
+  },
+  {
+    "prompt": "Which word comes last alphabetically, door, lamp or chair? Give only the answer.",
+    "expected": "lamp",
+    "trigger": false
+  }
+]

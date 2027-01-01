@@ -1,12 +1,12 @@
 [
   {
-    "prompt": "Use $animate-expo. A sheet follows a finger continuously. Which Reanimated hook holds its changing position off React state? Give the hook name. Give only the answer, without formatting.",
-    "expected": "useSharedValue",
+    "prompt": "Use $animate-expo. An iOS header should collapse from a large title on the native stack. Give the current option name, not the deprecated one. Give only the answer, without formatting.",
+    "expected": "headerLargeTitleEnabled",
     "trigger": true
   },
   {
-    "prompt": "Use $animate-expo. A toggle just changes colour between two states. Name the camelCase style key that selects which property transitions. Give only the answer, without formatting.",
-    "expected": "transitionProperty",
+    "prompt": "Use $animate-expo. A card snaps back after a drag. Give the recommended spring duration in milliseconds then the damping ratio to one decimal place, separated by one space. Give only the answer, without formatting.",
+    "expected": "400 0.8",
     "trigger": true
   },
   {
